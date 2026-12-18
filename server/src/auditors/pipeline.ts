@@ -1,7 +1,7 @@
-import type { DatabaseSync } from "node:sqlite";
+import { metric } from "@vercel/functions";
 import type { AppConfig } from "../config.js";
-import { slugify } from "../db.js";
-import { runForensicScanner } from "./forensicRunner.js";
+import { slugify, type DbClient } from "../db.js";
+import { runForensicScanTs } from "./forensicScanner.js";
 import { runGeminiNeonAudit } from "./geminiNeon.js";
 import { runGptAstraAudit } from "./gptAstra.js";
 import type { AuditPromptPacket, ForensicScanResult, ModelAuditResult } from "./types.js";
@@ -41,10 +41,10 @@ export function computeConsensus(
   };
 }
 
-export function persistModelAudit(db: DatabaseSync, paperId: number, audit: ModelAuditResult): void {
+export async function persistModelAudit(db: DbClient, paperId: number, audit: ModelAuditResult): Promise<void> {
   const now = Math.floor(Date.now() / 1000);
-  db.prepare(`
-    INSERT INTO model_audits (
+  await db.run(
+    `INSERT INTO model_audits (
       paper_id, model_slot, model_id, reasoning_effort, audit_mode,
       verdict, confidence, severity_score, reasoning_en, reasoning_zh,
       key_findings_json, raw_response_json, created_at
@@ -60,45 +60,49 @@ export function persistModelAudit(db: DatabaseSync, paperId: number, audit: Mode
       reasoning_zh = excluded.reasoning_zh,
       key_findings_json = excluded.key_findings_json,
       raw_response_json = excluded.raw_response_json,
-      created_at = excluded.created_at
-  `).run(
-    paperId,
-    audit.model_slot,
-    audit.model_id,
-    audit.reasoning_effort,
-    audit.audit_mode,
-    audit.verdict,
-    audit.confidence,
-    audit.severity_score,
-    audit.reasoning_en,
-    audit.reasoning_zh,
-    JSON.stringify(audit.key_findings),
-    JSON.stringify(audit.raw_response),
-    now
+      created_at = excluded.created_at`,
+    [
+      paperId,
+      audit.model_slot,
+      audit.model_id,
+      audit.reasoning_effort,
+      audit.audit_mode,
+      audit.verdict,
+      audit.confidence,
+      audit.severity_score,
+      audit.reasoning_en,
+      audit.reasoning_zh,
+      JSON.stringify(audit.key_findings),
+      JSON.stringify(audit.raw_response),
+      now,
+    ]
   );
 }
 
 export async function executeAuditPipeline(
-  db: DatabaseSync,
+  db: DbClient,
   cfg: AppConfig,
   paperId: number,
-  options: { xlsxPaths?: string[]; skipNetwork?: boolean; submitterNotes?: string } = {}
+  options: { uploadedFiles?: Array<{ fileName: string; bytes: Uint8Array }>; skipNetwork?: boolean; submitterNotes?: string } = {}
 ): Promise<void> {
-  const paper = db.prepare("SELECT * FROM papers WHERE id = ?").get(paperId) as Record<string, unknown> | undefined;
+  const startedAt = performance.now();
+  const paper = await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]);
   if (!paper) return;
+
   const now = Math.floor(Date.now() / 1000);
-  db.prepare("UPDATE papers SET audit_status = 'scanning', updated_at = ? WHERE id = ?").run(now, paperId);
+  await db.run("UPDATE papers SET audit_status = 'scanning', updated_at = ? WHERE id = ?", [now, paperId]);
 
   let scan: ForensicScanResult;
   try {
-    scan = await runForensicScanner(cfg.auditorScriptPath, {
+    scan = await runForensicScanTs({
       doi: String(paper.doi),
-      xlsxPaths: options.xlsxPaths,
-      maxFiles: 14,
-      timeoutSec: 15,
+      uploadedFiles: options.uploadedFiles,
+      maxFiles: 12,
+      timeoutMs: 12000,
       skipNetwork: options.skipNetwork,
     });
   } catch (err) {
+    console.error(`Forensic scan error for paper ${paperId}:`, err);
     scan = {
       doi: String(paper.doi),
       metadata: { title: String(paper.title), journal: String(paper.journal), error: String(err) },
@@ -111,86 +115,92 @@ export async function executeAuditPipeline(
     };
   }
 
-  // Update metadata if enriched
   if (scan.metadata.title && (!paper.title || String(paper.title) === String(paper.doi))) {
-    db.prepare("UPDATE papers SET title = ?, journal = ?, published_date = ?, article_url = ? WHERE id = ?").run(
+    await db.run("UPDATE papers SET title = ?, journal = ?, published_date = ?, article_url = ? WHERE id = ?", [
       scan.metadata.title,
       scan.metadata.journal || String(paper.journal),
       scan.metadata.published_date ?? (paper.published_date ? String(paper.published_date) : null),
       scan.metadata.article_url ?? (paper.article_url ? String(paper.article_url) : null),
-      paperId
-    );
+      paperId,
+    ]);
   }
   if (scan.journal_status && scan.journal_status !== "unknown") {
-    db.prepare("UPDATE papers SET journal_status = ?, status_note = ?, retraction_doi = COALESCE(?, retraction_doi) WHERE id = ?").run(
-      scan.journal_status,
-      scan.status_note || null,
-      scan.retraction_doi,
-      paperId
+    await db.run(
+      "UPDATE papers SET journal_status = ?, status_note = ?, retraction_doi = COALESCE(?, retraction_doi) WHERE id = ?",
+      [scan.journal_status, scan.status_note || null, scan.retraction_doi, paperId]
     );
   }
 
-  // Enrich authors/orgs if paper has none linked yet
-  const existingAuthorCnt = (db.prepare("SELECT COUNT(*) AS c FROM paper_authors WHERE paper_id = ?").get(paperId) as { c: number }).c;
-  if (existingAuthorCnt === 0 && Array.isArray(scan.metadata.authors) && scan.metadata.authors.length > 0) {
+  const authorCntRow = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM paper_authors WHERE paper_id = ?", [paperId]);
+  if (Number(authorCntRow?.c ?? 0) === 0 && Array.isArray(scan.metadata.authors) && scan.metadata.authors.length > 0) {
     const authors = scan.metadata.authors;
     const pick = [authors[0], ...(authors.length > 1 ? [authors[authors.length - 1]] : [])];
-    pick.forEach((a, idx) => {
+    for (let idx = 0; idx < pick.length; idx++) {
+      const a = pick[idx];
       const slug = slugify(a.name);
-      db.prepare("INSERT OR IGNORE INTO authors (slug, name_en, name_zh) VALUES (?, ?, ?)").run(slug, a.name, a.name);
-      const aRow = db.prepare("SELECT id FROM authors WHERE slug = ?").get(slug) as { id: number };
-      const role = idx === 0 ? "first" : "corresponding";
-      db.prepare("INSERT OR IGNORE INTO paper_authors (paper_id, author_id, author_role, author_order) VALUES (?, ?, ?, ?)").run(
-        paperId, aRow.id, role, a.order
+      await db.run(
+        "INSERT INTO authors (slug, name_en, name_zh) VALUES (?, ?, ?) ON CONFLICT(slug) DO NOTHING",
+        [slug, a.name, a.name]
       );
-    });
+      const aRow = await db.queryOne<{ id: number }>("SELECT id FROM authors WHERE slug = ?", [slug]);
+      if (aRow) {
+        const role = idx === 0 ? "first" : "corresponding";
+        await db.run(
+          "INSERT INTO paper_authors (paper_id, author_id, author_role, author_order) VALUES (?, ?, ?, ?) ON CONFLICT(paper_id, author_id) DO NOTHING",
+          [paperId, Number(aRow.id), role, a.order]
+        );
+      }
+    }
   }
-  const existingOrgCnt = (db.prepare("SELECT COUNT(*) AS c FROM paper_organizations WHERE paper_id = ?").get(paperId) as { c: number }).c;
-  if (existingOrgCnt === 0 && Array.isArray(scan.metadata.affiliations) && scan.metadata.affiliations.length > 0) {
+
+  const orgCntRow = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM paper_organizations WHERE paper_id = ?", [paperId]);
+  if (Number(orgCntRow?.c ?? 0) === 0 && Array.isArray(scan.metadata.affiliations) && scan.metadata.affiliations.length > 0) {
     const topOrg = scan.metadata.affiliations[0];
     const slug = slugify(topOrg);
-    db.prepare("INSERT OR IGNORE INTO organizations (slug, name_en, name_zh, country) VALUES (?, ?, ?, 'INTL')").run(slug, topOrg, topOrg);
-    const oRow = db.prepare("SELECT id FROM organizations WHERE slug = ?").get(slug) as { id: number };
-    db.prepare("INSERT OR IGNORE INTO paper_organizations (paper_id, organization_id, is_primary) VALUES (?, ?, 1)").run(paperId, oRow.id);
-  }
-
-  // Persist deterministic forensic findings
-  db.prepare("DELETE FROM forensic_findings WHERE paper_id = ?").run(paperId);
-  const insertFinding = db.prepare(`
-    INSERT INTO forensic_findings (paper_id, severity, category, file_name, location, summary_en, summary_zh, evidence_json, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  for (const f of scan.findings) {
-    insertFinding.run(
-      paperId,
-      f.severity,
-      f.category,
-      f.file,
-      f.location ?? "",
-      f.summary_en,
-      f.summary_zh,
-      JSON.stringify(f.evidence ?? {}),
-      now
+    await db.run(
+      "INSERT INTO organizations (slug, name_en, name_zh, country) VALUES (?, ?, ?, 'INTL') ON CONFLICT(slug) DO NOTHING",
+      [slug, topOrg, topOrg]
     );
+    const oRow = await db.queryOne<{ id: number }>("SELECT id FROM organizations WHERE slug = ?", [slug]);
+    if (oRow) {
+      await db.run(
+        "INSERT INTO paper_organizations (paper_id, organization_id, is_primary) VALUES (?, ?, 1) ON CONFLICT(paper_id, organization_id) DO NOTHING",
+        [paperId, Number(oRow.id)]
+      );
+    }
   }
 
-  const latestPaper = db.prepare("SELECT * FROM papers WHERE id = ?").get(paperId) as Record<string, unknown>;
+  // Only replace findings if the live scan returned findings or if paper had none yet
+  const existingFindings = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM forensic_findings WHERE paper_id = ?", [paperId]);
+  if (scan.findings.length > 0 || Number(existingFindings?.c ?? 0) === 0) {
+    await db.run("DELETE FROM forensic_findings WHERE paper_id = ?", [paperId]);
+    for (const f of scan.findings) {
+      await db.run(
+        `INSERT INTO forensic_findings (paper_id, severity, category, file_name, location, summary_en, summary_zh, evidence_json, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [paperId, f.severity, f.category, f.file, f.location ?? "", f.summary_en, f.summary_zh, JSON.stringify(f.evidence ?? {}), now]
+      );
+    }
+  }
+
+  const latestPaper = (await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]))!;
   const packet: AuditPromptPacket = {
     doi: String(latestPaper.doi),
     title: String(latestPaper.title),
     journal: String(latestPaper.journal),
     journal_status: String(latestPaper.journal_status),
     status_note: String(latestPaper.status_note ?? ""),
-    forensic_score: scan.forensic_score,
-    source_files_count: scan.source_files_scanned.length,
+    forensic_score: Math.max(scan.forensic_score, Number(latestPaper.forensic_score ?? 0)),
+    source_files_count: scan.source_files_scanned.length || Number(latestPaper.source_files_count ?? 0),
     findings: scan.findings,
     submitter_notes: options.submitterNotes,
   };
 
-  // Stage 2: Parallel independent dual-model verification
+  const gptStart = performance.now();
+  const gemStart = performance.now();
   const [gptRes, geminiRes] = await Promise.allSettled([
-    runGptAstraAudit(cfg, packet),
-    runGeminiNeonAudit(cfg, packet),
+    runGptAstraAudit(cfg, packet).finally(() => metric("audit.model_duration_ms", performance.now() - gptStart, { model: "gpt_astra_high" })),
+    runGeminiNeonAudit(cfg, packet).finally(() => metric("audit.model_duration_ms", performance.now() - gemStart, { model: "gemini_neon_high" })),
   ]);
 
   const gptAudit: ModelAuditResult =
@@ -203,7 +213,7 @@ export async function executeAuditPipeline(
           audit_mode: "live_api",
           verdict: "error",
           confidence: 0,
-          severity_score: scan.forensic_score,
+          severity_score: packet.forensic_score,
           reasoning_en: String(gptRes.reason),
           reasoning_zh: String(gptRes.reason),
           key_findings: [],
@@ -220,24 +230,39 @@ export async function executeAuditPipeline(
           audit_mode: "live_api",
           verdict: "error",
           confidence: 0,
-          severity_score: scan.forensic_score,
+          severity_score: packet.forensic_score,
           reasoning_en: String(geminiRes.reason),
           reasoning_zh: String(geminiRes.reason),
           key_findings: [],
           raw_response: { error: String(geminiRes.reason) },
         };
 
-  persistModelAudit(db, paperId, gptAudit);
-  persistModelAudit(db, paperId, geminiAudit);
+  metric("audit.model_call", 1, { model: "gpt_astra_high", outcome: gptAudit.verdict });
+  metric("audit.model_call", 1, { model: "gemini_neon_high", outcome: geminiAudit.verdict });
 
-  const { audit_status, consensus_severity } = computeConsensus(gptAudit, geminiAudit, scan.forensic_score);
-  db.prepare(`
-    UPDATE papers SET
+  await persistModelAudit(db, paperId, gptAudit);
+  await persistModelAudit(db, paperId, geminiAudit);
+
+  const effectiveScore = Math.max(scan.forensic_score, Number(latestPaper.forensic_score ?? 0));
+  const { audit_status, consensus_severity } = computeConsensus(gptAudit, geminiAudit, effectiveScore);
+  await db.run(
+    `UPDATE papers SET
       audit_status = ?,
       forensic_score = ?,
       consensus_severity = ?,
       source_files_count = ?,
       updated_at = ?
-    WHERE id = ?
-  `).run(audit_status, scan.forensic_score, consensus_severity, scan.source_files_scanned.length, Math.floor(Date.now() / 1000), paperId);
+    WHERE id = ?`,
+    [
+      audit_status,
+      effectiveScore,
+      consensus_severity,
+      scan.source_files_scanned.length || Number(latestPaper.source_files_count ?? 0),
+      Math.floor(Date.now() / 1000),
+      paperId,
+    ]
+  );
+
+  metric("audit.completed", 1, { outcome: audit_status });
+  metric("audit.duration_ms", performance.now() - startedAt, { outcome: audit_status });
 }

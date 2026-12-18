@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
-import type { DatabaseSync } from "node:sqlite";
 import type { AppConfig } from "./config.js";
+import type { DbClient } from "./db.js";
 
 export const SESSION_COOKIE_NAME = "audit_session";
 export const CONTRIBUTOR_PASS_TTL_SEC = 90 * 24 * 60 * 60; // 90 days, matches Goldbach.tech
@@ -56,13 +56,18 @@ export function isValidGithubHandle(handle: unknown): handle is string {
   return typeof handle === "string" && handle.length >= 1 && handle.length <= 39 && GITHUB_HANDLE_RE.test(handle);
 }
 
-export function createSession(db: DatabaseSync, userId: number, kind: "cookie" | "contributor_pass"): { token: string; expiresAt: number } {
+export async function createSession(
+  db: DbClient,
+  userId: number,
+  kind: "cookie" | "contributor_pass"
+): Promise<{ token: string; expiresAt: number }> {
   const token = crypto.randomBytes(32).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const expiresAt = now + CONTRIBUTOR_PASS_TTL_SEC;
-  db.prepare(
-    "INSERT INTO sessions (token_hash, user_id, kind, expires_at, created_at) VALUES (?, ?, ?, ?, ?)"
-  ).run(sha256(token), userId, kind, expiresAt, now);
+  await db.run(
+    "INSERT INTO sessions (token_hash, user_id, kind, expires_at, created_at) VALUES (?, ?, ?, ?, ?)",
+    [sha256(token), userId, kind, expiresAt, now]
+  );
   return { token, expiresAt };
 }
 
@@ -83,8 +88,8 @@ export function clearSessionCookie(res: Response): void {
   res.setHeader("Set-Cookie", `${SESSION_COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
 }
 
-export function upsertUser(
-  db: DatabaseSync,
+export async function upsertUser(
+  db: DbClient,
   params: {
     handle: string;
     displayName: string;
@@ -95,12 +100,12 @@ export function upsertUser(
     zhihuUid?: string | null;
     zhihuName?: string | null;
   }
-): AuthUser {
+): Promise<AuthUser> {
   const normHandle = params.handle.toLowerCase();
-  const existing = db.prepare("SELECT * FROM users WHERE handle = ?").get(normHandle) as Record<string, unknown> | undefined;
+  const existing = await db.queryOne<{ id: number }>("SELECT id FROM users WHERE handle = ?", [normHandle]);
   const now = Math.floor(Date.now() / 1000);
   if (existing) {
-    db.prepare(
+    await db.run(
       `UPDATE users SET
         display_name = COALESCE(?, display_name),
         avatar_url = COALESCE(?, avatar_url),
@@ -108,73 +113,91 @@ export function upsertUser(
         github_handle = COALESCE(?, github_handle),
         zhihu_uid = COALESCE(?, zhihu_uid),
         zhihu_name = COALESCE(?, zhihu_name)
-       WHERE id = ?`
-    ).run(
+       WHERE id = ?`,
+      [
+        params.displayName,
+        params.avatarUrl ?? null,
+        params.githubUid ?? null,
+        params.githubHandle ?? null,
+        params.zhihuUid ?? null,
+        params.zhihuName ?? null,
+        Number(existing.id),
+      ]
+    );
+    const updated = await db.queryOne<AuthUser>(
+      "SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?",
+      [Number(existing.id)]
+    );
+    return updated!;
+  }
+
+  const newId = await db.insertReturningId(
+    `INSERT INTO users (handle, display_name, avatar_url, provider, github_uid, github_handle, zhihu_uid, zhihu_name, role, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'contributor', ?)`,
+    [
+      normHandle,
       params.displayName,
       params.avatarUrl ?? null,
+      params.provider,
       params.githubUid ?? null,
       params.githubHandle ?? null,
       params.zhihuUid ?? null,
       params.zhihuName ?? null,
-      Number(existing.id)
-    );
-    const updated = db.prepare("SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?").get(Number(existing.id));
-    return updated as unknown as AuthUser;
-  }
-  const info = db.prepare(
-    `INSERT INTO users (handle, display_name, avatar_url, provider, github_uid, github_handle, zhihu_uid, zhihu_name, role, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'contributor', ?)`
-  ).run(
-    normHandle,
-    params.displayName,
-    params.avatarUrl ?? null,
-    params.provider,
-    params.githubUid ?? null,
-    params.githubHandle ?? null,
-    params.zhihuUid ?? null,
-    params.zhihuName ?? null,
-    now
+      now,
+    ]
   );
-  const row = db.prepare("SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?").get(Number(info.lastInsertRowid));
-  return row as unknown as AuthUser;
+  const row = await db.queryOne<AuthUser>(
+    "SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?",
+    [newId]
+  );
+  return row!;
 }
 
-export function getAuthFromRequest(req: Request, db: DatabaseSync): { user: AuthUser | null; via: "bearer" | "cookie" | null } {
+export async function getAuthFromRequest(
+  req: Request,
+  db: DbClient
+): Promise<{ user: AuthUser | null; via: "bearer" | "cookie" | null }> {
   const now = Math.floor(Date.now() / 1000);
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {
     const token = authHeader.slice(7).trim();
     if (token) {
-      const row = db.prepare(
+      const row = await db.queryOne<AuthUser>(
         `SELECT u.id, u.handle, u.display_name, u.avatar_url, u.provider, u.github_handle, u.zhihu_name, u.role
          FROM sessions s JOIN users u ON u.id = s.user_id
-         WHERE s.token_hash = ? AND s.expires_at > ?`
-      ).get(sha256(token), now);
-      if (row) return { user: row as unknown as AuthUser, via: "bearer" };
+         WHERE s.token_hash = ? AND s.expires_at > ?`,
+        [sha256(token), now]
+      );
+      if (row) return { user: row, via: "bearer" };
     }
   }
   const cookies = parseCookies(req.headers.cookie);
   const ctoken = cookies[SESSION_COOKIE_NAME];
   if (ctoken) {
-    const row = db.prepare(
+    const row = await db.queryOne<AuthUser>(
       `SELECT u.id, u.handle, u.display_name, u.avatar_url, u.provider, u.github_handle, u.zhihu_name, u.role
        FROM sessions s JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = ? AND s.expires_at > ?`
-    ).get(sha256(ctoken), now);
-    if (row) return { user: row as unknown as AuthUser, via: "cookie" };
+       WHERE s.token_hash = ? AND s.expires_at > ?`,
+      [sha256(ctoken), now]
+    );
+    if (row) return { user: row, via: "cookie" };
   }
   return { user: null, via: null };
 }
 
 export function sameOriginCheck(req: Request, cfg: AppConfig): boolean {
   const origin = req.headers.origin;
-  if (!origin) return true; // Non-browser clients or same-origin navigation without Origin
+  if (!origin) return true;
   try {
-    const reqOrigin = new URL(origin).origin;
+    const reqUrl = new URL(origin);
+    const hostHeader = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "").split(",")[0].trim();
+    if (hostHeader && reqUrl.host === hostHeader) return true;
     const expected = new URL(cfg.appOrigin).origin;
-    if (reqOrigin === expected) return true;
-    // Allow localhost / 127.0.0.1 dev pairings
-    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(reqOrigin) && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(expected)) {
+    if (reqUrl.origin === expected) return true;
+    if (
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(reqUrl.origin) &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(expected)
+    ) {
       return true;
     }
     return false;
@@ -190,32 +213,33 @@ export function checkAdminToken(req: Request, cfg: AppConfig): boolean {
   return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(cfg.adminToken));
 }
 
-export function revokeRequestSession(req: Request, db: DatabaseSync): void {
+export async function revokeRequestSession(req: Request, db: DbClient): Promise<void> {
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {
-    db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(sha256(authHeader.slice(7).trim()));
+    await db.run("DELETE FROM sessions WHERE token_hash = ?", [sha256(authHeader.slice(7).trim())]);
   }
   const cookies = parseCookies(req.headers.cookie);
   const ctoken = cookies[SESSION_COOKIE_NAME];
   if (ctoken) {
-    db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(sha256(ctoken));
+    await db.run("DELETE FROM sessions WHERE token_hash = ?", [sha256(ctoken)]);
   }
 }
 
-export function createGistChallenge(
-  db: DatabaseSync,
+export async function createGistChallenge(
+  db: DbClient,
   handle: string,
   purpose: "contributor_auth" | "zhihu_link",
   linkUserId: number | null = null
-): { challenge_id: string; filename: string; proof_text: string; expires_in: number } {
+): Promise<{ challenge_id: string; filename: string; proof_text: string; expires_in: number }> {
   const id = crypto.randomBytes(16).toString("hex");
   const challenge = crypto.randomBytes(32).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
-  const expiresIn = 900; // 15 min
-  db.prepare(
+  const expiresIn = 900;
+  await db.run(
     `INSERT INTO auth_challenges (id, kind, handle, challenge, purpose, link_user_id, expires_at, consumed)
-     VALUES (?, 'github_gist', ?, ?, ?, ?, ?, 0)`
-  ).run(id, handle.toLowerCase(), challenge, purpose, linkUserId, now + expiresIn);
+     VALUES (?, 'github_gist', ?, ?, ?, ?, ?, 0)`,
+    [id, handle.toLowerCase(), challenge, purpose, linkUserId, now + expiresIn]
+  );
   return {
     challenge_id: id,
     filename: PROOF_FILENAME,
@@ -225,15 +249,21 @@ export function createGistChallenge(
 }
 
 export async function verifyGistChallenge(
-  db: DatabaseSync,
+  db: DbClient,
   challengeId: string,
   gistUrlOrId: string
-): Promise<{ ok: true; handle: string; githubUid: string; avatarUrl: string | null; purpose: string; linkUserId: number | null } | { ok: false; status: number; error: string }> {
+): Promise<
+  | { ok: true; handle: string; githubUid: string; avatarUrl: string | null; purpose: string; linkUserId: number | null }
+  | { ok: false; status: number; error: string }
+> {
   const gistId = extractGistId(gistUrlOrId);
   if (!gistId) return { ok: false, status: 400, error: "invalid_gist_url" };
 
   const now = Math.floor(Date.now() / 1000);
-  const row = db.prepare("SELECT * FROM auth_challenges WHERE id = ? AND kind = 'github_gist'").get(challengeId) as Record<string, unknown> | undefined;
+  const row = await db.queryOne<Record<string, unknown>>(
+    "SELECT * FROM auth_challenges WHERE id = ? AND kind = 'github_gist'",
+    [challengeId]
+  );
   if (!row) return { ok: false, status: 404, error: "challenge_not_found" };
   if (Number(row.consumed) === 1) return { ok: false, status: 409, error: "challenge_used" };
   if (Number(row.expires_at) < now) return { ok: false, status: 410, error: "challenge_expired" };
@@ -243,10 +273,7 @@ export async function verifyGistChallenge(
   const expectedText = buildProofText(handle, String(row.challenge), purpose);
 
   const resp = await fetch(`https://api.github.com/gists/${gistId}`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "OpenAudit-Desk-Identity",
-    },
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "OpenAudit-Desk-Identity" },
     redirect: "manual",
   });
   if (resp.status === 404) return { ok: false, status: 404, error: "gist_not_found" };
@@ -254,7 +281,7 @@ export async function verifyGistChallenge(
 
   const data = (await resp.json()) as {
     owner?: { login?: string; id?: number; avatar_url?: string };
-    files?: Record<string, { content?: string; truncated?: boolean }>;
+    files?: Record<string, { content?: string }>;
   };
   const ownerLogin = (data.owner?.login ?? "").toLowerCase();
   if (ownerLogin !== handle.toLowerCase()) {
@@ -269,7 +296,7 @@ export async function verifyGistChallenge(
     return { ok: false, status: 400, error: "proof_text_mismatch" };
   }
 
-  db.prepare("UPDATE auth_challenges SET consumed = 1 WHERE id = ?").run(challengeId);
+  await db.run("UPDATE auth_challenges SET consumed = 1 WHERE id = ?", [challengeId]);
   return {
     ok: true,
     handle: data.owner?.login ?? handle,
@@ -281,10 +308,13 @@ export async function verifyGistChallenge(
 }
 
 export async function startGithubDeviceFlow(
-  db: DatabaseSync,
+  db: DbClient,
   cfg: AppConfig,
   handle: string
-): Promise<{ ok: true; ticket: string; user_code: string; verification_uri: string; expires_in: number; interval: number } | { ok: false; status: number; error: string }> {
+): Promise<
+  | { ok: true; ticket: string; user_code: string; verification_uri: string; expires_in: number; interval: number }
+  | { ok: false; status: number; error: string }
+> {
   if (!cfg.githubClientId) {
     return { ok: false, status: 503, error: "github_device_not_configured" };
   }
@@ -309,16 +339,10 @@ export async function startGithubDeviceFlow(
   const ticket = crypto.randomBytes(24).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const expiresIn = Number(payload.expires_in ?? 900);
-  db.prepare(
+  await db.run(
     `INSERT INTO auth_challenges (id, kind, handle, device_code, user_code, verification_uri, purpose, expires_at, consumed)
-     VALUES (?, 'github_device', ?, ?, ?, ?, 'contributor_auth', ?, 0)`
-  ).run(
-    ticket,
-    handle.toLowerCase(),
-    payload.device_code,
-    payload.user_code,
-    payload.verification_uri ?? "https://github.com/login/device",
-    now + expiresIn
+     VALUES (?, 'github_device', ?, ?, ?, ?, 'contributor_auth', ?, 0)`,
+    [ticket, handle.toLowerCase(), payload.device_code, payload.user_code, payload.verification_uri ?? "https://github.com/login/device", now + expiresIn]
   );
   return {
     ok: true,
@@ -331,7 +355,7 @@ export async function startGithubDeviceFlow(
 }
 
 export async function pollGithubDeviceFlow(
-  db: DatabaseSync,
+  db: DbClient,
   cfg: AppConfig,
   ticket: string
 ): Promise<
@@ -341,7 +365,10 @@ export async function pollGithubDeviceFlow(
 > {
   if (!cfg.githubClientId) return { state: "error", status: 503, error: "github_device_not_configured" };
   const now = Math.floor(Date.now() / 1000);
-  const row = db.prepare("SELECT * FROM auth_challenges WHERE id = ? AND kind = 'github_device'").get(ticket) as Record<string, unknown> | undefined;
+  const row = await db.queryOne<Record<string, unknown>>(
+    "SELECT * FROM auth_challenges WHERE id = ? AND kind = 'github_device'",
+    [ticket]
+  );
   if (!row) return { state: "error", status: 404, error: "ticket_not_found" };
   if (Number(row.consumed) === 1) return { state: "error", status: 409, error: "ticket_consumed" };
   if (Number(row.expires_at) < now) return { state: "error", status: 410, error: "ticket_expired" };
@@ -372,8 +399,8 @@ export async function pollGithubDeviceFlow(
   if (!userResp.ok) return { state: "error", status: 502, error: "github_user_fetch_failed" };
   const ghUser = (await userResp.json()) as { id: number; login: string; name?: string; avatar_url?: string };
 
-  db.prepare("UPDATE auth_challenges SET consumed = 1 WHERE id = ?").run(ticket);
-  const user = upsertUser(db, {
+  await db.run("UPDATE auth_challenges SET consumed = 1 WHERE id = ?", [ticket]);
+  const user = await upsertUser(db, {
     handle: ghUser.login,
     displayName: ghUser.name || ghUser.login,
     avatarUrl: ghUser.avatar_url ?? null,
@@ -381,6 +408,6 @@ export async function pollGithubDeviceFlow(
     githubUid: String(ghUser.id),
     githubHandle: ghUser.login,
   });
-  const { token, expiresAt } = createSession(db, user.id, "contributor_pass");
+  const { token, expiresAt } = await createSession(db, user.id, "contributor_pass");
   return { state: "authorized", user, contributor_pass: token, expires_at: expiresAt };
 }

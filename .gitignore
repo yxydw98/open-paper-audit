@@ -7,7 +7,11 @@ data/*.sqlite3-wal
 data/*.sqlite3-shm
 uploads/
 .env
+.env.local
+.env.*.local
+.vercel
 *.log
 __pycache__/
 *.pyc
 .DS_Store
+.env*

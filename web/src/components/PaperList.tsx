@@ -28,16 +28,18 @@ export function PaperList({
 }: Props) {
   const filters = [
     { id: "all", label: t("filterAll", lang) },
+    { id: "pending_llm", label: t("filterPending", lang) },
     { id: "dual_confirmed", label: t("filterDual", lang) },
     { id: "disputed", label: t("filterDisputed", lang) },
     { id: "retracted", label: t("filterRetracted", lang) },
     { id: "editors_note", label: t("filterEdNote", lang) },
+    { id: "corrected", label: lang === "zh" ? "已更正" : "Corrected" },
     { id: "bilibili_1732848825", label: t("filterBili", lang) },
     { id: "other", label: t("filterOther", lang) },
   ];
 
   const journalBadgeClass = (s: string) =>
-    s === "retracted" ? "badge-danger" : s === "editors_note" || s === "expression_of_concern" ? "badge-warn" : "badge-neutral";
+    s === "retracted" ? "badge-danger" : s === "editors_note" || s === "expression_of_concern" ? "badge-warn" : s === "corrected" ? "badge-info" : "badge-neutral";
 
   const auditBadgeClass = (s: string) =>
     s === "dual_confirmed" ? "badge-danger" : s === "disputed" ? "badge-warn" : s === "no_issues_found" ? "badge-ok" : "badge-info";

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,10 +8,10 @@ export const ROOT_DIR = path.resolve(__dirname, "../..");
 export interface AppConfig {
   port: number;
   appOrigin: string;
+  databaseUrl: string;
   dbPath: string;
   seedPath: string;
   webDistPath: string;
-  auditorScriptPath: string;
   sessionSecret: string;
   allowDevLogin: boolean;
   githubClientId: string;
@@ -28,18 +29,36 @@ export interface AppConfig {
   geminiNeonThinkingLevel: string;
 }
 
+function resolveSeedPath(): string {
+  const candidates = [
+    path.join(process.cwd(), "data", "seed_papers.json"),
+    path.join(ROOT_DIR, "data", "seed_papers.json"),
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return candidates[0];
+}
+
 export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
   const port = Number(process.env.PORT ?? 8787);
-  const appOrigin = (process.env.APP_ORIGIN ?? `http://localhost:${port}`).replace(/\/+$/, "");
+  const vercelOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "";
+  const appOrigin = (process.env.APP_ORIGIN || vercelOrigin || `http://localhost:${port}`).replace(/\/+$/, "");
+  const databaseUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || "").trim();
+
   return {
     port,
     appOrigin,
+    databaseUrl,
     dbPath: process.env.DB_PATH
       ? path.resolve(ROOT_DIR, process.env.DB_PATH)
       : path.join(ROOT_DIR, "data", "audit.sqlite3"),
-    seedPath: path.join(ROOT_DIR, "data", "seed_papers.json"),
+    seedPath: resolveSeedPath(),
     webDistPath: path.join(ROOT_DIR, "web", "dist"),
-    auditorScriptPath: path.join(ROOT_DIR, "auditor", "forensic_scan.py"),
     sessionSecret: process.env.SESSION_SECRET ?? "open-paper-audit-dev-secret-change-me",
     allowDevLogin: process.env.ALLOW_DEV_LOGIN === "1",
     githubClientId: (process.env.GITHUB_CLIENT_ID ?? "").trim(),

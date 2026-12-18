@@ -1,8 +1,9 @@
 {
   "name": "open-paper-audit",
-  "version": "0.1.0",
-  "description": "OpenAudit Desk (开放论文核验台) — Open-source bilingual academic paper integrity audit platform with Goldbach.tech-style auth, deterministic Source Data forensics, and dual-model verification (GPT-6.3 Astra High + Gemini Neon High).",
+  "version": "0.2.0",
+  "description": "OpenAudit Desk (开放论文核验台) — Open-source bilingual academic paper integrity audit platform running 100% on Vercel (Neon Postgres + TypeScript XLSX forensics + dual-model verification).",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "npm --prefix server run build && npm --prefix web run build",
@@ -16,5 +17,21 @@
     "test": "npm run test:auditor && npm --prefix server test",
     "test:auditor": "python3 -m unittest discover -s auditor -p \"test_*.py\" -v",
     "test:server": "npm --prefix server test"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@vercel/functions": "^3.9.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "fast-xml-parser": "^5.2.5",
+    "fflate": "^0.8.2",
+    "multer": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.2",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
   }
 }

@@ -55,7 +55,7 @@ export default function App() {
     const params: Record<string, string> = {};
     if (query.trim()) params.q = query.trim();
     if (filter === "dual_confirmed" || filter === "disputed" || filter === "pending_llm") params.status = filter;
-    else if (filter === "retracted" || filter === "editors_note") params.journal_status = filter;
+    else if (filter === "retracted" || filter === "editors_note" || filter === "corrected") params.journal_status = filter;
     else if (filter === "bilibili_1732848825" || filter === "other") params.source = filter;
     api.papers(params)
       .then((res) => setPapers(res.items))

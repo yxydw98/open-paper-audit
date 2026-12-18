@@ -50,6 +50,34 @@
       "name_zh": "上海大学",
       "country": "CN",
       "org_type": "university"
+    },
+    {
+      "slug": "wuhan-university",
+      "name_en": "Wuhan University",
+      "name_zh": "武汉大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "shenzhen-university",
+      "name_en": "Shenzhen University",
+      "name_zh": "深圳大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "east-china-normal-university",
+      "name_en": "East China Normal University",
+      "name_zh": "华东师范大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "csu-xiangya-hospital",
+      "name_en": "Central South University Xiangya Hospital",
+      "name_zh": "中南大学湘雅医院",
+      "country": "CN",
+      "org_type": "hospital"
     }
   ],
   "authors": [
@@ -136,6 +164,66 @@
       "name_en": "Jiacan Su",
       "name_zh": "苏佳灿",
       "primary_org_slug": "shanghai-university"
+    },
+    {
+      "slug": "zequn-lu",
+      "name_en": "Zequn Lu",
+      "name_zh": "Zequn Lu",
+      "primary_org_slug": "wuhan-university"
+    },
+    {
+      "slug": "jianbo-tian",
+      "name_en": "Jianbo Tian",
+      "name_zh": "Jianbo Tian",
+      "primary_org_slug": "wuhan-university"
+    },
+    {
+      "slug": "xiaoping-miao",
+      "name_en": "Xiaoping Miao",
+      "name_zh": "缪小平",
+      "primary_org_slug": "wuhan-university"
+    },
+    {
+      "slug": "wei-guo-zhu",
+      "name_en": "Wei-Guo Zhu",
+      "name_zh": "朱卫国",
+      "primary_org_slug": "shenzhen-university"
+    },
+    {
+      "slug": "dali-li",
+      "name_en": "Dali Li",
+      "name_zh": "李大力",
+      "primary_org_slug": "east-china-normal-university"
+    },
+    {
+      "slug": "guanghua-lei",
+      "name_en": "Guanghua Lei",
+      "name_zh": "雷光华",
+      "primary_org_slug": "csu-xiangya-hospital"
+    },
+    {
+      "slug": "chao-zeng",
+      "name_en": "Chao Zeng",
+      "name_zh": "曾超",
+      "primary_org_slug": "csu-xiangya-hospital"
+    },
+    {
+      "slug": "changjun-li",
+      "name_en": "Changjun Li",
+      "name_zh": "李长俊",
+      "primary_org_slug": "csu-xiangya-hospital"
+    },
+    {
+      "slug": "xianghang-luo",
+      "name_en": "Xianghang Luo",
+      "name_zh": "罗湘杭",
+      "primary_org_slug": "csu-xiangya-hospital"
+    },
+    {
+      "slug": "haiyan-zhou",
+      "name_en": "Haiyan Zhou",
+      "name_zh": "周海燕",
+      "primary_org_slug": "csu-xiangya-hospital"
     }
   ],
   "papers": [
@@ -148,15 +236,15 @@
       "retraction_doi": null,
       "journal_status": "editors_note",
       "status_note": "Editor's Note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full.",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 100,
-      "consensus_severity": 98,
+      "consensus_severity": 100,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 16,
-      "summary_en": "Systematic Source Data fabrication spanning nearly every main and extended figure: 39 live dragged arithmetic formulas in ED Fig. 9g (mouse weights), human HCC TMA scores copied as mouse tumors (Fig. 2a → ED Fig. 2a), shared .075/.08/.98 decimal fingerprints across 6 groups (Fig. 1a/1b/1i), altered Hep3B FIDAS-5 values between Fig. 6b and ED Fig. 9c, and broken raw-image Figshare link (404). Nature Cancer posted an Editor's Note on 17 Dec 2026; Fudan University confirmed misconduct.",
-      "summary_zh": "源数据造假遍及几乎所有主图与扩展数据图：ED Fig. 9g（小鼠体重）残留 39 个拖拽算术公式；人类 HCC 组织芯片数据被原样复制到小鼠肿瘤（Fig. 2a → ED Fig. 2a）；Fig. 1a/1b/1i 共 6 组独立数据共享完全相同的小数尾数 .075/.08/.98；Fig. 6b 与 ED Fig. 9c 间 3 只小鼠数值被修改；原始图像 Figshare 链接返回 404。Nature Cancer 于 2026 年 12 月 17 日发布编辑部关切声明，复旦大学确认学术不端。",
+      "summary_en": "Systematic Source Data anomalies across main and extended figures: 39 live dragged formulas in ED Fig. 9g (mouse weights), human HCC TMA scores copied as mouse tumors (Fig. 2a → ED Fig. 2a), shared .075/.08/.98 decimal fingerprints across 6 groups (Fig. 1a/1b/1i), altered Hep3B FIDAS-5 values between Fig. 6b and ED Fig. 9c, and broken raw-image Figshare link (404). Nature Cancer posted an Editor's Note on 17 Dec 2026; Fudan University confirmed misconduct.",
+      "summary_zh": "源数据异常遍及几乎所有主图与扩展数据图：ED Fig. 9g（小鼠体重）残留 39 个拖拽算术公式；人类 HCC 组织芯片数据被复制到小鼠肿瘤（Fig. 2a → ED Fig. 2a）；Fig. 1a/1b/1i 共 6 组独立数据共享 .075/.08/.98 小数尾数；Fig. 6b 与 ED Fig. 9c 间 3 只小鼠数值不一致；原始图像 Figshare 链接返回 404。Nature Cancer 于 2026-12-17 发布编辑部关切声明，复旦大学确认学术不端。",
       "org_slugs": [
         {
           "slug": "fudan-university",
@@ -218,7 +306,7 @@
           "file_name": "MOESM16_ESM.xlsx ↔ MOESM33_ESM.xlsx",
           "location": "Fig. 6b Row 15 vs ED Fig. 9c K11:K16",
           "summary_en": "Three Hep3B FIDAS-5 tumor volumes differ between Fig. 6b Day 12 and ED Fig. 9c Endpoint (575 vs 543.414, 581 vs 477.404, 434.368 vs 334.368), directionally improving p-values in both comparisons.",
-          "summary_zh": "Hep3B FIDAS-5 组有 3 只小鼠的肿瘤体积在 Fig. 6b 第 12 天与 ED Fig. 9c 终点之间不一致（575 对 543.414、581 对 477.404、434.368 对 334.368），恰好双向压低了两组对比的 p 值。",
+          "summary_zh": "Hep3B FIDAS-5 组有 3 只小鼠的肿瘤体积在 Fig. 6b 第 12 天与 ED Fig. 9c 终点之间不一致（575 对 543.414、581 对 477.404、434.368 对 334.368），双向压低了两组对比的 p 值。",
           "evidence": {
             "p_veh_vs_fidas_6b": 0.005,
             "p_veh_vs_fidas_9c": 0.0039,
@@ -766,33 +854,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 98,
-          "reasoning_en": "Deterministic inspection confirms severe, multi-figure fabrication rather than clerical error. The 39 live dragged Excel formulas generating mouse body weights in MOESM33_ESM.xlsx (ED Fig. 9g), cross-species copy-paste between Fig. 2a and ED Fig. 2a, shared multi-digit decimal fingerprints (.075/.08/.98), and selective endpoint edits between Fig. 6b and ED Fig. 9c collectively invalidate the study's central conclusions.",
-          "reasoning_zh": "确定性核查证实该论文存在严重且跨多张图表的系统性数据伪造，绝非笔误。ED Fig. 9g 残留的 39 个拖拽生成体重公式、Fig. 2a 至 ED Fig. 2a 的跨物种数据复制、6 组独立数据共享的 .075/.08/.98 小数指纹，以及 Fig. 6b 与 ED Fig. 9c 的选择性数值修改共同导致论文核心结论不可信。",
-          "key_findings": [
-            "Human HCC patient TMA IHC scores (Fig. 2a) were copied verbatim as mouse MYC;Trp53KO orthotopic and DEN-induced tumor scores (ED Fig. 2a); D",
-            "Three Hep3B FIDAS-5 tumor volumes differ between Fig. 6b Day 12 and ED Fig. 9c Endpoint (575 vs 543.414, 581 vs 477.404, 434.368 vs 334.368)",
-            "6 independent numeric triplets share the exact same multi-digit fractional endings ['.075', '.08', '.98']."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 98,
-          "reasoning_en": "Independent review corroborates pervasive integrity failures across the published Source Data archive. Both machine-verifiable spreadsheet artifacts (live formulas, IEEE 754 pasted tails, exact duplicate/shifted arrays) and the 2026-12-17 Nature Cancer Editor's Note align with high confidence on retraction-level misconduct.",
-          "reasoning_zh": "独立交叉复核确认已公开源数据压缩包存在普遍的诚信问题。机器可验证的表格异常（残留公式、IEEE 754 粘贴浮点尾数、完全重复及常数平移数组）与 2026 年 12 月 17 日 Nature Cancer 编辑部关切声明高度一致，属于达到撤稿级别的严重学术不端。",
-          "key_findings": [
-            "人类肝癌患者组织芯片 IHC 评分（Fig. 2a）被逐项复制到小鼠原位癌及 DEN 诱导肝癌评分（ED Fig. 2a）；DEN 癌旁组织数值等于 Myc;p53 癌旁组织整体加 10。",
-            "Hep3B FIDAS-5 组有 3 只小鼠的肿瘤体积在 Fig. 6b 第 12 天与 ED Fig. 9c 终点之间不一致（575 对 543.414、581 对 477.404、434.368 对 334.368），恰好双向压低了两组",
-            "6 组独立实验的三重复数据共享完全相同的多位小数尾数 ['.075', '.08', '.98']。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -805,15 +885,15 @@
       "retraction_doi": "10.1038/s41589-026-02346-3",
       "journal_status": "retracted",
       "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 88,
-      "consensus_severity": 92,
+      "consensus_severity": 88,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 14,
-      "summary_en": "Retracted by Nature Chemical Biology on 7 October 2026 (Retraction Note 10.1038/s41589-026-02346-3) due to regular decimal-digit patterns across multiple quantitative Source Data files. Forensic scan detects pervasive IEEE 754 pasted-formula tails across 11 of 14 scanned XLSX files.",
-      "summary_zh": "已于 2026 年 10 月 7 日被 Nature Chemical Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41589-026-02346-3），原因为多张定量图表源数据小数点后呈异常规律性分布。确定性扫描在前 14 份 XLSX 文件中的 11 份检测到大量 IEEE 754 粘贴公式浮点尾数。",
+      "summary_en": "Retracted by Nature Chemical Biology on 7 October 2026 (Retraction Note 10.1038/s41589-026-02346-3) due to regular decimal-digit patterns across quantitative Source Data files. Forensic scan detected IEEE 754 pasted-formula tails in 11 of 14 scanned XLSX workbooks.",
+      "summary_zh": "已于 2026-10-07 被 Nature Chemical Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41589-026-02346-3），原因为多张定量源数据小数点后呈异常规律性分布。确定性扫描在前 14 份 XLSX 中 11 份检测到 IEEE 754 粘贴公式浮点尾数。",
       "org_slugs": [
         {
           "slug": "fudan-university",
@@ -1155,33 +1235,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 92,
-          "reasoning_en": "Confirmed retraction-grade data integrity failure. Eleven of the fourteen scanned Source Data workbooks exhibit extensive IEEE 754 floating-point paste artifacts consistent with spreadsheet-generated values, corroborated by Nature Chemical Biology's official October 2026 Retraction Note.",
-          "reasoning_zh": "确认为撤稿级数据诚信问题。扫描的 14 份源数据工作簿中有 11 份出现大面积 IEEE 754 浮点粘贴尾数，与电子表格公式批量生成数据特征吻合，并已获 2026 年 10 月 Nature Chemical Biology 官方撤稿声明印证。",
-          "key_findings": [
-            "Detected 59 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
-            "Detected 10 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
-            "Detected 11 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 92,
-          "reasoning_en": "Independent audit aligns with the publisher's retraction decision. Repeated floating-point calculation artifacts across numerous quantitative spreadsheets undermine confidence in raw experimental provenance.",
-          "reasoning_zh": "独立核验与期刊撤稿决定一致。大量定量工作簿中反复出现的浮点计算粘贴痕迹，表明源数据缺乏可靠的原始实验溯源。",
-          "key_findings": [
-            "检测到 59 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
-            "检测到 10 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
-            "检测到 11 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -1191,18 +1263,18 @@
       "journal": "Nature",
       "published_date": "2024-11-20",
       "article_url": "https://doi.org/10.1038/s41586-024-08248-5",
-      "retraction_doi": null,
+      "retraction_doi": "10.1038/s41586-026-10942-5",
       "journal_status": "retracted",
       "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 100,
-      "consensus_severity": 97,
+      "consensus_severity": 100,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 14,
-      "summary_en": "Retracted by Nature following public exposure by Bilibili 1732848825 and Tongji University's formal investigation. Automated forensic scan flags 55 critical and 16 high-severity anomalies in the first 14 Source Data workbooks, including over 1,500 live formula cells (Fig. 5, ED Fig. 8, ED Fig. 10) and extensive cross-file duplicate series.",
-      "summary_zh": "在 B 站 UP 主 1732848825 公开曝光及同济大学正式调查后，已被 Nature 官方撤稿。自动取证扫描在前 14 份源数据工作簿中检出 55 项严重与 16 项高危异常，包括逾 1,500 个残留算术/拖拽公式单元格（Fig. 5、ED Fig. 8、ED Fig. 10）及大量跨文件完全重复数值序列。",
+      "summary_en": "Retracted by Nature (Retraction Note 10.1038/s41586-026-10942-5) following public exposure by Bilibili 1732848825 and Tongji University's formal investigation. Forensic scan flags 55 critical and 16 high-severity anomalies in the first 14 workbooks, including >1,500 live formula cells.",
+      "summary_zh": "经 B 站 UP 主 1732848825 公开曝光及同济大学正式调查后，已被 Nature 官方撤稿（撤稿声明 DOI: 10.1038/s41586-026-10942-5）。自动扫描在前 14 份源数据工作簿中检出 55 项严重与 16 项高危异常（含逾 1,500 个残留公式单元格）。",
       "org_slugs": [
         {
           "slug": "tongji-university",
@@ -1900,33 +1972,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 97,
-          "reasoning_en": "High-confidence confirmation of pervasive Source Data anomalies. Live formula counts exceed 1,500 cells across three separate workbooks alongside widespread duplicate numeric arrays, fully consistent with Nature's retraction and institutional disciplinary action.",
-          "reasoning_zh": "高置信度确认存在系统性源数据异常。三份工作簿共检出逾 1,500 个残留公式单元格，并伴随大范围重复数值数组，与 Nature 官方撤稿及高校纪律处分完全一致。",
-          "key_findings": [
-            "Found 1057 live arithmetic/dragged formula cell(s) in MOESM8_ESM.xlsx (Source Data Fig. 5) instead of raw measurements.",
-            "Found 128 live arithmetic/dragged formula cell(s) in MOESM15_ESM.xlsx (Source Data Extended Data Fig. 8) instead of raw measurements.",
-            "Found 336 live arithmetic/dragged formula cell(s) in MOESM17_ESM.xlsx (Source Data Extended Data Fig. 10) instead of raw measurements."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 97,
-          "reasoning_en": "Dual-check confirms critical reproducibility and provenance failures. Multiple sheets rely on live formulas and duplicated series rather than primary measurements, validating the Retraction status.",
-          "reasoning_zh": "双模型复核确认存在严重的可复现性与数据溯源失败。多张工作表依赖残留公式与重复序列而非原始测量值，与撤稿状态完全吻合。",
-          "key_findings": [
-            "在 MOESM8_ESM.xlsx（Source Data Fig. 5）中发现 1057 个残留算术/拖拽生成公式单元格，而非原始测量值。",
-            "在 MOESM15_ESM.xlsx（Source Data Extended Data Fig. 8）中发现 128 个残留算术/拖拽生成公式单元格，而非原始测量值。",
-            "在 MOESM17_ESM.xlsx（Source Data Extended Data Fig. 10）中发现 336 个残留算术/拖拽生成公式单元格，而非原始测量值。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -1939,15 +2003,15 @@
       "retraction_doi": "10.1038/s43018-026-01224-0",
       "journal_status": "retracted",
       "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 100,
-      "consensus_severity": 94,
+      "consensus_severity": 100,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 14,
-      "summary_en": "Retracted by Nature Cancer in July 2026 (Retraction Note 10.1038/s43018-026-01224-0) after public whistleblowing by Bilibili 1732848825 and Nankai University's investigation. Live scan identifies 28 anomalies across the first 14 XLSX files, including leftover formula cells, IEEE 754 float tails, and cross-panel anomalies.",
-      "summary_zh": "经 B 站 UP 主 1732848825 公开举报及南开大学调查，已于 2026 年 7 月被 Nature Cancer 正式撤稿（撤稿声明 DOI: 10.1038/s43018-026-01224-0）。实时扫描在前 14 份 XLSX 文件中识别出 28 项异常，包括残留公式单元格与浮点尾数等。",
+      "summary_en": "Retracted by Nature Cancer in July 2026 (Retraction Note 10.1038/s43018-026-01224-0) after public whistleblowing and Nankai University's investigation. Live scan identifies 28 anomalies across the first 14 XLSX files.",
+      "summary_zh": "经公开举报及南开大学调查，已于 2026 年 7 月被 Nature Cancer 正式撤稿（撤稿声明 DOI: 10.1038/s43018-026-01224-0）。实时扫描在前 14 份 XLSX 中识别出 28 项异常。",
       "org_slugs": [
         {
           "slug": "nankai-university",
@@ -2684,33 +2748,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 94,
-          "reasoning_en": "Confirmed retraction-level integrity issues combining deterministic spreadsheet anomalies (leftover formulas and pasted-value float tails) with Nankai University's investigation and Nature Cancer's official July 2026 retraction.",
-          "reasoning_zh": "确认存在撤稿级数据诚信问题。确定性表格异常（残留公式与浮点粘贴尾数）与南开大学调查结论及 Nature Cancer 2026 年 7 月官方撤稿相互印证。",
-          "key_findings": [
-            "Found 1 live arithmetic/dragged formula cell(s) in MOESM4_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
-            "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:B3:B12 and MOESM13_ESM.xlsx:C3:C12.",
-            "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:D3:D12 and MOESM13_ESM.xlsx:E3:E12."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 94,
-          "reasoning_en": "Independent assessment concurs with confirmed_issues. The automated findings and official retraction notice establish that the published quantitative data cannot be relied upon.",
-          "reasoning_zh": "独立评估一致判定为确认存在问题（confirmed_issues）。自动检测发现与官方撤稿声明表明论文定量数据已不可信。",
-          "key_findings": [
-            "在 MOESM4_ESM.xlsx（Source Data Fig. 1）中发现 1 个残留算术/拖拽生成公式单元格，而非原始测量值。",
-            "在 MOESM7_ESM.xlsx:B3:B12 与 MOESM13_ESM.xlsx:C3:C12 之间发现完全相同的数值序列（n=10）。",
-            "在 MOESM7_ESM.xlsx:D3:D12 与 MOESM13_ESM.xlsx:E3:E12 之间发现完全相同的数值序列（n=10）。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -2723,15 +2779,15 @@
       "retraction_doi": "10.1038/s41556-026-02090-9",
       "journal_status": "retracted",
       "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 100,
-      "consensus_severity": 96,
+      "consensus_severity": 100,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 14,
-      "summary_en": "Retracted by Nature Cell Biology on 1 October 2026 (Retraction Note 10.1038/s41556-026-02090-9) following public exposure and institutional review. Automated scan detects 52 findings across 14 XLSX files, including hundreds of live formula cells across Figs. 1, 6, 7, 8 and Extended Data Figs., plus exact duplicate numeric series.",
-      "summary_zh": "经公开曝光与机构核查，已于 2026 年 10 月 1 日被 Nature Cell Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41556-026-02090-9）。自动扫描在 14 份 XLSX 文件中检出 52 项异常，包括主图及扩展数据图中的数百个残留公式单元格及完全重复数据序列。",
+      "summary_en": "Retracted by Nature Cell Biology on 1 October 2026 (Retraction Note 10.1038/s41556-026-02090-9). Automated scan detects 52 findings across 14 XLSX files, including hundreds of live formula cells and exact duplicate numeric series.",
+      "summary_zh": "已于 2026-10-01 被 Nature Cell Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41556-026-02090-9）。自动扫描在 14 份 XLSX 中检出 52 项异常，含数百个残留公式单元格及完全重复数据序列。",
       "org_slugs": [
         {
           "slug": "sun-yat-sen-university-cancer-center",
@@ -3205,33 +3261,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 96,
-          "reasoning_en": "Strong deterministic evidence of unverified/constructed spreadsheet entries: over 800 live formula cells across multiple figure workbooks and exact duplicate series between independent panels. Matches the official October 2026 retraction.",
-          "reasoning_zh": "存在强有力的确定性表格异常证据：多份图表工作簿共残留逾 800 个公式单元格，且不同独立面板间存在完全重复序列，与 2026 年 10 月官方撤稿一致。",
-          "key_findings": [
-            "Found 108 live arithmetic/dragged formula cell(s) in MOESM3_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
-            "Found 79 live arithmetic/dragged formula cell(s) in MOESM5_ESM.xlsx (Source Data Fig. 2) instead of raw measurements.",
-            "Found 103 live arithmetic/dragged formula cell(s) in MOESM7_ESM.xlsx (Source Data Fig. 3) instead of raw measurements."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 96,
-          "reasoning_en": "Verified critical spreadsheet irregularities spanning main and extended data figures, directly aligning with Nature Cell Biology's official retraction notice (10.1038/s41556-026-02090-9).",
-          "reasoning_zh": "核实主图与扩展数据图存在多处严重表格异常，与 Nature Cell Biology 官方撤稿声明（10.1038/s41556-026-02090-9）直接对应。",
-          "key_findings": [
-            "在 MOESM3_ESM.xlsx（Source Data Fig. 1）中发现 108 个残留算术/拖拽生成公式单元格，而非原始测量值。",
-            "在 MOESM5_ESM.xlsx（Source Data Fig. 2）中发现 79 个残留算术/拖拽生成公式单元格，而非原始测量值。",
-            "在 MOESM7_ESM.xlsx（Source Data Fig. 3）中发现 103 个残留算术/拖拽生成公式单元格，而非原始测量值。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -3244,15 +3292,15 @@
       "retraction_doi": null,
       "journal_status": "editors_note",
       "status_note": "Editor’s Note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full",
-      "audit_status": "disputed",
+      "audit_status": "pending_llm",
       "forensic_score": 8,
-      "consensus_severity": 48,
+      "consensus_severity": 8,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 14,
-      "summary_en": "Nature Cell Biology has issued a formal Editor's Note alerting readers that reliability concerns have been raised and remain under investigation. Automated XLSX scan (capped at first 14 of 28 files) flagged only 1 medium IEEE 754 finding, so remaining files and image/flow data require manual/extended review.",
-      "summary_zh": "Nature Cell Biology 已发布正式编辑部关切声明，提示数据可靠性受到质疑且调查仍在进行。自动 XLSX 扫描（当前仅限前 14/28 份文件）仅检出 1 项中危 IEEE 754 浮点尾数提示，其余 14 份表格及图像/流式数据仍需进一步核查。",
+      "summary_en": "Nature Cell Biology posted a formal Editor's Note alerting readers to reliability concerns under investigation. Automated XLSX scan (capped at first 14 of 28 files) flagged 1 medium IEEE 754 finding; remaining files require extended review.",
+      "summary_zh": "Nature Cell Biology 已发布编辑部关切声明，提示数据可靠性正接受调查。自动扫描（当前仅限前 14/28 份文件）检出 1 项中危 IEEE 754 提示，其余文件需进一步复核。",
       "org_slugs": [
         {
           "slug": "sun-yat-sen-university",
@@ -3299,29 +3347,25 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
+          "audit_mode": "unconfigured",
           "verdict": "needs_review",
-          "confidence": 0.72,
-          "severity_score": 40,
-          "reasoning_en": "Marks as needs_review: while Nature Cell Biology posted a formal Editor's Note citing reliability concerns, the first 14 scanned spreadsheets show only minor float-tail indicators. Full 28-file scan and image forensics are required before confirming spreadsheet fabrication.",
-          "reasoning_zh": "标记为需进一步审查（needs_review）：尽管 Nature Cell Biology 已发布正式编辑部关切声明，但前 14 份已扫描表格仅见轻微浮点尾数提示，需完成全部 28 份表格与图像取证后方可下定论。",
-          "key_findings": [
-            "Detected 8 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas."
-          ]
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.78,
-          "severity_score": 56,
-          "reasoning_en": "Flags confirmed_issues cautiously based on the active Nature Cell Biology Editor's Note and institutional disciplinary action, while emphasizing that deterministic tabular evidence in the first 14 files alone is limited.",
-          "reasoning_zh": "结合 Nature Cell Biology 编辑部关切声明与公开机构通报暂标注为高度可疑，但同时强调仅就前 14 份源数据表格而言，确定性异常证据尚有限。",
-          "key_findings": [
-            "检测到 8 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     },
@@ -3334,15 +3378,15 @@
       "retraction_doi": null,
       "journal_status": "editors_note",
       "status_note": "Editor’s note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full.",
-      "audit_status": "dual_confirmed",
+      "audit_status": "pending_llm",
       "forensic_score": 100,
-      "consensus_severity": 91,
+      "consensus_severity": 100,
       "source_channel": "bilibili_1732848825",
       "source_url": "https://space.bilibili.com/1732848825",
       "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
       "source_files_count": 8,
-      "summary_en": "Nature Nanotechnology has posted a formal Editor's Note alerting readers to reliability concerns under investigation. Live scan across all 8 XLSX files detects 10 critical and 6 high-severity anomalies in MOESM3_ESM.xlsx, including massive exact duplicate numeric columns (n=1803, n=1722) and constant-offset shifts.",
-      "summary_zh": "Nature Nanotechnology 已发布正式编辑部关切声明，提示数据可靠性正接受调查。对全部 8 份 XLSX 文件的实时扫描在 MOESM3_ESM.xlsx 中检出 10 项严重与 6 项高危异常，包括大段完全重复数值列（n=1803、n=1722）及常数平移序列。",
+      "summary_en": "Nature Nanotechnology posted a formal Editor's Note alerting readers to reliability concerns under investigation. Live scan across all 8 XLSX files detects 10 critical and 6 high-severity anomalies in MOESM3_ESM.xlsx.",
+      "summary_zh": "Nature Nanotechnology 已发布编辑部关切声明。对全部 8 份 XLSX 的实时扫描在 MOESM3_ESM.xlsx 中检出 10 项严重与 6 项高危异常。",
       "org_slugs": [
         {
           "slug": "shanghai-university",
@@ -4038,33 +4082,992 @@
           "model_slot": "gpt_astra_high",
           "model_id": "gpt-6.3-astra",
           "reasoning_effort": "high",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.96,
-          "severity_score": 91,
-          "reasoning_en": "Confirmed substantial tabular anomalies: MOESM3_ESM.xlsx contains long exact-duplicate numeric blocks (up to n=1,803 rows) and constant-offset shifted columns across paired experimental series, aligning with the active Editor's Note.",
-          "reasoning_zh": "确认存在显著表格数据异常：MOESM3_ESM.xlsx 包含超长完全重复数值块（最长 n=1,803 行）及常数平移列，与现行编辑部关切声明相符。部分光谱/轴列可能共享横坐标，建议人工复核原始仪器导出文件。",
-          "key_findings": [
-            "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:H3:H1805.",
-            "Exact duplicate numeric series (n=1722) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:O3:O1724.",
-            "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A1816:A3618 and MOESM3_ESM.xlsx:H3:H1805."
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         },
         {
           "model_slot": "gemini_neon_high",
           "model_id": "gemini-neon",
           "reasoning_effort": "HIGH",
-          "audit_mode": "seeded_baseline",
-          "verdict": "confirmed_issues",
-          "confidence": 0.95,
-          "severity_score": 91,
-          "reasoning_en": "Dual-model review confirms high-priority duplication anomalies (including 5-point duplicate assay blocks such as B2:B6 vs D3:D7 and B9:B13 vs D11:D15) warranting primary instrument verification alongside the ongoing Nature Nanotechnology investigation.",
-          "reasoning_zh": "双模型复核确认存在高优先级重复异常（包括 B2:B6 与 D3:D7、B9:B13 与 D11:D15 等 5 点重复实验块），在 Nature Nanotechnology 调查期间需核查原始仪器数据。",
-          "key_findings": [
-            "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。",
-            "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:O3:O1724 之间发现完全相同的数值序列（n=1722）。",
-            "在 MOESM3_ESM.xlsx:A1816:A3618 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。"
-          ]
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s43018-025-01031-z",
+      "title": "Characterization of cis-regulatory elements and functional variants in colorectal cancer using epigenomics and CRISPRi screenings",
+      "journal": "Nature Cancer",
+      "published_date": "2025-08-25",
+      "article_url": "https://doi.org/10.1038/s43018-025-01031-z",
+      "retraction_doi": "10.1038/s43018-026-01317-w",
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "pending_llm",
+      "forensic_score": 0,
+      "consensus_severity": 0,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 0,
+      "summary_en": "Retracted by Nature Cancer on 8 December 2026 (Retraction Note 10.1038/s43018-026-01317-w). Authors acknowledged improper data processing and placeholder datasets in multiple figures (e.g. Fig. 7f, ED Fig. 8i). Full XLSX scan timed out on large files; metadata and retraction status verified live.",
+      "summary_zh": "已于 2026-12-08 被 Nature Cancer 正式撤稿（撤稿声明 DOI: 10.1038/s43018-026-01317-w）。作者承认在 Fig. 7f、ED Fig. 8i 等多处图件中存在不当数据处理及使用占位数据集。超大 XLSX 表格在线扫描超时，元数据与撤稿状态已实时核实。",
+      "org_slugs": [
+        {
+          "slug": "wuhan-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "zequn-lu",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "jianbo-tian",
+          "role": "co_corresponding",
+          "order": 2
+        },
+        {
+          "slug": "xiaoping-miao",
+          "role": "corresponding",
+          "order": 38
+        }
+      ],
+      "findings": [
+        {
+          "severity": "info",
+          "category": "retraction_notice",
+          "file_name": "Nature Cancer Retraction Note",
+          "location": "10.1038/s43018-026-01317-w",
+          "summary_en": "Official Retraction Note (2026-12-08) citing improper data processing and placeholder datasets (Fig. 7f, ED Fig. 8i). All 38 co-authors agreed to retraction.",
+          "summary_zh": "官方撤稿声明（2026-12-08）指出 Fig. 7f 与 ED Fig. 8i 等存在不当数据处理与占位数据集，全部 38 位作者同意撤稿。",
+          "evidence": {
+            "retraction_doi": "10.1038/s43018-026-01317-w"
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-025-08835-0",
+      "title": "Histone H1 deamidation facilitates chromatin relaxation for DNA repair",
+      "journal": "Nature",
+      "published_date": "2025-04-16",
+      "article_url": "https://doi.org/10.1038/s41586-025-08835-0",
+      "retraction_doi": null,
+      "journal_status": "editors_note",
+      "status_note": "Editor’s Note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full.",
+      "audit_status": "pending_llm",
+      "forensic_score": 0,
+      "consensus_severity": 0,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 0,
+      "summary_en": "Nature has posted a formal Editor's Note alerting readers that reliability concerns have been raised regarding this article. Automated XLSX scan timed out on large remote files; live Crossref metadata and Nature Editor's Note status are verified.",
+      "summary_zh": "Nature 已发布正式编辑部关切声明，提示该论文数据可靠性受到质疑。远程超大 XLSX 文件在线扫描超时，元数据与编辑部关切状态已实时核实。",
+      "org_slugs": [
+        {
+          "slug": "shenzhen-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "wei-guo-zhu",
+          "role": "corresponding",
+          "order": 1
+        }
+      ],
+      "findings": [
+        {
+          "severity": "info",
+          "category": "editorial_notice",
+          "file_name": "Nature Editor's Note",
+          "location": "10.1038/s41586-025-08835-0",
+          "summary_en": "Nature displays an active Editor's Note alerting readers to reliability concerns under investigation.",
+          "summary_zh": "Nature 页面已挂出正式编辑部关切声明，提示相关可靠性问题正在核查。",
+          "evidence": {
+            "journal_status": "editors_note"
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41556-020-0518-8",
+      "title": "Increasing the efficiency and targeting range of cytidine base editors through fusion of a single-stranded DNA-binding protein domain",
+      "journal": "Nature Cell Biology",
+      "published_date": "2020-05-11",
+      "article_url": "https://doi.org/10.1038/s41556-020-0518-8",
+      "retraction_doi": null,
+      "journal_status": "corrected",
+      "status_note": "",
+      "audit_status": "pending_llm",
+      "forensic_score": 100,
+      "consensus_severity": 100,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 6,
+      "summary_en": "Nature Cell Biology issued an Author Correction following post-publication review. Live scan across the first 6 XLSX files detects 29 findings (score 100); requires independent review to distinguish corrected tables from remaining anomalies.",
+      "summary_zh": "经发表后核查，Nature Cell Biology 已发布作者更正（Author Correction）。前 6 份 XLSX 实时扫描检出 29 项提示（分数 100），需结合更正声明区分已修正表格与剩余差异。",
+      "org_slugs": [
+        {
+          "slug": "east-china-normal-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "dali-li",
+          "role": "corresponding",
+          "order": 1
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "Fig.4a!E6..M80",
+          "summary_en": "Found 195 live arithmetic/dragged formula cell(s) in MOESM7_ESM.xlsx (Source Data Fig. 4) instead of raw measurements.",
+          "summary_zh": "在 MOESM7_ESM.xlsx（Source Data Fig. 4）中发现 195 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 195,
+            "samples": [
+              "E6: =AVERAGE(B6:D6) (val=35.566666666666663)",
+              "I6: =AVERAGE(F6:H6) (val=53.733333333333327)",
+              "M6: =AVERAGE(J6:L6) (val=0)",
+              "E7: [shared si=0] (val=0.5)",
+              "I7: [shared si=1] (val=7.6000000000000005)",
+              "M7: [shared si=2] (val=0)",
+              "E8: [shared si=0] (val=0.46666666666666662)",
+              "I8: [shared si=1] (val=4.9666666666666668)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "B9:B14 vs E9:E18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:B9:B14 and MOESM4_ESM.xlsx:E9:E18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:B9:B14 与 MOESM4_ESM.xlsx:E9:E18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "B9:B14",
+              "header": "BE4max Rep.1",
+              "values": [
+                24.1,
+                25.2,
+                21.3,
+                17.9,
+                5.6,
+                2.5
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "E9:E18",
+              "header": "",
+              "values": [
+                24.1,
+                25.2,
+                21.3,
+                17.9,
+                5.6,
+                2.5
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "C9:C14 vs F9:F18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:C9:C14 and MOESM4_ESM.xlsx:F9:F18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:C9:C14 与 MOESM4_ESM.xlsx:F9:F18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "C9:C14",
+              "header": "Rep.2",
+              "values": [
+                23.7,
+                24.7,
+                20.8,
+                17.4,
+                5.6,
+                2.5
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "F9:F18",
+              "header": "",
+              "values": [
+                23.7,
+                24.7,
+                20.8,
+                17.4,
+                5.6,
+                2.5
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "D9:D14 vs G9:G18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:D9:D14 and MOESM4_ESM.xlsx:G9:G18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D9:D14 与 MOESM4_ESM.xlsx:G9:G18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D9:D14",
+              "header": "Rep.3",
+              "values": [
+                24.3,
+                25.9,
+                21.4,
+                17.9,
+                5.2,
+                2.5
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "G9:G18",
+              "header": "",
+              "values": [
+                24.3,
+                25.9,
+                21.4,
+                17.9,
+                5.2,
+                2.5
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "T9:T14 vs U9:U14",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:T9:T14 and MOESM4_ESM.xlsx:U9:U14.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:T9:T14 与 MOESM4_ESM.xlsx:U9:U14 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "T9:T14",
+              "header": "BRCA2-OB2-BE4max Rep.1",
+              "values": [
+                9.2,
+                9.3,
+                7.9,
+                7.3,
+                6.2,
+                5.6
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "U9:U14",
+              "header": "Rep.2",
+              "values": [
+                9.2,
+                9.3,
+                7.9,
+                7.3,
+                6.2,
+                5.6
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "AI9:AI14 vs B9:B18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:AI9:AI14 and MOESM4_ESM.xlsx:B9:B18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:AI9:AI14 与 MOESM4_ESM.xlsx:B9:B18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "AI9:AI14",
+              "header": "hyBE4max Rep.1",
+              "values": [
+                49.5,
+                49.2,
+                49.0,
+                50.1,
+                49.1,
+                47.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "B9:B18",
+              "header": "",
+              "values": [
+                49.5,
+                49.2,
+                49.0,
+                50.1,
+                49.1,
+                47.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "AJ9:AJ14 vs C9:C18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:AJ9:AJ14 and MOESM4_ESM.xlsx:C9:C18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:AJ9:AJ14 与 MOESM4_ESM.xlsx:C9:C18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "AJ9:AJ14",
+              "header": "Rep.2",
+              "values": [
+                48.8,
+                48.6,
+                48.1,
+                49.7,
+                48.6,
+                46.8
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "C9:C18",
+              "header": "",
+              "values": [
+                48.8,
+                48.6,
+                48.1,
+                49.7,
+                48.6,
+                46.8
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "AK9:AK14 vs D9:D18",
+          "summary_en": "Exact duplicate numeric series (n=6) found across MOESM4_ESM.xlsx:AK9:AK14 and MOESM4_ESM.xlsx:D9:D18.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:AK9:AK14 与 MOESM4_ESM.xlsx:D9:D18 之间发现完全相同的数值序列（n=6）。",
+          "evidence": {
+            "n": 6,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "AK9:AK14",
+              "header": "Rep.3",
+              "values": [
+                43.3,
+                42.6,
+                43.4,
+                44.5,
+                44.1,
+                41.8
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D9:D18",
+              "header": "",
+              "values": [
+                43.3,
+                42.6,
+                43.4,
+                44.5,
+                44.1,
+                41.8
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "C62:C65 vs D62:D65",
+          "summary_en": "Exact duplicate numeric series (n=4) found across MOESM4_ESM.xlsx:C62:C65 and MOESM4_ESM.xlsx:D62:D65.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:C62:C65 与 MOESM4_ESM.xlsx:D62:D65 之间发现完全相同的数值序列（n=4）。",
+          "evidence": {
+            "n": 4,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "C62:C65",
+              "header": "",
+              "values": [
+                66.0,
+                62.3,
+                28.0,
+                0.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D62:D65",
+              "header": "",
+              "values": [
+                66.0,
+                62.3,
+                28.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM5_ESM.xlsx",
+          "location": "C42:C46 vs D42:D46",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [-0.2, -0.1].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [-0.2, -0.1]。",
+          "evidence": {
+            "n": 5,
+            "pearson_r": 1.0,
+            "diffs": [
+              -0.2,
+              -0.2,
+              -0.2,
+              -0.2,
+              -0.1
+            ],
+            "x": [
+              1.2,
+              65.4,
+              79.6,
+              82.6,
+              71.5
+            ],
+            "y": [
+              1.0,
+              65.2,
+              79.4,
+              82.4,
+              71.4
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM5_ESM.xlsx",
+          "location": "E4:E10 vs F4:F10",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [-0.1, 0.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [-0.1, 0.0]。",
+          "evidence": {
+            "n": 7,
+            "pearson_r": 1.0,
+            "diffs": [
+              0.0,
+              -0.1,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              70.0,
+              71.9,
+              68.0,
+              0.6,
+              0.1,
+              0.1
+            ],
+            "y": [
+              0.0,
+              69.9,
+              71.8,
+              68.0,
+              0.6,
+              0.1,
+              0.1
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM5_ESM.xlsx",
+          "location": "E42:E48 vs F42:F48",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [-0.1, 0.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [-0.1, 0.0]。",
+          "evidence": {
+            "n": 7,
+            "pearson_r": 1.0,
+            "diffs": [
+              0.0,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              86.5,
+              87.4,
+              89.5,
+              89.6,
+              89.6,
+              3.8
+            ],
+            "y": [
+              0.0,
+              86.5,
+              87.4,
+              89.4,
+              89.6,
+              89.6,
+              3.8
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "B75:B80 vs C75:C80",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9999 with only 2 distinct difference values [0.0, 0.1].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9999，且差值仅出现 2 种取值 [0.0, 0.1]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9999,
+            "diffs": [
+              0.0,
+              0.1,
+              0.0,
+              0.1,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.1,
+              2.1,
+              1.6,
+              5.8,
+              0.2,
+              0.1
+            ],
+            "y": [
+              0.1,
+              2.2,
+              1.6,
+              5.9,
+              0.2,
+              0.1
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "C5:C12 vs D5:D12",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [0.0, 0.1].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [0.0, 0.1]。",
+          "evidence": {
+            "n": 8,
+            "pearson_r": 1.0,
+            "diffs": [
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.1,
+              35.6,
+              0.5,
+              0.4,
+              0.2,
+              0.1,
+              0.1,
+              0.1
+            ],
+            "y": [
+              0.1,
+              35.6,
+              0.5,
+              0.5,
+              0.2,
+              0.1,
+              0.1,
+              0.1
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "C65:C71 vs D65:D71",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9999 with only 2 distinct difference values [0.0, 0.1].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9999，且差值仅出现 2 种取值 [0.0, 0.1]。",
+          "evidence": {
+            "n": 7,
+            "pearson_r": 0.9999,
+            "diffs": [
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.7,
+              0.5,
+              0.8,
+              0.9,
+              9.6,
+              0.1,
+              0.1
+            ],
+            "y": [
+              0.7,
+              0.5,
+              0.8,
+              1.0,
+              9.6,
+              0.1,
+              0.1
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "Fig.1c (47 cells)",
+          "summary_en": "Detected 47 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 47 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 47,
+            "samples": [
+              "O4=64.900000000000006",
+              "Z4=34.799999999999997",
+              "AC4=34.799999999999997",
+              "AD4=35.200000000000003",
+              "AE4=34.700000000000003",
+              "AH4=65.900000000000006",
+              "G5=37.200000000000003",
+              "H5=36.200000000000003",
+              "I5=36.299999999999997",
+              "J5=33.299999999999997"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "Fig.1d (28 cells)",
+          "summary_en": "Detected 28 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 28 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 28,
+            "samples": [
+              "B6=75.099999999999994",
+              "D7=4.0999999999999996",
+              "E12=17.899999999999999",
+              "F12=17.399999999999999",
+              "G12=17.899999999999999",
+              "C23=70.099999999999994",
+              "E25=17.899999999999999",
+              "C26=64.900000000000006",
+              "F26=10.199999999999999",
+              "B31=2.2999999999999998"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "Fig.1e (28 cells)",
+          "summary_en": "Detected 28 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 28 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 28,
+            "samples": [
+              "Q6=9.6999999999999993",
+              "Z6=4.4000000000000004",
+              "AG7=39.799999999999997",
+              "AH7=37.700000000000003",
+              "I12=17.899999999999999",
+              "J12=17.399999999999999",
+              "K12=17.899999999999999",
+              "L12=17.899999999999999",
+              "S12=20.100000000000001",
+              "M13=10.199999999999999"
+            ]
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s43587-024-00694-0",
+      "title": "Aged bone marrow macrophages drive systemic aging and age-related dysfunction via extracellular vesicle-mediated induction of paracrine senescence",
+      "journal": "Nature Aging",
+      "published_date": "2024-09-12",
+      "article_url": "https://doi.org/10.1038/s43587-024-00694-0",
+      "retraction_doi": null,
+      "journal_status": "corrected",
+      "status_note": "",
+      "audit_status": "pending_llm",
+      "forensic_score": 0,
+      "consensus_severity": 0,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 0,
+      "summary_en": "Nature Aging displays an Author Correction following public scrutiny and institutional review. No remote XLSX files matched the default Nature ESM pattern during automated scan.",
+      "summary_zh": "在公开质疑与机构复核后，Nature Aging 已发布作者更正（Author Correction）。自动扫描未匹配到默认格式的远程 XLSX 源数据链接。",
+      "org_slugs": [
+        {
+          "slug": "csu-xiangya-hospital",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "guanghua-lei",
+          "role": "co_corresponding",
+          "order": 1
+        },
+        {
+          "slug": "chao-zeng",
+          "role": "co_corresponding",
+          "order": 2
+        },
+        {
+          "slug": "changjun-li",
+          "role": "corresponding",
+          "order": 3
+        }
+      ],
+      "findings": [],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-023-38842-6",
+      "title": "Senescent immune cells accumulation promotes brown adipose tissue dysfunction during aging",
+      "journal": "Nature Communications",
+      "published_date": "2023-06-02",
+      "article_url": "https://doi.org/10.1038/s41467-023-38842-6",
+      "retraction_doi": "10.1038/s41467-026-79227-9",
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "pending_llm",
+      "forensic_score": 0,
+      "consensus_severity": 0,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 1,
+      "summary_en": "Retracted by Nature Communications on 9 November 2026 (Retraction Note 10.1038/s41467-026-79227-9). Live metadata and retraction notice verified directly via Crossref and Nature.com.",
+      "summary_zh": "已于 2026-11-09 被 Nature Communications 正式撤稿（撤稿声明 DOI: 10.1038/s41467-026-79227-9）。元数据与撤稿状态已通过 Crossref 与 Nature 官网实时核实。",
+      "org_slugs": [
+        {
+          "slug": "csu-xiangya-hospital",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "xianghang-luo",
+          "role": "co_corresponding",
+          "order": 1
+        },
+        {
+          "slug": "haiyan-zhou",
+          "role": "corresponding",
+          "order": 2
+        }
+      ],
+      "findings": [
+        {
+          "severity": "info",
+          "category": "retraction_notice",
+          "file_name": "Nature Communications Retraction Note",
+          "location": "10.1038/s41467-026-79227-9",
+          "summary_en": "Official Retraction Note issued 9 November 2026.",
+          "summary_zh": "2026 年 11 月 9 日发布的官方撤稿声明。",
+          "evidence": {
+            "retraction_doi": "10.1038/s41467-026-79227-9"
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live OPENAI_API_KEY to execute independent GPT-6.3 Astra (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 OPENAI_API_KEY，暂未执行 GPT-6.3 Astra (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "unconfigured",
+          "verdict": "needs_review",
+          "confidence": 0.0,
+          "severity_score": 0,
+          "reasoning_en": "Awaiting live GEMINI_API_KEY to execute independent Gemini Neon (High) verification. Deterministic Source Data forensics and official journal status below are live-verified.",
+          "reasoning_zh": "尚未配置实时 GEMINI_API_KEY，暂未执行 Gemini Neon (High) 独立核验。下方的确定性源数据取证结果与期刊官方状态均已实时核实。",
+          "key_findings": []
         }
       ]
     }

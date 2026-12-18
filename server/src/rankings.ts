@@ -1,4 +1,4 @@
-import type { DatabaseSync } from "node:sqlite";
+import type { DbClient } from "./db.js";
 
 export interface OrgRankingRow {
   id: number;
@@ -44,8 +44,8 @@ export function computeWeightedScore(
   ) / 10;
 }
 
-export function getOrgRankings(db: DatabaseSync, sortBy = "weighted_score"): OrgRankingRow[] {
-  const rows = db.prepare(`
+export async function getOrgRankings(db: DbClient, sortBy = "weighted_score"): Promise<OrgRankingRow[]> {
+  const rows = await db.query<Record<string, unknown>>(`
     SELECT
       o.id, o.slug, o.name_en, o.name_zh, o.country, o.org_type,
       COUNT(DISTINCT p.id) AS total_papers,
@@ -53,31 +53,34 @@ export function getOrgRankings(db: DatabaseSync, sortBy = "weighted_score"): Org
       COUNT(DISTINCT CASE WHEN p.journal_status = 'retracted' THEN p.id END) AS retracted_count,
       COUNT(DISTINCT CASE WHEN p.journal_status IN ('editors_note', 'expression_of_concern') THEN p.id END) AS editors_note_count,
       COALESCE(AVG(p.consensus_severity), 0) AS avg_severity,
-      COUNT(DISTINCT pa.author_id) AS author_count
+      COUNT(DISTINCT CASE WHEN a.primary_org_id = o.id THEN pa.author_id END) AS author_count
     FROM organizations o
-    LEFT JOIN paper_organizations po ON po.organization_id = o.id
-    LEFT JOIN papers p ON p.id = po.paper_id
-    LEFT JOIN paper_authors pa ON pa.paper_id = p.id AND pa.author_id IN (SELECT id FROM authors WHERE primary_org_id = o.id)
-    GROUP BY o.id
-    HAVING total_papers > 0
-  `).all() as unknown as Array<Omit<OrgRankingRow, "weighted_score">>;
+    JOIN paper_organizations po ON po.organization_id = o.id
+    JOIN papers p ON p.id = po.paper_id
+    LEFT JOIN paper_authors pa ON pa.paper_id = p.id
+    LEFT JOIN authors a ON a.id = pa.author_id
+    GROUP BY o.id, o.slug, o.name_en, o.name_zh, o.country, o.org_type
+  `);
 
   const scored: OrgRankingRow[] = rows.map((r) => {
-    const avgSev = Math.round(Number(r.avg_severity) * 10) / 10;
+    const avgSev = Math.round(Number(r.avg_severity ?? 0) * 10) / 10;
+    const retracted = Number(r.retracted_count ?? 0);
+    const edNote = Number(r.editors_note_count ?? 0);
+    const dual = Number(r.dual_confirmed_count ?? 0);
     return {
-      ...r,
-      total_papers: Number(r.total_papers),
-      dual_confirmed_count: Number(r.dual_confirmed_count),
-      retracted_count: Number(r.retracted_count),
-      editors_note_count: Number(r.editors_note_count),
-      author_count: Number(r.author_count),
+      id: Number(r.id),
+      slug: String(r.slug),
+      name_en: String(r.name_en),
+      name_zh: String(r.name_zh),
+      country: String(r.country),
+      org_type: String(r.org_type),
+      total_papers: Number(r.total_papers ?? 0),
+      dual_confirmed_count: dual,
+      retracted_count: retracted,
+      editors_note_count: edNote,
+      author_count: Number(r.author_count ?? 0),
       avg_severity: avgSev,
-      weighted_score: computeWeightedScore(
-        Number(r.retracted_count),
-        Number(r.editors_note_count),
-        Number(r.dual_confirmed_count),
-        avgSev
-      ),
+      weighted_score: computeWeightedScore(retracted, edNote, dual, avgSev),
     };
   });
 
@@ -87,14 +90,14 @@ export function getOrgRankings(db: DatabaseSync, sortBy = "weighted_score"): Org
   return scored;
 }
 
-export function getAuthorRankings(
-  db: DatabaseSync,
+export async function getAuthorRankings(
+  db: DbClient,
   options: { sortBy?: string; correspondingOnly?: boolean } = {}
-): AuthorRankingRow[] {
+): Promise<AuthorRankingRow[]> {
   const roleClause = options.correspondingOnly
     ? "AND pa.author_role IN ('corresponding', 'co_corresponding')"
     : "";
-  const rows = db.prepare(`
+  const rows = await db.query<Record<string, unknown>>(`
     SELECT
       a.id, a.slug, a.name_en, a.name_zh,
       o.slug AS primary_org_slug,
@@ -110,26 +113,29 @@ export function getAuthorRankings(
     LEFT JOIN organizations o ON o.id = a.primary_org_id
     JOIN paper_authors pa ON pa.author_id = a.id ${roleClause}
     JOIN papers p ON p.id = pa.paper_id
-    GROUP BY a.id
-    HAVING total_papers > 0
-  `).all() as unknown as Array<Omit<AuthorRankingRow, "weighted_score">>;
+    GROUP BY a.id, a.slug, a.name_en, a.name_zh, o.slug, o.name_en, o.name_zh
+  `);
 
   const scored: AuthorRankingRow[] = rows.map((r) => {
-    const avgSev = Math.round(Number(r.avg_severity) * 10) / 10;
+    const avgSev = Math.round(Number(r.avg_severity ?? 0) * 10) / 10;
+    const retracted = Number(r.retracted_count ?? 0);
+    const edNote = Number(r.editors_note_count ?? 0);
+    const dual = Number(r.dual_confirmed_count ?? 0);
     return {
-      ...r,
-      total_papers: Number(r.total_papers),
-      corresponding_papers: Number(r.corresponding_papers),
-      dual_confirmed_count: Number(r.dual_confirmed_count),
-      retracted_count: Number(r.retracted_count),
-      editors_note_count: Number(r.editors_note_count),
+      id: Number(r.id),
+      slug: String(r.slug),
+      name_en: String(r.name_en),
+      name_zh: String(r.name_zh),
+      primary_org_slug: r.primary_org_slug ? String(r.primary_org_slug) : null,
+      primary_org_en: r.primary_org_en ? String(r.primary_org_en) : null,
+      primary_org_zh: r.primary_org_zh ? String(r.primary_org_zh) : null,
+      total_papers: Number(r.total_papers ?? 0),
+      corresponding_papers: Number(r.corresponding_papers ?? 0),
+      dual_confirmed_count: dual,
+      retracted_count: retracted,
+      editors_note_count: edNote,
       avg_severity: avgSev,
-      weighted_score: computeWeightedScore(
-        Number(r.retracted_count),
-        Number(r.editors_note_count),
-        Number(r.dual_confirmed_count),
-        avgSev
-      ),
+      weighted_score: computeWeightedScore(retracted, edNote, dual, avgSev),
     };
   });
 

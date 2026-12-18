@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { metric, waitUntil } from "@vercel/functions";
 import cors from "cors";
 import express, { type NextFunction, type Request, type Response } from "express";
 import multer from "multer";
-import type { DatabaseSync } from "node:sqlite";
 import {
   checkAdminToken,
   clearSessionCookie,
@@ -21,8 +21,8 @@ import {
   verifyGistChallenge,
 } from "./auth.js";
 import { executeAuditPipeline } from "./auditors/pipeline.js";
-import { loadConfig, ROOT_DIR, type AppConfig } from "./config.js";
-import { openDatabase, slugify } from "./db.js";
+import { loadConfig, type AppConfig } from "./config.js";
+import { initSchema, openDatabase, slugify, type DbClient } from "./db.js";
 import { getAuthorRankings, getOrgRankings } from "./rankings.js";
 import { seedDatabase } from "./seed.js";
 
@@ -34,14 +34,13 @@ function normalizeDoi(input: string): string | null {
   return m ? m[0].replace(/[.,;)\]]+$/, "") : null;
 }
 
-export function createApp(cfg: AppConfig, db: DatabaseSync) {
+export function createApp(cfg: AppConfig, db: DbClient) {
   const app = express();
-  const uploadsDir = path.join(ROOT_DIR, "uploads");
-  fs.mkdirSync(uploadsDir, { recursive: true });
 
+  // Memory-only storage: zero local disk writes (Vercel serverless safe, <=4 MB limit)
   const upload = multer({
-    dest: uploadsDir,
-    limits: { fileSize: 20 * 1024 * 1024, files: 5 },
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 4 * 1024 * 1024, files: 4 },
     fileFilter: (_req, file, cb) => {
       if (file.originalname.toLowerCase().endsWith(".xlsx")) cb(null, true);
       else cb(new Error("Only .xlsx files are supported"));
@@ -51,28 +50,32 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
   app.use(cors({ origin: true, credentials: true }));
   app.use(express.json({ limit: "2mb" }));
 
-  // Auth helper middleware
-  const requireAuth = (req: Request, res: Response, next: NextFunction) => {
-    const auth = getAuthFromRequest(req, db);
-    if (!auth.user) {
-      res.status(401).json({ error: "authentication_required" });
-      return;
+  const requireAuth = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = await getAuthFromRequest(req, db);
+      if (!auth.user) {
+        res.status(401).json({ error: "authentication_required" });
+        return;
+      }
+      if (auth.via === "cookie" && req.method !== "GET" && req.method !== "HEAD" && !sameOriginCheck(req, cfg)) {
+        res.status(403).json({ error: "cross_origin_forbidden" });
+        return;
+      }
+      (req as Request & { user?: typeof auth.user }).user = auth.user;
+      next();
+    } catch (err) {
+      next(err);
     }
-    if (auth.via === "cookie" && req.method !== "GET" && req.method !== "HEAD" && !sameOriginCheck(req, cfg)) {
-      res.status(403).json({ error: "cross_origin_forbidden" });
-      return;
-    }
-    (req as Request & { user?: typeof auth.user }).user = auth.user;
-    next();
   };
 
   // --- Health ---
-  app.get("/api/health", (_req, res) => {
-    const count = (db.prepare("SELECT COUNT(*) AS c FROM papers").get() as { c: number }).c;
+  app.get("/api/health", async (_req, res) => {
+    const row = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM papers");
     res.json({
       ok: true,
       service: "open-paper-audit",
-      papers_count: count,
+      db_driver: db.driver,
+      papers_count: Number(row?.c ?? 0),
       models: {
         gpt_astra: { id: cfg.gptAstraModel, reasoning_effort: cfg.gptAstraReasoningEffort, configured: Boolean(cfg.openaiApiKey) },
         gemini_neon: { id: cfg.geminiNeonModel, thinking_level: cfg.geminiNeonThinkingLevel, configured: Boolean(cfg.geminiApiKey) },
@@ -87,11 +90,11 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
   });
 
   // --- Goldbach.tech-parity Account Endpoint ---
-  app.get("/api/frontend/account", (req, res) => {
+  app.get("/api/frontend/account", async (req, res) => {
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("Vary", "Cookie");
     const lang = req.query.lang === "en" ? "en" : "zh";
-    const { user } = getAuthFromRequest(req, db);
+    const { user } = await getAuthFromRequest(req, db);
     res.json({
       authenticated: Boolean(user),
       label: user ? user.display_name : lang === "zh" ? "登录核验台" : "Sign in",
@@ -125,6 +128,7 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     }
     const result = await startGithubDeviceFlow(db, cfg, handle);
     if (!result.ok) {
+      metric("auth.login", 1, { provider: "github_device", outcome: "error" });
       res.status(result.status).json({ error: result.error });
       return;
     }
@@ -139,6 +143,7 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     }
     const result = await pollGithubDeviceFlow(db, cfg, ticket);
     if (result.state === "error") {
+      metric("auth.login", 1, { provider: "github_device", outcome: "error" });
       res.status(result.status).json({ error: result.error });
       return;
     }
@@ -146,20 +151,21 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
       res.json({ state: "pending", interval: result.interval });
       return;
     }
-    setSessionCookie(res, result.contributor_pass, result.expires_at, cfg.appOrigin.startsWith("https://"));
+    metric("auth.login", 1, { provider: "github_device", outcome: "success" });
+    setSessionCookie(res, result.contributor_pass, result.expires_at, isSecureRequest(req, cfg));
     res.json(result);
   });
 
-  // --- Auth: GitHub Gist Challenge-Response (Goldbach.tech github_identity.py parity) ---
-  app.post("/api/auth/github/gist/challenge", (req, res) => {
+  // --- Auth: GitHub Gist Challenge-Response ---
+  app.post("/api/auth/github/gist/challenge", async (req, res) => {
     const handle = String(req.body?.handle ?? "").trim();
     if (!isValidGithubHandle(handle)) {
       res.status(400).json({ error: "invalid_github_handle" });
       return;
     }
     const purpose = req.body?.purpose === "zhihu_link" ? "zhihu_link" : "contributor_auth";
-    const { user } = getAuthFromRequest(req, db);
-    const out = createGistChallenge(db, handle, purpose, purpose === "zhihu_link" && user ? user.id : null);
+    const { user } = await getAuthFromRequest(req, db);
+    const out = await createGistChallenge(db, handle, purpose, purpose === "zhihu_link" && user ? user.id : null);
     res.json(out);
   });
 
@@ -172,17 +178,21 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     }
     const verified = await verifyGistChallenge(db, challengeId, gistUrl);
     if (!verified.ok) {
+      metric("auth.login", 1, { provider: "github_gist", outcome: "error" });
       res.status(verified.status).json({ error: verified.error });
       return;
     }
     let user;
     if (verified.purpose === "zhihu_link" && verified.linkUserId) {
-      db.prepare("UPDATE users SET github_uid = ?, github_handle = ? WHERE id = ?").run(
-        verified.githubUid, verified.handle, verified.linkUserId
+      await db.run("UPDATE users SET github_uid = ?, github_handle = ? WHERE id = ?", [
+        verified.githubUid, verified.handle, verified.linkUserId,
+      ]);
+      user = await db.queryOne(
+        "SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?",
+        [verified.linkUserId]
       );
-      user = db.prepare("SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?").get(verified.linkUserId);
     } else {
-      user = upsertUser(db, {
+      user = await upsertUser(db, {
         handle: verified.handle,
         displayName: verified.handle,
         avatarUrl: verified.avatarUrl,
@@ -191,22 +201,25 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
         githubHandle: verified.handle,
       });
     }
-    const { token, expiresAt } = createSession(db, Number((user as { id: number }).id), "contributor_pass");
-    setSessionCookie(res, token, expiresAt, cfg.appOrigin.startsWith("https://"));
+    const userId = Number((user as { id: number }).id);
+    const { token, expiresAt } = await createSession(db, userId, "contributor_pass");
+    metric("auth.login", 1, { provider: "github_gist", outcome: "success" });
+    setSessionCookie(res, token, expiresAt, isSecureRequest(req, cfg));
     res.json({ user, contributor_pass: token, expires_at: expiresAt });
   });
 
   // --- Auth: Zhihu OAuth 2.0 (+ GitHub Linking) ---
-  app.get("/api/auth/zhihu/login", (_req, res) => {
+  app.get("/api/auth/zhihu/login", async (_req, res) => {
     if (!cfg.zhihuClientId || !cfg.zhihuClientSecret) {
       res.status(503).json({ error: "zhihu_oauth_not_configured" });
       return;
     }
     const state = crypto.randomBytes(16).toString("hex");
     const now = Math.floor(Date.now() / 1000);
-    db.prepare(
-      "INSERT INTO auth_challenges (id, kind, challenge, expires_at, consumed) VALUES (?, 'zhihu_oauth', ?, ?, 0)"
-    ).run(state, state, now + 600);
+    await db.run(
+      "INSERT INTO auth_challenges (id, kind, challenge, expires_at, consumed) VALUES (?, 'zhihu_oauth', ?, ?, 0)",
+      [state, state, now + 600]
+    );
     const params = new URLSearchParams({
       response_type: "code",
       client_id: cfg.zhihuClientId,
@@ -226,12 +239,15 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
       return;
     }
     const now = Math.floor(Date.now() / 1000);
-    const row = db.prepare("SELECT * FROM auth_challenges WHERE id = ? AND kind = 'zhihu_oauth' AND consumed = 0 AND expires_at > ?").get(state, now);
+    const row = await db.queryOne(
+      "SELECT id FROM auth_challenges WHERE id = ? AND kind = 'zhihu_oauth' AND consumed = 0 AND expires_at > ?",
+      [state, now]
+    );
     if (!row) {
       res.redirect("/?auth_error=zhihu_state_invalid");
       return;
     }
-    db.prepare("UPDATE auth_challenges SET consumed = 1 WHERE id = ?").run(state);
+    await db.run("UPDATE auth_challenges SET consumed = 1 WHERE id = ?", [state]);
     try {
       const tokenResp = await fetch("https://openapi.zhihu.com/oauth2/token", {
         method: "POST",
@@ -251,7 +267,7 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
       });
       const prof = (await profResp.json()) as { id?: string; name?: string; avatar_url?: string };
       const uid = String(prof.id ?? state.slice(0, 8));
-      const user = upsertUser(db, {
+      const user = await upsertUser(db, {
         handle: `zhihu-${uid}`,
         displayName: prof.name || `Zhihu #${uid}`,
         avatarUrl: prof.avatar_url ?? null,
@@ -259,10 +275,12 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
         zhihuUid: uid,
         zhihuName: prof.name || `Zhihu #${uid}`,
       });
-      const { token, expiresAt } = createSession(db, user.id, "cookie");
-      setSessionCookie(res, token, expiresAt, cfg.appOrigin.startsWith("https://"));
+      const { token, expiresAt } = await createSession(db, user.id, "cookie");
+      metric("auth.login", 1, { provider: "zhihu", outcome: "success" });
+      setSessionCookie(res, token, expiresAt, isSecureRequest(req, cfg));
       res.redirect("/?auth=ok");
     } catch {
+      metric("auth.login", 1, { provider: "zhihu", outcome: "error" });
       res.redirect("/?auth_error=zhihu_exchange_failed");
     }
   });
@@ -276,15 +294,18 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
       res.status(verified.status).json({ error: verified.error });
       return;
     }
-    db.prepare("UPDATE users SET github_uid = ?, github_handle = ? WHERE id = ?").run(
-      verified.githubUid, verified.handle, authUser.id
+    await db.run("UPDATE users SET github_uid = ?, github_handle = ? WHERE id = ?", [
+      verified.githubUid, verified.handle, authUser.id,
+    ]);
+    const updated = await db.queryOne(
+      "SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?",
+      [authUser.id]
     );
-    const updated = db.prepare("SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?").get(authUser.id);
     res.json({ user: updated });
   });
 
   // --- Auth: Local Dev Demo Sign-in (STRICTLY gated by ALLOW_DEV_LOGIN=1) ---
-  app.post("/api/auth/dev/login", (req, res) => {
+  app.post("/api/auth/dev/login", async (req, res) => {
     if (!cfg.allowDevLogin) {
       res.status(404).json({ error: "dev_login_disabled" });
       return;
@@ -292,49 +313,58 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     const rawHandle = String(req.body?.handle ?? "demo-auditor").trim();
     const handle = slugify(rawHandle) || "demo-auditor";
     const displayName = String(req.body?.display_name ?? rawHandle).trim() || "Demo Auditor";
-    const user = upsertUser(db, {
+    const user = await upsertUser(db, {
       handle,
       displayName,
       provider: "dev",
       githubHandle: handle,
     });
-    const { token, expiresAt } = createSession(db, user.id, "contributor_pass");
-    setSessionCookie(res, token, expiresAt, cfg.appOrigin.startsWith("https://"));
+    const { token, expiresAt } = await createSession(db, user.id, "contributor_pass");
+    metric("auth.login", 1, { provider: "dev", outcome: "success" });
+    setSessionCookie(res, token, expiresAt, isSecureRequest(req, cfg));
     res.json({ user, contributor_pass: token, expires_at: expiresAt });
   });
 
-  app.post("/api/auth/logout", (req, res) => {
-    revokeRequestSession(req, db);
+  app.post("/api/auth/logout", async (req, res) => {
+    await revokeRequestSession(req, db);
     clearSessionCookie(res);
     res.json({ ok: true });
   });
 
   // --- Stats Ledger ---
-  app.get("/api/stats", (_req, res) => {
-    const totals = db.prepare(`
+  app.get("/api/stats", async (_req, res) => {
+    const totals = (await db.queryOne<Record<string, number | string>>(`
       SELECT
         COUNT(*) AS total_papers,
         COUNT(CASE WHEN audit_status = 'dual_confirmed' THEN 1 END) AS dual_confirmed,
         COUNT(CASE WHEN journal_status = 'retracted' THEN 1 END) AS retracted,
         COUNT(CASE WHEN journal_status IN ('editors_note', 'expression_of_concern') THEN 1 END) AS editors_note,
+        COUNT(CASE WHEN journal_status = 'corrected' THEN 1 END) AS corrected,
         COUNT(CASE WHEN audit_status = 'pending_llm' THEN 1 END) AS pending_llm,
         COUNT(CASE WHEN audit_status = 'disputed' THEN 1 END) AS disputed,
         COALESCE(ROUND(AVG(forensic_score), 1), 0) AS avg_forensic_score
       FROM papers
-    `).get() as Record<string, number>;
-    const orgCount = (db.prepare("SELECT COUNT(DISTINCT organization_id) AS c FROM paper_organizations").get() as { c: number }).c;
-    const authorCount = (db.prepare("SELECT COUNT(DISTINCT author_id) AS c FROM paper_authors").get() as { c: number }).c;
-    const findingCount = (db.prepare("SELECT COUNT(*) AS c FROM forensic_findings").get() as { c: number }).c;
+    `)) ?? {};
+    const orgCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(DISTINCT organization_id) AS c FROM paper_organizations");
+    const authorCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(DISTINCT author_id) AS c FROM paper_authors");
+    const findingCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM forensic_findings");
     res.json({
-      ...totals,
-      flagged_organizations: orgCount,
-      flagged_authors: authorCount,
-      total_findings: findingCount,
+      total_papers: Number(totals.total_papers ?? 0),
+      dual_confirmed: Number(totals.dual_confirmed ?? 0),
+      retracted: Number(totals.retracted ?? 0),
+      editors_note: Number(totals.editors_note ?? 0),
+      corrected: Number(totals.corrected ?? 0),
+      pending_llm: Number(totals.pending_llm ?? 0),
+      disputed: Number(totals.disputed ?? 0),
+      avg_forensic_score: Number(totals.avg_forensic_score ?? 0),
+      flagged_organizations: Number(orgCount?.c ?? 0),
+      flagged_authors: Number(authorCount?.c ?? 0),
+      total_findings: Number(findingCount?.c ?? 0),
     });
   });
 
   // --- Papers List & Detail ---
-  app.get("/api/papers", (req, res) => {
+  app.get("/api/papers", async (req, res) => {
     const q = String(req.query.q ?? "").trim().toLowerCase();
     const status = String(req.query.status ?? "").trim();
     const journalStatus = String(req.query.journal_status ?? "").trim();
@@ -344,7 +374,7 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     const sort = String(req.query.sort ?? "severity");
 
     const where: string[] = [];
-    const params: Array<string | number> = [];
+    const params: unknown[] = [];
 
     if (q) {
       where.push(`(LOWER(p.title) LIKE ? OR LOWER(p.doi) LIKE ? OR LOWER(p.journal) LIKE ? OR EXISTS (
@@ -385,44 +415,53 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
         ? "p.published_date DESC, p.id DESC"
         : sort === "recent"
           ? "p.updated_at DESC, p.id DESC"
-          : "p.consensus_severity DESC, p.forensic_score DESC, p.id DESC";
+          : "p.forensic_score DESC, p.consensus_severity DESC, p.id DESC";
 
     const sql = `SELECT p.* FROM papers p ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY ${orderBy}`;
-    const papers = db.prepare(sql).all(...params) as Array<Record<string, unknown>>;
-
-    const enriched = papers.map((p) => hydratePaperSummary(db, p));
+    const papers = await db.query<Record<string, unknown>>(sql, params);
+    const enriched = await Promise.all(papers.map((p) => hydratePaperSummary(db, p)));
     res.json({ items: enriched, total: enriched.length });
   });
 
-  app.get("/api/papers/:id", (req, res) => {
-    const idParam = req.params.id;
+  app.get("/api/papers/:id", async (req, res) => {
+    const idParam = String(req.params.id);
     const isNumeric = /^\d+$/.test(idParam);
-    const paper = (
-      isNumeric
-        ? db.prepare("SELECT * FROM papers WHERE id = ?").get(Number(idParam))
-        : db.prepare("SELECT * FROM papers WHERE LOWER(doi) = LOWER(?)").get(decodeURIComponent(idParam))
-    ) as Record<string, unknown> | undefined;
+    const paper = isNumeric
+      ? await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [Number(idParam)])
+      : await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE LOWER(doi) = LOWER(?)", [decodeURIComponent(idParam)]);
     if (!paper) {
       res.status(404).json({ error: "paper_not_found" });
       return;
     }
     const paperId = Number(paper.id);
-    const summary = hydratePaperSummary(db, paper);
-    const findings = (db.prepare("SELECT * FROM forensic_findings WHERE paper_id = ? ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, id ASC").all(paperId) as Array<Record<string, unknown>>).map((f) => ({
-      ...f,
-      evidence: safeJson(f.evidence_json, {}),
-    }));
-    const modelAudits = (db.prepare("SELECT * FROM model_audits WHERE paper_id = ? ORDER BY model_slot ASC").all(paperId) as Array<Record<string, unknown>>).map((m) => ({
+    const [summary, findingsRaw, modelAuditsRaw, replies] = await Promise.all([
+      hydratePaperSummary(db, paper),
+      db.query<Record<string, unknown>>(
+        "SELECT * FROM forensic_findings WHERE paper_id = ? ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, id ASC",
+        [paperId]
+      ),
+      db.query<Record<string, unknown>>(
+        "SELECT * FROM model_audits WHERE paper_id = ? ORDER BY model_slot ASC",
+        [paperId]
+      ),
+      db.query(
+        "SELECT id, submitter_handle, affiliation, statement, evidence_url, status, created_at FROM right_of_reply WHERE paper_id = ? ORDER BY created_at DESC",
+        [paperId]
+      ),
+    ]);
+    const findings = findingsRaw.map((f) => ({ ...f, evidence: safeJson(f.evidence_json, {}) }));
+    const modelAudits = modelAuditsRaw.map((m) => ({
       ...m,
+      confidence: Number(m.confidence ?? 0),
+      severity_score: Number(m.severity_score ?? 0),
       key_findings: safeJson(m.key_findings_json, []),
       raw_response: safeJson(m.raw_response_json, {}),
     }));
-    const replies = db.prepare("SELECT id, submitter_handle, affiliation, statement, evidence_url, status, created_at FROM right_of_reply WHERE paper_id = ? ORDER BY created_at DESC").all(paperId);
     res.json({ ...summary, findings, model_audits: modelAudits, replies });
   });
 
   // --- Submit Paper (Authenticated, triggers 3-stage audit pipeline) ---
-  app.post("/api/papers/submit", requireAuth, upload.array("xlsx", 5), async (req, res) => {
+  app.post("/api/papers/submit", requireAuth, upload.array("xlsx", 4), async (req, res) => {
     const user = (req as Request & { user: { id: number; handle: string } }).user;
     const rawDoiOrUrl = String(req.body?.doi ?? req.body?.url ?? "").trim();
     const doi = normalizeDoi(rawDoiOrUrl);
@@ -430,9 +469,9 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
       res.status(400).json({ error: "invalid_doi", message: "Please provide a valid DOI (e.g. 10.1038/s43018-023-00671-3)." });
       return;
     }
-    const existing = db.prepare("SELECT id FROM papers WHERE LOWER(doi) = LOWER(?)").get(doi) as { id: number } | undefined;
+    const existing = await db.queryOne<{ id: number }>("SELECT id FROM papers WHERE LOWER(doi) = LOWER(?)", [doi]);
     if (existing) {
-      res.status(409).json({ error: "paper_already_exists", paper_id: existing.id });
+      res.status(409).json({ error: "paper_already_exists", paper_id: Number(existing.id) });
       return;
     }
 
@@ -448,71 +487,96 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     const runSync = req.body?.sync === "true" || req.body?.sync === true;
 
     const now = Math.floor(Date.now() / 1000);
-    const info = db.prepare(`
-      INSERT INTO papers (
+    const paperId = await db.insertReturningId(
+      `INSERT INTO papers (
         doi, title, journal, article_url, journal_status, audit_status,
         source_channel, source_url, source_credit, submitted_by_user_id,
         summary_en, summary_zh, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, 'published', 'scanning', ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      doi, title, journal, `https://doi.org/${doi}`,
-      sourceChannel, sourceUrl, sourceCredit, user.id,
-      submitterNotes || "Submitted for automated Source Data forensics and dual-model audit.",
-      submitterNotes || "已提交等待自动源数据取证与双模型独立核验。",
-      now, now
+      ) VALUES (?, ?, ?, ?, 'published', 'scanning', ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        doi, title, journal, `https://doi.org/${doi}`,
+        sourceChannel, sourceUrl, sourceCredit, user.id,
+        submitterNotes || "Submitted for automated Source Data forensics and dual-model audit.",
+        submitterNotes || "已提交等待自动源数据取证与双模型独立核验。",
+        now, now,
+      ]
     );
-    const paperId = Number(info.lastInsertRowid);
 
     if (orgName) {
       const oSlug = slugify(orgName);
-      db.prepare("INSERT OR IGNORE INTO organizations (slug, name_en, name_zh, country) VALUES (?, ?, ?, 'INTL')").run(oSlug, orgName, orgName);
-      const oRow = db.prepare("SELECT id FROM organizations WHERE slug = ?").get(oSlug) as { id: number };
-      db.prepare("INSERT OR IGNORE INTO paper_organizations (paper_id, organization_id, is_primary) VALUES (?, ?, 1)").run(paperId, oRow.id);
+      await db.run(
+        "INSERT INTO organizations (slug, name_en, name_zh, country) VALUES (?, ?, ?, 'INTL') ON CONFLICT(slug) DO NOTHING",
+        [oSlug, orgName, orgName]
+      );
+      const oRow = await db.queryOne<{ id: number }>("SELECT id FROM organizations WHERE slug = ?", [oSlug]);
+      if (oRow) {
+        await db.run(
+          "INSERT INTO paper_organizations (paper_id, organization_id, is_primary) VALUES (?, ?, 1) ON CONFLICT(paper_id, organization_id) DO NOTHING",
+          [paperId, Number(oRow.id)]
+        );
+      }
     }
     if (authorName) {
       const aSlug = slugify(authorName);
-      const oRow = orgName ? (db.prepare("SELECT id FROM organizations WHERE slug = ?").get(slugify(orgName)) as { id: number } | undefined) : undefined;
-      db.prepare("INSERT OR IGNORE INTO authors (slug, name_en, name_zh, primary_org_id) VALUES (?, ?, ?, ?)").run(aSlug, authorName, authorName, oRow?.id ?? null);
-      const aRow = db.prepare("SELECT id FROM authors WHERE slug = ?").get(aSlug) as { id: number };
-      db.prepare("INSERT OR IGNORE INTO paper_authors (paper_id, author_id, author_role, author_order) VALUES (?, ?, 'corresponding', 1)").run(paperId, aRow.id);
+      const oRow = orgName ? await db.queryOne<{ id: number }>("SELECT id FROM organizations WHERE slug = ?", [slugify(orgName)]) : null;
+      await db.run(
+        "INSERT INTO authors (slug, name_en, name_zh, primary_org_id) VALUES (?, ?, ?, ?) ON CONFLICT(slug) DO NOTHING",
+        [aSlug, authorName, authorName, oRow ? Number(oRow.id) : null]
+      );
+      const aRow = await db.queryOne<{ id: number }>("SELECT id FROM authors WHERE slug = ?", [aSlug]);
+      if (aRow) {
+        await db.run(
+          "INSERT INTO paper_authors (paper_id, author_id, author_role, author_order) VALUES (?, ?, 'corresponding', 1) ON CONFLICT(paper_id, author_id) DO NOTHING",
+          [paperId, Number(aRow.id)]
+        );
+      }
     }
 
     const files = (req.files as Express.Multer.File[] | undefined) ?? [];
-    const xlsxPaths = files.map((f) => f.path);
+    const uploadedFiles = files.map((f) => ({
+      fileName: f.originalname,
+      bytes: new Uint8Array(f.buffer),
+    }));
+
+    metric("audit.submitted", 1, { source_channel: sourceChannel });
 
     if (runSync) {
-      await executeAuditPipeline(db, cfg, paperId, { xlsxPaths, skipNetwork, submitterNotes });
-      const updated = db.prepare("SELECT * FROM papers WHERE id = ?").get(paperId) as Record<string, unknown>;
-      res.status(201).json({ paper_id: paperId, paper: hydratePaperSummary(db, updated) });
+      await executeAuditPipeline(db, cfg, paperId, { uploadedFiles, skipNetwork, submitterNotes });
+      const updated = (await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]))!;
+      res.status(201).json({ paper_id: paperId, paper: await hydratePaperSummary(db, updated) });
       return;
     }
 
-    // Async background execution so HTTP returns immediately; client polls GET /api/papers/:id
-    executeAuditPipeline(db, cfg, paperId, { xlsxPaths, skipNetwork, submitterNotes }).catch((err) => {
+    const job = executeAuditPipeline(db, cfg, paperId, { uploadedFiles, skipNetwork, submitterNotes }).catch((err) => {
       console.error(`Audit pipeline error for paper ${paperId}:`, err);
     });
+    try {
+      waitUntil(job);
+    } catch {
+      // Running outside Vercel Fluid Compute; promise still runs in Node event loop.
+    }
     res.status(202).json({ paper_id: paperId, audit_status: "scanning" });
   });
 
-  // --- Re-audit Paper (triggers live forensic + dual-model run) ---
+  // --- Re-audit Paper ---
   app.post("/api/papers/:id/reaudit", requireAuth, async (req, res) => {
     const paperId = Number(req.params.id);
-    const exists = db.prepare("SELECT id FROM papers WHERE id = ?").get(paperId);
+    const exists = await db.queryOne("SELECT id FROM papers WHERE id = ?", [paperId]);
     if (!exists) {
       res.status(404).json({ error: "paper_not_found" });
       return;
     }
     const skipNetwork = req.body?.skip_network === true;
     await executeAuditPipeline(db, cfg, paperId, { skipNetwork });
-    const paper = db.prepare("SELECT * FROM papers WHERE id = ?").get(paperId) as Record<string, unknown>;
-    res.json({ ok: true, paper: hydratePaperSummary(db, paper) });
+    const paper = (await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]))!;
+    res.json({ ok: true, paper: await hydratePaperSummary(db, paper) });
   });
 
   // --- Right of Reply ---
-  app.post("/api/papers/:id/reply", requireAuth, (req, res) => {
+  app.post("/api/papers/:id/reply", requireAuth, async (req, res) => {
     const user = (req as Request & { user: { id: number; handle: string } }).user;
     const paperId = Number(req.params.id);
-    const exists = db.prepare("SELECT id FROM papers WHERE id = ?").get(paperId);
+    const exists = await db.queryOne("SELECT id FROM papers WHERE id = ?", [paperId]);
     if (!exists) {
       res.status(404).json({ error: "paper_not_found" });
       return;
@@ -525,12 +589,13 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     const affiliation = String(req.body?.affiliation ?? "").trim() || null;
     const evidenceUrl = String(req.body?.evidence_url ?? "").trim() || null;
     const now = Math.floor(Date.now() / 1000);
-    const info = db.prepare(`
-      INSERT INTO right_of_reply (paper_id, submitter_user_id, submitter_handle, affiliation, statement, evidence_url, status, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, 'published', ?)
-    `).run(paperId, user.id, user.handle, affiliation, statement, evidenceUrl, now);
+    const id = await db.insertReturningId(
+      `INSERT INTO right_of_reply (paper_id, submitter_user_id, submitter_handle, affiliation, statement, evidence_url, status, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'published', ?)`,
+      [paperId, user.id, user.handle, affiliation, statement, evidenceUrl, now]
+    );
     res.status(201).json({
-      id: Number(info.lastInsertRowid),
+      id,
       paper_id: paperId,
       submitter_handle: user.handle,
       affiliation,
@@ -541,59 +606,73 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
   });
 
   // --- Rankings & Profiles ---
-  app.get("/api/rankings/organizations", (req, res) => {
+  app.get("/api/rankings/organizations", async (req, res) => {
     const sort = String(req.query.sort ?? "weighted_score");
-    res.json({ items: getOrgRankings(db, sort) });
+    res.json({ items: await getOrgRankings(db, sort) });
   });
 
-  app.get("/api/organizations/:slug", (req, res) => {
-    const org = db.prepare("SELECT * FROM organizations WHERE slug = ?").get(req.params.slug) as Record<string, unknown> | undefined;
+  app.get("/api/organizations/:slug", async (req, res) => {
+    const org = await db.queryOne<Record<string, unknown>>("SELECT * FROM organizations WHERE slug = ?", [String(req.params.slug)]);
     if (!org) {
       res.status(404).json({ error: "organization_not_found" });
       return;
     }
-    const papers = (db.prepare(`
-      SELECT p.* FROM papers p
-      JOIN paper_organizations po ON po.paper_id = p.id
-      WHERE po.organization_id = ?
-      ORDER BY p.consensus_severity DESC, p.id DESC
-    `).all(Number(org.id)) as Array<Record<string, unknown>>).map((p) => hydratePaperSummary(db, p));
-    const authors = getAuthorRankings(db).filter((a) => a.primary_org_slug === org.slug);
-    const ranking = getOrgRankings(db).find((o) => o.slug === org.slug) ?? null;
+    const papersRaw = await db.query<Record<string, unknown>>(
+      `SELECT p.* FROM papers p
+       JOIN paper_organizations po ON po.paper_id = p.id
+       WHERE po.organization_id = ?
+       ORDER BY p.forensic_score DESC, p.consensus_severity DESC, p.id DESC`,
+      [Number(org.id)]
+    );
+    const [papers, allAuthors, allOrgs] = await Promise.all([
+      Promise.all(papersRaw.map((p) => hydratePaperSummary(db, p))),
+      getAuthorRankings(db),
+      getOrgRankings(db),
+    ]);
+    const authors = allAuthors.filter((a) => a.primary_org_slug === String(org.slug));
+    const ranking = allOrgs.find((o) => o.slug === String(org.slug)) ?? null;
     res.json({ organization: org, ranking, papers, authors });
   });
 
-  app.get("/api/rankings/authors", (req, res) => {
+  app.get("/api/rankings/authors", async (req, res) => {
     const sort = String(req.query.sort ?? "weighted_score");
     const correspondingOnly = req.query.corresponding_only === "1" || req.query.corresponding_only === "true";
-    res.json({ items: getAuthorRankings(db, { sortBy: sort, correspondingOnly }) });
+    res.json({ items: await getAuthorRankings(db, { sortBy: sort, correspondingOnly }) });
   });
 
-  app.get("/api/authors/:slug", (req, res) => {
-    const author = db.prepare(`
-      SELECT a.*, o.slug AS primary_org_slug, o.name_en AS primary_org_en, o.name_zh AS primary_org_zh
-      FROM authors a LEFT JOIN organizations o ON o.id = a.primary_org_id
-      WHERE a.slug = ?
-    `).get(req.params.slug) as Record<string, unknown> | undefined;
+  app.get("/api/authors/:slug", async (req, res) => {
+    const author = await db.queryOne<Record<string, unknown>>(
+      `SELECT a.*, o.slug AS primary_org_slug, o.name_en AS primary_org_en, o.name_zh AS primary_org_zh
+       FROM authors a LEFT JOIN organizations o ON o.id = a.primary_org_id
+       WHERE a.slug = ?`,
+      [String(req.params.slug)]
+    );
     if (!author) {
       res.status(404).json({ error: "author_not_found" });
       return;
     }
-    const papers = (db.prepare(`
-      SELECT p.*, pa.author_role FROM papers p
-      JOIN paper_authors pa ON pa.paper_id = p.id
-      WHERE pa.author_id = ?
-      ORDER BY p.consensus_severity DESC, p.id DESC
-    `).all(Number(author.id)) as Array<Record<string, unknown>>).map((p) => ({
-      ...hydratePaperSummary(db, p),
-      author_role: p.author_role,
-    }));
-    const ranking = getAuthorRankings(db).find((a) => a.slug === author.slug) ?? null;
+    const papersRaw = await db.query<Record<string, unknown>>(
+      `SELECT p.*, pa.author_role FROM papers p
+       JOIN paper_authors pa ON pa.paper_id = p.id
+       WHERE pa.author_id = ?
+       ORDER BY p.forensic_score DESC, p.consensus_severity DESC, p.id DESC`,
+      [Number(author.id)]
+    );
+    const [papers, allAuthors] = await Promise.all([
+      Promise.all(
+        papersRaw.map(async (p) => ({
+          ...(await hydratePaperSummary(db, p)),
+          author_role: p.author_role,
+        }))
+      ),
+      getAuthorRankings(db),
+    ]);
+    const ranking = allAuthors.find((a) => a.slug === String(author.slug)) ?? null;
     res.json({ author, ranking, papers });
   });
 
-  // --- Admin Control-Plane Override (Goldbach.tech token model) ---
-  app.patch("/api/admin/papers/:id/status", (req, res) => {
+  // --- Admin Control-Plane Override ---
+  app.patch("/api/admin/papers/:id/status", async (req, res) => {
     if (!checkAdminToken(req, cfg)) {
       res.status(403).json({ error: "admin_token_required" });
       return;
@@ -603,24 +682,31 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
     const statusNote = req.body?.status_note !== undefined ? String(req.body.status_note) : null;
     const retractionDoi = req.body?.retraction_doi !== undefined ? String(req.body.retraction_doi) : null;
     const now = Math.floor(Date.now() / 1000);
-    db.prepare(`
-      UPDATE papers SET
+    await db.run(
+      `UPDATE papers SET
         journal_status = COALESCE(?, journal_status),
         status_note = COALESCE(?, status_note),
         retraction_doi = COALESCE(?, retraction_doi),
         updated_at = ?
-      WHERE id = ?
-    `).run(journalStatus, statusNote, retractionDoi, now, paperId);
-    const updated = db.prepare("SELECT * FROM papers WHERE id = ?").get(paperId) as Record<string, unknown> | undefined;
+       WHERE id = ?`,
+      [journalStatus, statusNote, retractionDoi, now, paperId]
+    );
+    const updated = await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]);
     if (!updated) {
       res.status(404).json({ error: "paper_not_found" });
       return;
     }
-    res.json({ paper: hydratePaperSummary(db, updated) });
+    res.json({ paper: await hydratePaperSummary(db, updated) });
   });
 
-  // --- Static Frontend Serving ---
-  if (fs.existsSync(cfg.webDistPath)) {
+  // Global error handler
+  app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+    console.error("Unhandled API error:", err);
+    res.status(500).json({ error: "internal_server_error", message: err.message });
+  });
+
+  // Serve static frontend ONLY when running standalone locally (Vercel serves web/dist automatically)
+  if (!process.env.VERCEL && fs.existsSync(cfg.webDistPath)) {
     app.use(express.static(cfg.webDistPath));
     app.get(/^(?!\/api\/).*/, (_req, res) => {
       res.sendFile(path.join(cfg.webDistPath, "index.html"));
@@ -630,31 +716,53 @@ export function createApp(cfg: AppConfig, db: DatabaseSync) {
   return app;
 }
 
-function hydratePaperSummary(db: DatabaseSync, p: Record<string, unknown>) {
+function isSecureRequest(req: Request, cfg: AppConfig): boolean {
+  const proto = String(req.headers["x-forwarded-proto"] ?? "");
+  if (proto === "https") return true;
+  return cfg.appOrigin.startsWith("https://");
+}
+
+async function hydratePaperSummary(db: DbClient, p: Record<string, unknown>) {
   const id = Number(p.id);
-  const orgs = db.prepare(`
-    SELECT o.id, o.slug, o.name_en, o.name_zh, o.country, po.is_primary
-    FROM organizations o JOIN paper_organizations po ON po.organization_id = o.id
-    WHERE po.paper_id = ?
-    ORDER BY po.is_primary DESC, o.id ASC
-  `).all(id);
-  const authors = db.prepare(`
-    SELECT a.id, a.slug, a.name_en, a.name_zh, pa.author_role, pa.author_order
-    FROM authors a JOIN paper_authors pa ON pa.author_id = a.id
-    WHERE pa.paper_id = ?
-    ORDER BY pa.author_order ASC, a.id ASC
-  `).all(id);
-  const modelSummaries = db.prepare(`
-    SELECT model_slot, model_id, reasoning_effort, audit_mode, verdict, confidence, severity_score
-    FROM model_audits WHERE paper_id = ? ORDER BY model_slot ASC
-  `).all(id);
-  const findingsCount = (db.prepare("SELECT COUNT(*) AS c FROM forensic_findings WHERE paper_id = ?").get(id) as { c: number }).c;
+  const [orgs, authors, modelSummariesRaw, findingsCountRow] = await Promise.all([
+    db.query(
+      `SELECT o.id, o.slug, o.name_en, o.name_zh, o.country, po.is_primary
+       FROM organizations o JOIN paper_organizations po ON po.organization_id = o.id
+       WHERE po.paper_id = ?
+       ORDER BY po.is_primary DESC, o.id ASC`,
+      [id]
+    ),
+    db.query(
+      `SELECT a.id, a.slug, a.name_en, a.name_zh, pa.author_role, pa.author_order
+       FROM authors a JOIN paper_authors pa ON pa.author_id = a.id
+       WHERE pa.paper_id = ?
+       ORDER BY pa.author_order ASC, a.id ASC`,
+      [id]
+    ),
+    db.query<Record<string, unknown>>(
+      `SELECT model_slot, model_id, reasoning_effort, audit_mode, verdict, confidence, severity_score
+       FROM model_audits WHERE paper_id = ? ORDER BY model_slot ASC`,
+      [id]
+    ),
+    db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM forensic_findings WHERE paper_id = ?", [id]),
+  ]);
+
+  const modelSummaries = modelSummariesRaw.map((m) => ({
+    ...m,
+    confidence: Number(m.confidence ?? 0),
+    severity_score: Number(m.severity_score ?? 0),
+  }));
+
   return {
     ...p,
+    id,
+    forensic_score: Number(p.forensic_score ?? 0),
+    consensus_severity: Number(p.consensus_severity ?? 0),
+    source_files_count: Number(p.source_files_count ?? 0),
     organizations: orgs,
     authors,
     model_summaries: modelSummaries,
-    findings_count: findingsCount,
+    findings_count: Number(findingsCountRow?.c ?? 0),
   };
 }
 
@@ -667,16 +775,17 @@ function safeJson<T>(val: unknown, fallback: T): T {
   }
 }
 
-// Start server when invoked directly
+// Standalone local startup
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
   const cfg = loadConfig();
-  const db = openDatabase(cfg.dbPath);
-  const seeded = seedDatabase(db, cfg.seedPath);
+  const db = await openDatabase({ databaseUrl: cfg.databaseUrl, dbPath: cfg.dbPath });
+  await initSchema(db);
+  const seeded = await seedDatabase(db, cfg.seedPath);
   const app = createApp(cfg, db);
   app.listen(cfg.port, () => {
     console.log(
-      `OpenAudit Desk listening on http://localhost:${cfg.port} (seeded ${seeded.papersSeeded} new papers; devLogin=${cfg.allowDevLogin})`
+      `OpenAudit Desk listening on http://localhost:${cfg.port} (db=${db.driver}; seeded=${seeded.papersSeeded}; migrated=${seeded.migratedCards}; devLogin=${cfg.allowDevLogin})`
     );
   });
 }
