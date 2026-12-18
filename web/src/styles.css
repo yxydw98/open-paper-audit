@@ -15,13 +15,20 @@
   --warn-bg: #fef3c7;
   --ok: #166534;
   --ok-bg: #dcfce7;
-  --serif: "Iowan Old Style", "Georgia", "Noto Serif SC", "Songti SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
-  --mono: ui-monospace, "SF Mono", "Menlo", "Monaco", Consolas, monospace;
+  --serif: "Literata Variable", "Literata", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  --sans: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 * {
   box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 body {
@@ -29,8 +36,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -86,7 +94,8 @@ a:hover {
   display: grid;
   place-items: center;
   font-family: var(--serif);
-  font-weight: 700;
+  font-weight: 600;
+  font-optical-sizing: auto;
   font-size: 16px;
 }
 .brand-text {
@@ -96,8 +105,9 @@ a:hover {
 }
 .brand-title {
   font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 16.5px;
+  font-weight: 600;
+  font-optical-sizing: auto;
   letter-spacing: -0.01em;
 }
 .brand-sub {
@@ -180,10 +190,12 @@ main {
 }
 .hero h1 {
   font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-optical-sizing: auto;
   margin: 0 0 6px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 .hero p {
   margin: 0;
@@ -206,11 +218,13 @@ main {
   padding: 12px 14px;
 }
 .stat-val {
-  font-family: var(--mono);
-  font-size: 22px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 .stat-lbl {
   font-size: 12px;
@@ -231,6 +245,8 @@ main {
 .card-title {
   font-family: var(--serif);
   font-size: 18px;
+  font-weight: 600;
+  font-optical-sizing: auto;
   margin: 0 0 12px;
   display: flex;
   align-items: center;
@@ -296,7 +312,7 @@ th {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--ink-subtle);
   border-bottom: 1px solid var(--border);
   background: var(--surface-muted);
@@ -318,7 +334,11 @@ tbody tr.clickable:hover {
 }
 
 .paper-title {
+  font-family: var(--serif);
   font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.42;
+  font-optical-sizing: auto;
   color: var(--ink);
   margin-bottom: 3px;
 }
@@ -385,8 +405,9 @@ tbody tr.clickable:hover {
 }
 .model-name {
   font-family: var(--serif);
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-size: 15.5px;
 }
 .model-sub {
   font-size: 11px;

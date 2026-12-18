@@ -92,7 +92,7 @@ export function PaperDetail({ lang, paper, account, onBack, onRefresh, onRequire
           </span>
         </div>
 
-        <h1 style={{ fontFamily: "var(--serif)", fontSize: 22, margin: "4px 0 8px" }}>{paper.title}</h1>
+        <h1 style={{ fontFamily: "var(--serif)", fontSize: 22, fontWeight: 600, lineHeight: 1.3, letterSpacing: "-0.01em", fontOpticalSizing: "auto", margin: "4px 0 8px" }}>{paper.title}</h1>
         <div className="paper-meta" style={{ marginBottom: 10 }}>
           <strong>{paper.journal}</strong>
           {paper.published_date ? ` · ${paper.published_date}` : ""}

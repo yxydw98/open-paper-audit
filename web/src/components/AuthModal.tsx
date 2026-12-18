@@ -104,7 +104,7 @@ export function AuthModal({ lang, account, onClose, onAuthenticated }: Props) {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
           <div>
-            <h2 style={{ fontFamily: "var(--serif)", margin: "0 0 4px", fontSize: 20 }}>{t("authTitle", lang)}</h2>
+            <h2 style={{ fontFamily: "var(--serif)", fontWeight: 600, fontOpticalSizing: "auto", margin: "0 0 4px", fontSize: 20 }}>{t("authTitle", lang)}</h2>
             <p className="paper-meta" style={{ margin: "0 0 12px" }}>{t("authSubtitle", lang)}</p>
           </div>
           <button className="btn btn-sm" onClick={onClose}>×</button>
