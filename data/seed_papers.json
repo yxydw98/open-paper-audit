@@ -1,0 +1,4072 @@
+{
+  "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+  "source_url": "https://space.bilibili.com/1732848825",
+  "organizations": [
+    {
+      "slug": "fudan-university",
+      "name_en": "Fudan University",
+      "name_zh": "复旦大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "university-of-pennsylvania",
+      "name_en": "University of Pennsylvania",
+      "name_zh": "宾夕法尼亚大学",
+      "country": "US",
+      "org_type": "university"
+    },
+    {
+      "slug": "tongji-university",
+      "name_en": "Tongji University",
+      "name_zh": "同济大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "nankai-university",
+      "name_en": "Nankai University",
+      "name_zh": "南开大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "sun-yat-sen-university-cancer-center",
+      "name_en": "Sun Yat-sen University Cancer Center",
+      "name_zh": "中山大学肿瘤防治中心",
+      "country": "CN",
+      "org_type": "hospital"
+    },
+    {
+      "slug": "sun-yat-sen-university",
+      "name_en": "Sun Yat-sen University",
+      "name_zh": "中山大学",
+      "country": "CN",
+      "org_type": "university"
+    },
+    {
+      "slug": "shanghai-university",
+      "name_en": "Shanghai University",
+      "name_zh": "上海大学",
+      "country": "CN",
+      "org_type": "university"
+    }
+  ],
+  "authors": [
+    {
+      "slug": "fuming-li",
+      "name_en": "Fuming Li",
+      "name_zh": "李福明",
+      "primary_org_slug": "fudan-university"
+    },
+    {
+      "slug": "m-celeste-simon",
+      "name_en": "M. Celeste Simon",
+      "name_zh": "M. Celeste Simon",
+      "primary_org_slug": "university-of-pennsylvania"
+    },
+    {
+      "slug": "wen-mi",
+      "name_en": "Wen Mi",
+      "name_zh": "Wen Mi",
+      "primary_org_slug": "fudan-university"
+    },
+    {
+      "slug": "pingyu-liu",
+      "name_en": "Pingyu Liu",
+      "name_zh": "Pingyu Liu",
+      "primary_org_slug": "fudan-university"
+    },
+    {
+      "slug": "jiali-jin",
+      "name_en": "Jiali Jin",
+      "name_zh": "金佳丽",
+      "primary_org_slug": "tongji-university"
+    },
+    {
+      "slug": "ping-wang",
+      "name_en": "Ping Wang",
+      "name_zh": "王平",
+      "primary_org_slug": "tongji-university"
+    },
+    {
+      "slug": "hao-zheng",
+      "name_en": "Hao Zheng",
+      "name_zh": "Hao Zheng",
+      "primary_org_slug": "nankai-university"
+    },
+    {
+      "slug": "quan-chen",
+      "name_en": "Quan Chen",
+      "name_zh": "陈佺",
+      "primary_org_slug": "nankai-university"
+    },
+    {
+      "slug": "dan-liao",
+      "name_en": "Dan Liao",
+      "name_zh": "Dan Liao",
+      "primary_org_slug": "sun-yat-sen-university-cancer-center"
+    },
+    {
+      "slug": "tiebang-kang",
+      "name_en": "Tiebang Kang",
+      "name_zh": "康铁邦",
+      "primary_org_slug": "sun-yat-sen-university-cancer-center"
+    },
+    {
+      "slug": "wen-hua-wan",
+      "name_en": "Wen-Hua Wan",
+      "name_zh": "Wen-Hua Wan",
+      "primary_org_slug": "sun-yat-sen-university"
+    },
+    {
+      "slug": "dong-ming-kuang",
+      "name_en": "Dong-Ming Kuang",
+      "name_zh": "邝栋明",
+      "primary_org_slug": "sun-yat-sen-university"
+    },
+    {
+      "slug": "xiao-chen",
+      "name_en": "Xiao Chen",
+      "name_zh": "Xiao Chen",
+      "primary_org_slug": "shanghai-university"
+    },
+    {
+      "slug": "jiacan-su",
+      "name_en": "Jiacan Su",
+      "name_zh": "苏佳灿",
+      "primary_org_slug": "shanghai-university"
+    }
+  ],
+  "papers": [
+    {
+      "doi": "10.1038/s43018-023-00671-3",
+      "title": "Blocking methionine catabolism induces senescence and confers vulnerability to GSK3 inhibition in liver cancer",
+      "journal": "Nature Cancer",
+      "published_date": "2024-01-02",
+      "article_url": "https://doi.org/10.1038/s43018-023-00671-3",
+      "retraction_doi": null,
+      "journal_status": "editors_note",
+      "status_note": "Editor's Note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full.",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 100,
+      "consensus_severity": 98,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 16,
+      "summary_en": "Systematic Source Data fabrication spanning nearly every main and extended figure: 39 live dragged arithmetic formulas in ED Fig. 9g (mouse weights), human HCC TMA scores copied as mouse tumors (Fig. 2a → ED Fig. 2a), shared .075/.08/.98 decimal fingerprints across 6 groups (Fig. 1a/1b/1i), altered Hep3B FIDAS-5 values between Fig. 6b and ED Fig. 9c, and broken raw-image Figshare link (404). Nature Cancer posted an Editor's Note on 17 Dec 2026; Fudan University confirmed misconduct.",
+      "summary_zh": "源数据造假遍及几乎所有主图与扩展数据图：ED Fig. 9g（小鼠体重）残留 39 个拖拽算术公式；人类 HCC 组织芯片数据被原样复制到小鼠肿瘤（Fig. 2a → ED Fig. 2a）；Fig. 1a/1b/1i 共 6 组独立数据共享完全相同的小数尾数 .075/.08/.98；Fig. 6b 与 ED Fig. 9c 间 3 只小鼠数值被修改；原始图像 Figshare 链接返回 404。Nature Cancer 于 2026 年 12 月 17 日发布编辑部关切声明，复旦大学确认学术不端。",
+      "org_slugs": [
+        {
+          "slug": "fudan-university",
+          "is_primary": true
+        },
+        {
+          "slug": "university-of-pennsylvania",
+          "is_primary": false
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "fuming-li",
+          "role": "co_corresponding",
+          "order": 1
+        },
+        {
+          "slug": "pingyu-liu",
+          "role": "co_first",
+          "order": 2
+        },
+        {
+          "slug": "wen-mi",
+          "role": "co_author",
+          "order": 3
+        },
+        {
+          "slug": "m-celeste-simon",
+          "role": "co_corresponding",
+          "order": 14
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "cross_figure_copy_paste",
+          "file_name": "MOESM8_ESM.xlsx ↔ MOESM20_ESM.xlsx",
+          "location": "Fig. 2a B5:B32 vs ED Fig. 2a D2:S4",
+          "summary_en": "Human HCC patient TMA IHC scores (Fig. 2a) were copied verbatim as mouse MYC;Trp53KO orthotopic and DEN-induced tumor scores (ED Fig. 2a); DEN adjacent liver equals Myc;p53 adjacent liver + 10.",
+          "summary_zh": "人类肝癌患者组织芯片 IHC 评分（Fig. 2a）被逐项复制到小鼠原位癌及 DEN 诱导肝癌评分（ED Fig. 2a）；DEN 癌旁组织数值等于 Myc;p53 癌旁组织整体加 10。",
+          "evidence": {
+            "human_to_mouse_sample": [
+              35,
+              20,
+              56,
+              52,
+              46,
+              45,
+              48,
+              32,
+              18,
+              20
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "selective_value_alteration",
+          "file_name": "MOESM16_ESM.xlsx ↔ MOESM33_ESM.xlsx",
+          "location": "Fig. 6b Row 15 vs ED Fig. 9c K11:K16",
+          "summary_en": "Three Hep3B FIDAS-5 tumor volumes differ between Fig. 6b Day 12 and ED Fig. 9c Endpoint (575 vs 543.414, 581 vs 477.404, 434.368 vs 334.368), directionally improving p-values in both comparisons.",
+          "summary_zh": "Hep3B FIDAS-5 组有 3 只小鼠的肿瘤体积在 Fig. 6b 第 12 天与 ED Fig. 9c 终点之间不一致（575 对 543.414、581 对 477.404、434.368 对 334.368），恰好双向压低了两组对比的 p 值。",
+          "evidence": {
+            "p_veh_vs_fidas_6b": 0.005,
+            "p_veh_vs_fidas_9c": 0.0039,
+            "p_fidas_vs_combo_6b": 0.0055,
+            "p_fidas_vs_combo_9c": 0.0197
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "shared_fractional_fingerprint",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "B3:B5, B8:B10, D16:D18, E3:E5, E8:E10, I16:I18",
+          "summary_en": "6 independent numeric triplets share the exact same multi-digit fractional endings ['.075', '.08', '.98'].",
+          "summary_zh": "6 组独立实验的三重复数据共享完全相同的多位小数尾数 ['.075', '.08', '.98']。",
+          "evidence": {
+            "fractional_pattern": [
+              ".075",
+              ".08",
+              ".98"
+            ],
+            "groups": [
+              {
+                "range": "B3:B5",
+                "header": "Huh7 Met-",
+                "values": [
+                  6.075,
+                  6.08,
+                  6.98
+                ]
+              },
+              {
+                "range": "B8:B10",
+                "header": "Hep3B Met-",
+                "values": [
+                  3.075,
+                  4.08,
+                  2.98
+                ]
+              },
+              {
+                "range": "D16:D18",
+                "header": "- -",
+                "values": [
+                  7.075,
+                  8.08,
+                  6.98
+                ]
+              },
+              {
+                "range": "E3:E5",
+                "header": "Huh7 Met-",
+                "values": [
+                  5.075,
+                  6.08,
+                  4.98
+                ]
+              },
+              {
+                "range": "E8:E10",
+                "header": "Hep3B Met-",
+                "values": [
+                  8.075,
+                  6.08,
+                  5.98
+                ]
+              },
+              {
+                "range": "I16:I18",
+                "header": "- -",
+                "values": [
+                  3.075,
+                  4.08,
+                  2.98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM33_ESM.xlsx",
+          "location": "Sheet1!C40..I45",
+          "summary_en": "Found 39 live arithmetic/dragged formula cell(s) in MOESM33_ESM.xlsx (Source Data Extended Data Fig. 9) instead of raw measurements.",
+          "summary_zh": "在 MOESM33_ESM.xlsx（Source Data Extended Data Fig. 9）中发现 39 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 39,
+            "samples": [
+              "C40: =B40+0.1 (val=24.3)",
+              "D40: =C40+0.1 (val=24.400000000000002)",
+              "F40: =E40+0.4 (val=25)",
+              "G40: =F40+0.2 (val=25.2)",
+              "H40: =G40+0.2 (val=25.4)",
+              "I40: =H40+0.2 (val=25.599999999999998)",
+              "C41: =B41 (val=25.3)",
+              "D41: =C41+0.1 (val=25.400000000000002)"
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "G30:G35 vs H30:H35",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9893 with only 2 distinct difference values [0.0, 2.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9893，且差值仅出现 2 种取值 [0.0, 2.0]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9893,
+            "diffs": [
+              2.0,
+              0.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "x": [
+              20.0,
+              18.0,
+              15.0,
+              22.0,
+              8.0,
+              10.0
+            ],
+            "y": [
+              22.0,
+              18.0,
+              17.0,
+              24.0,
+              10.0,
+              12.0
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "G30:G35 vs I30:I35",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9845 with only 2 distinct difference values [20.0, 22.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9845，且差值仅出现 2 种取值 [20.0, 22.0]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9845,
+            "diffs": [
+              20.0,
+              20.0,
+              22.0,
+              22.0,
+              22.0,
+              22.0
+            ],
+            "x": [
+              20.0,
+              18.0,
+              15.0,
+              22.0,
+              8.0,
+              10.0
+            ],
+            "y": [
+              40.0,
+              38.0,
+              37.0,
+              44.0,
+              30.0,
+              32.0
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "G30:G35 vs J30:J35",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9974 with only 2 distinct difference values [4.0, 5.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9974，且差值仅出现 2 种取值 [4.0, 5.0]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9974,
+            "diffs": [
+              5.0,
+              4.0,
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "x": [
+              20.0,
+              18.0,
+              15.0,
+              22.0,
+              8.0,
+              10.0
+            ],
+            "y": [
+              25.0,
+              22.0,
+              20.0,
+              27.0,
+              13.0,
+              15.0
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "H30:H35 vs I30:I35",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9898 with only 2 distinct difference values [18.0, 20.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9898，且差值仅出现 2 种取值 [18.0, 20.0]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9898,
+            "diffs": [
+              18.0,
+              20.0,
+              20.0,
+              20.0,
+              20.0,
+              20.0
+            ],
+            "x": [
+              22.0,
+              18.0,
+              17.0,
+              24.0,
+              10.0,
+              12.0
+            ],
+            "y": [
+              40.0,
+              38.0,
+              37.0,
+              44.0,
+              30.0,
+              32.0
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "H30:H35 vs J30:J35",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9973 with only 2 distinct difference values [3.0, 4.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9973，且差值仅出现 2 种取值 [3.0, 4.0]。",
+          "evidence": {
+            "n": 6,
+            "pearson_r": 0.9973,
+            "diffs": [
+              3.0,
+              4.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0
+            ],
+            "x": [
+              22.0,
+              18.0,
+              17.0,
+              24.0,
+              10.0,
+              12.0
+            ],
+            "y": [
+              25.0,
+              22.0,
+              20.0,
+              27.0,
+              13.0,
+              15.0
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM21_ESM.xlsx ↔ MOESM23_ESM.xlsx",
+          "location": "B4:B8 vs B27:B31",
+          "summary_en": "Series MOESM23_ESM.xlsx:B27:B31 equals MOESM21_ESM.xlsx:B4:B8 shifted by an exact constant offset (+1) across all 5 points.",
+          "summary_zh": "序列 MOESM23_ESM.xlsx:B27:B31 在全部 5 个数据点上均等于 MOESM21_ESM.xlsx:B4:B8 加上固定常数偏移量（+1）。",
+          "evidence": {
+            "n": 5,
+            "offset": 1.0,
+            "series_a": {
+              "file": "MOESM21_ESM.xlsx",
+              "range": "B4:B8",
+              "header": "sgR26",
+              "values": [
+                2.0,
+                5.0,
+                3.0,
+                4.0,
+                6.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM23_ESM.xlsx",
+              "range": "B27:B31",
+              "header": "Veh",
+              "values": [
+                3.0,
+                6.0,
+                4.0,
+                5.0,
+                7.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM21_ESM.xlsx",
+          "location": "C4:C8 vs D4:D8",
+          "summary_en": "Series MOESM21_ESM.xlsx:D4:D8 equals MOESM21_ESM.xlsx:C4:C8 shifted by an exact constant offset (+5) across all 5 points.",
+          "summary_zh": "序列 MOESM21_ESM.xlsx:D4:D8 在全部 5 个数据点上均等于 MOESM21_ESM.xlsx:C4:C8 加上固定常数偏移量（+5）。",
+          "evidence": {
+            "n": 5,
+            "offset": 5.0,
+            "series_a": {
+              "file": "MOESM21_ESM.xlsx",
+              "range": "C4:C8",
+              "header": "sgMAT2A-1",
+              "values": [
+                75.0,
+                85.0,
+                68.0,
+                65.0,
+                70.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM21_ESM.xlsx",
+              "range": "D4:D8",
+              "header": "sgMAT2A-2",
+              "values": [
+                80.0,
+                90.0,
+                73.0,
+                70.0,
+                75.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM25_ESM.xlsx",
+          "location": "C3:C7 vs E3:E7",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=0.9979 with only 2 distinct difference values [0.0, 2.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=0.9979，且差值仅出现 2 种取值 [0.0, 2.0]。",
+          "evidence": {
+            "n": 5,
+            "pearson_r": 0.9979,
+            "diffs": [
+              0.0,
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              5.0,
+              0.0,
+              34.4,
+              30.5,
+              33.4
+            ],
+            "y": [
+              5.0,
+              2.0,
+              36.4,
+              30.5,
+              33.4
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM33_ESM.xlsx",
+          "location": "C39:C45 vs D39:D45",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [0.1, 2.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [0.1, 2.0]。",
+          "evidence": {
+            "n": 7,
+            "pearson_r": 1.0,
+            "diffs": [
+              2.0,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1
+            ],
+            "x": [
+              2.0,
+              24.3,
+              25.3,
+              24.900000000000002,
+              24.700000000000003,
+              25.2,
+              25.0
+            ],
+            "y": [
+              4.0,
+              24.400000000000002,
+              25.400000000000002,
+              25.000000000000004,
+              24.800000000000004,
+              25.3,
+              25.1
+            ]
+          }
+        },
+        {
+          "severity": "high",
+          "category": "suspicious_high_correlation",
+          "file_name": "MOESM33_ESM.xlsx",
+          "location": "F39:F45 vs G39:G45",
+          "summary_en": "Unrelated non-monotonic series show Pearson r=1.0000 with only 2 distinct difference values [0.2, 2.0].",
+          "summary_zh": "两组非单调独立序列的皮尔逊相关系数高达 r=1.0000，且差值仅出现 2 种取值 [0.2, 2.0]。",
+          "evidence": {
+            "n": 7,
+            "pearson_r": 1.0,
+            "diffs": [
+              2.0,
+              0.2,
+              0.2,
+              0.2,
+              0.2,
+              0.2,
+              0.2
+            ],
+            "x": [
+              8.0,
+              25.0,
+              25.8,
+              25.5,
+              25.300000000000004,
+              25.6,
+              25.7
+            ],
+            "y": [
+              10.0,
+              25.2,
+              26.0,
+              25.7,
+              25.500000000000004,
+              25.8,
+              25.9
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "Sheet1 (9 cells)",
+          "summary_en": "Detected 9 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 9 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 9,
+            "samples": [
+              "B3=6.0750000000000002",
+              "E3=5.0750000000000002",
+              "E5=4.9800000000000004",
+              "B8=3.0750000000000002",
+              "E8=8.0749999999999993",
+              "D16=7.0750000000000002",
+              "E16=9.1999999999999993",
+              "I16=3.0750000000000002",
+              "J16=5.0999999999999996"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM8_ESM.xlsx",
+          "location": "Sheet1 (4 cells)",
+          "summary_en": "Detected 4 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 4 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 4,
+            "samples": [
+              "I2=4.1100000000000003",
+              "M2=4.1399999999999997",
+              "F12=2.2000000000000002",
+              "K35=2.2999999999999998"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM16_ESM.xlsx",
+          "location": "Sheet1 (99 cells)",
+          "summary_en": "Detected 99 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 99 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 99,
+            "samples": [
+              "C11=475.69499999999999",
+              "E11=265.60000000000002",
+              "F11=192.23750000000001",
+              "L11=142.19999999999999",
+              "O11=300.35199999999998",
+              "P11=351.01350000000002",
+              "S11=352.56099999999998",
+              "T11=302.37900000000002",
+              "V11=204.91249999999999",
+              "W11=268.99650000000003"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM18_ESM.xlsx",
+          "location": "Sheet1 (4 cells)",
+          "summary_en": "Detected 4 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 4 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 4,
+            "samples": [
+              "C12=8.1999999999999993",
+              "F12=18.899999999999999",
+              "H25=4.9000000000000004",
+              "D26=4.8499999999999996"
+            ]
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 98,
+          "reasoning_en": "Deterministic inspection confirms severe, multi-figure fabrication rather than clerical error. The 39 live dragged Excel formulas generating mouse body weights in MOESM33_ESM.xlsx (ED Fig. 9g), cross-species copy-paste between Fig. 2a and ED Fig. 2a, shared multi-digit decimal fingerprints (.075/.08/.98), and selective endpoint edits between Fig. 6b and ED Fig. 9c collectively invalidate the study's central conclusions.",
+          "reasoning_zh": "确定性核查证实该论文存在严重且跨多张图表的系统性数据伪造，绝非笔误。ED Fig. 9g 残留的 39 个拖拽生成体重公式、Fig. 2a 至 ED Fig. 2a 的跨物种数据复制、6 组独立数据共享的 .075/.08/.98 小数指纹，以及 Fig. 6b 与 ED Fig. 9c 的选择性数值修改共同导致论文核心结论不可信。",
+          "key_findings": [
+            "Human HCC patient TMA IHC scores (Fig. 2a) were copied verbatim as mouse MYC;Trp53KO orthotopic and DEN-induced tumor scores (ED Fig. 2a); D",
+            "Three Hep3B FIDAS-5 tumor volumes differ between Fig. 6b Day 12 and ED Fig. 9c Endpoint (575 vs 543.414, 581 vs 477.404, 434.368 vs 334.368)",
+            "6 independent numeric triplets share the exact same multi-digit fractional endings ['.075', '.08', '.98']."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 98,
+          "reasoning_en": "Independent review corroborates pervasive integrity failures across the published Source Data archive. Both machine-verifiable spreadsheet artifacts (live formulas, IEEE 754 pasted tails, exact duplicate/shifted arrays) and the 2026-12-17 Nature Cancer Editor's Note align with high confidence on retraction-level misconduct.",
+          "reasoning_zh": "独立交叉复核确认已公开源数据压缩包存在普遍的诚信问题。机器可验证的表格异常（残留公式、IEEE 754 粘贴浮点尾数、完全重复及常数平移数组）与 2026 年 12 月 17 日 Nature Cancer 编辑部关切声明高度一致，属于达到撤稿级别的严重学术不端。",
+          "key_findings": [
+            "人类肝癌患者组织芯片 IHC 评分（Fig. 2a）被逐项复制到小鼠原位癌及 DEN 诱导肝癌评分（ED Fig. 2a）；DEN 癌旁组织数值等于 Myc;p53 癌旁组织整体加 10。",
+            "Hep3B FIDAS-5 组有 3 只小鼠的肿瘤体积在 Fig. 6b 第 12 天与 ED Fig. 9c 终点之间不一致（575 对 543.414、581 对 477.404、434.368 对 334.368），恰好双向压低了两组",
+            "6 组独立实验的三重复数据共享完全相同的多位小数尾数 ['.075', '.08', '.98']。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41589-025-02013-z",
+      "title": "α-Ketoglutarate dictates AMPK protein synthesis for energy sensing in human cancers",
+      "journal": "Nature Chemical Biology",
+      "published_date": "2025-08-22",
+      "article_url": "https://doi.org/10.1038/s41589-025-02013-z",
+      "retraction_doi": "10.1038/s41589-026-02346-3",
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 88,
+      "consensus_severity": 92,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 14,
+      "summary_en": "Retracted by Nature Chemical Biology on 7 October 2026 (Retraction Note 10.1038/s41589-026-02346-3) due to regular decimal-digit patterns across multiple quantitative Source Data files. Forensic scan detects pervasive IEEE 754 pasted-formula tails across 11 of 14 scanned XLSX files.",
+      "summary_zh": "已于 2026 年 10 月 7 日被 Nature Chemical Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41589-026-02346-3），原因为多张定量图表源数据小数点后呈异常规律性分布。确定性扫描在前 14 份 XLSX 文件中的 11 份检测到大量 IEEE 754 粘贴公式浮点尾数。",
+      "org_slugs": [
+        {
+          "slug": "fudan-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "wen-mi",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "fuming-li",
+          "role": "corresponding",
+          "order": 22
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "Sheet1 (59 cells)",
+          "summary_en": "Detected 59 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 59 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 59,
+            "samples": [
+              "I4=39.350999999999999",
+              "J4=66.123999999999995",
+              "L4=65.076999999999998",
+              "I5=12.914999999999999",
+              "J5=84.692999999999998",
+              "L5=38.786000000000001",
+              "M5=125.56100000000001",
+              "J6=86.123000000000005",
+              "L6=40.167000000000002",
+              "M6=124.82599999999999"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM8_ESM.xlsx",
+          "location": "Sheet1 (10 cells)",
+          "summary_en": "Detected 10 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 10 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 10,
+            "samples": [
+              "A8=33.299999999999997",
+              "A9=39.700000000000003",
+              "B19=76.510000000000005",
+              "D19=36.950000000000003",
+              "B20=79.650000000000006",
+              "A21=33.299999999999997",
+              "B21=81.849999999999994",
+              "A22=39.700000000000003",
+              "D23=65.989999999999995",
+              "F23=314.60000000000002"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM9_ESM.xlsx",
+          "location": "Sheet1 (11 cells)",
+          "summary_en": "Detected 11 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 11 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 11,
+            "samples": [
+              "H191=29268.124599999999",
+              "I207=14116.143899999999",
+              "I210=57221.163999999997",
+              "E221=35944.433799999999",
+              "H232=36130.359199999999",
+              "H239=82191.881999999998",
+              "H242=91345.765299999999",
+              "D246=68023.387000000002",
+              "G246=62022.217499999999",
+              "G249=16368.427799999999"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM13_ESM.xlsx",
+          "location": "Sheet1 (26 cells)",
+          "summary_en": "Detected 26 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 26 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 26,
+            "samples": [
+              "F7=8.8808000000000007",
+              "D22=5.9180999999999999",
+              "AA88=10.213699999999999",
+              "F95=10.123100000000001",
+              "D111=5.5662000000000003",
+              "D168=8.0939999999999994",
+              "U168=2.2000000000000002",
+              "R212=2.2000000000000002",
+              "F234=10.482699999999999",
+              "D260=8.6796000000000006"
+            ]
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "B4:B6 vs H4:H6",
+          "summary_en": "Series MOESM6_ESM.xlsx:H4:H6 equals MOESM6_ESM.xlsx:B4:B6 shifted by an exact constant offset (+30) across all 3 points.",
+          "summary_zh": "序列 MOESM6_ESM.xlsx:H4:H6 在全部 3 个数据点上均等于 MOESM6_ESM.xlsx:B4:B6 加上固定常数偏移量（+30）。",
+          "evidence": {
+            "n": 3,
+            "offset": 30.0,
+            "series_a": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "B4:B6",
+              "header": "Supplementary Fig. 2b Huh7 shCtrl",
+              "values": [
+                21.5,
+                25.0,
+                29.75
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "H4:H6",
+              "header": "shME1-1",
+              "values": [
+                51.5,
+                55.0,
+                59.75
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "B4:B6 vs K4:K6",
+          "summary_en": "Series MOESM6_ESM.xlsx:K4:K6 equals MOESM6_ESM.xlsx:B4:B6 shifted by an exact constant offset (+60) across all 3 points.",
+          "summary_zh": "序列 MOESM6_ESM.xlsx:K4:K6 在全部 3 个数据点上均等于 MOESM6_ESM.xlsx:B4:B6 加上固定常数偏移量（+60）。",
+          "evidence": {
+            "n": 3,
+            "offset": 60.0,
+            "series_a": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "B4:B6",
+              "header": "Supplementary Fig. 2b Huh7 shCtrl",
+              "values": [
+                21.5,
+                25.0,
+                29.75
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "K4:K6",
+              "header": "shIDH1-2",
+              "values": [
+                81.5,
+                85.0,
+                89.75
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "C4:C6 vs J4:J6",
+          "summary_en": "Series MOESM6_ESM.xlsx:J4:J6 equals MOESM6_ESM.xlsx:C4:C6 shifted by an exact constant offset (+10) across all 3 points.",
+          "summary_zh": "序列 MOESM6_ESM.xlsx:J4:J6 在全部 3 个数据点上均等于 MOESM6_ESM.xlsx:C4:C6 加上固定常数偏移量（+10）。",
+          "evidence": {
+            "n": 3,
+            "offset": 10.0,
+            "series_a": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "C4:C6",
+              "header": "shME1-1",
+              "values": [
+                53.0,
+                51.1,
+                57.95
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "J4:J6",
+              "header": "shIDH1-1",
+              "values": [
+                63.0,
+                61.1,
+                67.95
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "F4:F6 vs G4:G6",
+          "summary_en": "Series MOESM6_ESM.xlsx:G4:G6 equals MOESM6_ESM.xlsx:F4:F6 shifted by an exact constant offset (-40) across all 3 points.",
+          "summary_zh": "序列 MOESM6_ESM.xlsx:G4:G6 在全部 3 个数据点上均等于 MOESM6_ESM.xlsx:F4:F6 加上固定常数偏移量（-40）。",
+          "evidence": {
+            "n": 3,
+            "offset": -40.0,
+            "series_a": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "F4:F6",
+              "header": "shIDH1-2",
+              "values": [
+                62.5,
+                64.0,
+                67.75
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "G4:G6",
+              "header": "H1299 shCtrl",
+              "values": [
+                22.5,
+                24.0,
+                27.75
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM6_ESM.xlsx",
+          "location": "H4:H6 vs K4:K6",
+          "summary_en": "Series MOESM6_ESM.xlsx:K4:K6 equals MOESM6_ESM.xlsx:H4:H6 shifted by an exact constant offset (+30) across all 3 points.",
+          "summary_zh": "序列 MOESM6_ESM.xlsx:K4:K6 在全部 3 个数据点上均等于 MOESM6_ESM.xlsx:H4:H6 加上固定常数偏移量（+30）。",
+          "evidence": {
+            "n": 3,
+            "offset": 30.0,
+            "series_a": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "H4:H6",
+              "header": "shME1-1",
+              "values": [
+                51.5,
+                55.0,
+                59.75
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "K4:K6",
+              "header": "shIDH1-2",
+              "values": [
+                81.5,
+                85.0,
+                89.75
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM14_ESM.xlsx",
+          "location": "F30:F32 vs G30:G32",
+          "summary_en": "Series MOESM14_ESM.xlsx:G30:G32 equals MOESM14_ESM.xlsx:F30:F32 shifted by an exact constant offset (-10) across all 3 points.",
+          "summary_zh": "序列 MOESM14_ESM.xlsx:G30:G32 在全部 3 个数据点上均等于 MOESM14_ESM.xlsx:F30:F32 加上固定常数偏移量（-10）。",
+          "evidence": {
+            "n": 3,
+            "offset": -10.0,
+            "series_a": {
+              "file": "MOESM14_ESM.xlsx",
+              "range": "F30:F32",
+              "header": "Fig. 1e Huh7 shCtrl",
+              "values": [
+                26.3,
+                28.0,
+                29.5
+              ]
+            },
+            "series_b": {
+              "file": "MOESM14_ESM.xlsx",
+              "range": "G30:G32",
+              "header": "shCtrl+2DG",
+              "values": [
+                16.3,
+                18.0,
+                19.5
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM14_ESM.xlsx",
+          "location": "K30:K32 vs P30:P32",
+          "summary_en": "Series MOESM14_ESM.xlsx:P30:P32 equals MOESM14_ESM.xlsx:K30:K32 shifted by an exact constant offset (+30) across all 3 points.",
+          "summary_zh": "序列 MOESM14_ESM.xlsx:P30:P32 在全部 3 个数据点上均等于 MOESM14_ESM.xlsx:K30:K32 加上固定常数偏移量（+30）。",
+          "evidence": {
+            "n": 3,
+            "offset": 30.0,
+            "series_a": {
+              "file": "MOESM14_ESM.xlsx",
+              "range": "K30:K32",
+              "header": "shGDH1-2+2DG",
+              "values": [
+                49.6,
+                52.5,
+                51.05
+              ]
+            },
+            "series_b": {
+              "file": "MOESM14_ESM.xlsx",
+              "range": "P30:P32",
+              "header": "shGDH1-2",
+              "values": [
+                79.6,
+                82.5,
+                81.05
+              ]
+            }
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 92,
+          "reasoning_en": "Confirmed retraction-grade data integrity failure. Eleven of the fourteen scanned Source Data workbooks exhibit extensive IEEE 754 floating-point paste artifacts consistent with spreadsheet-generated values, corroborated by Nature Chemical Biology's official October 2026 Retraction Note.",
+          "reasoning_zh": "确认为撤稿级数据诚信问题。扫描的 14 份源数据工作簿中有 11 份出现大面积 IEEE 754 浮点粘贴尾数，与电子表格公式批量生成数据特征吻合，并已获 2026 年 10 月 Nature Chemical Biology 官方撤稿声明印证。",
+          "key_findings": [
+            "Detected 59 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+            "Detected 10 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+            "Detected 11 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 92,
+          "reasoning_en": "Independent audit aligns with the publisher's retraction decision. Repeated floating-point calculation artifacts across numerous quantitative spreadsheets undermine confidence in raw experimental provenance.",
+          "reasoning_zh": "独立核验与期刊撤稿决定一致。大量定量工作簿中反复出现的浮点计算粘贴痕迹，表明源数据缺乏可靠的原始实验溯源。",
+          "key_findings": [
+            "检测到 59 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+            "检测到 10 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+            "检测到 11 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41586-024-08248-5",
+      "title": "Human HDAC6 senses valine abundancy to regulate DNA damage",
+      "journal": "Nature",
+      "published_date": "2024-11-20",
+      "article_url": "https://doi.org/10.1038/s41586-024-08248-5",
+      "retraction_doi": null,
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 100,
+      "consensus_severity": 97,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 14,
+      "summary_en": "Retracted by Nature following public exposure by Bilibili 1732848825 and Tongji University's formal investigation. Automated forensic scan flags 55 critical and 16 high-severity anomalies in the first 14 Source Data workbooks, including over 1,500 live formula cells (Fig. 5, ED Fig. 8, ED Fig. 10) and extensive cross-file duplicate series.",
+      "summary_zh": "在 B 站 UP 主 1732848825 公开曝光及同济大学正式调查后，已被 Nature 官方撤稿。自动取证扫描在前 14 份源数据工作簿中检出 55 项严重与 16 项高危异常，包括逾 1,500 个残留算术/拖拽公式单元格（Fig. 5、ED Fig. 8、ED Fig. 10）及大量跨文件完全重复数值序列。",
+      "org_slugs": [
+        {
+          "slug": "tongji-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "jiali-jin",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "ping-wang",
+          "role": "corresponding",
+          "order": 25
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM8_ESM.xlsx",
+          "location": "Source Data Fig.5!E5..T295",
+          "summary_en": "Found 1057 live arithmetic/dragged formula cell(s) in MOESM8_ESM.xlsx (Source Data Fig. 5) instead of raw measurements.",
+          "summary_zh": "在 MOESM8_ESM.xlsx（Source Data Fig. 5）中发现 1057 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 1057,
+            "samples": [
+              "E5: =0.5*C5*D5*D5 (val=13.392444000000001)",
+              "J5: =0.5*H5*I5*I5 (val=20.539584000000001)",
+              "O5: =0.5*M5*N5*N5 (val=90.793296000000012)",
+              "T5: =0.5*R5*S5*S5 (val=129.54280000000003)",
+              "Y5: =0.5*W5*X5*X5 (val=156.13171199999999)",
+              "AD5: =0.5*AB5*AC5*AC5 (val=245.47972999999999)",
+              "AI5: =0.5*AG5*AH5*AH5 (val=289.95519999999993)",
+              "AN5: =0.5*AL5*AM5*AM5 (val=382.33283899999998)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM15_ESM.xlsx",
+          "location": "Source Data ED Fig.8!E28..T65",
+          "summary_en": "Found 128 live arithmetic/dragged formula cell(s) in MOESM15_ESM.xlsx (Source Data Extended Data Fig. 8) instead of raw measurements.",
+          "summary_zh": "在 MOESM15_ESM.xlsx（Source Data Extended Data Fig. 8）中发现 128 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 128,
+            "samples": [
+              "E28: =0.5*C28*D28*D28 (val=13.5)",
+              "J28: =0.5*H28*I28*I28 (val=109.32999999999998)",
+              "O28: =0.5*M28*N28*N28 (val=325.125)",
+              "T28: =0.5*R28*S28*S28 (val=601.12599999999986)",
+              "E29: =0.5*C29*D29*D29 (val=13.035500000000001)",
+              "J29: [shared si=0] (val=126.51399999999998)",
+              "O29: [shared si=1] (val=491.10200000000009)",
+              "T29: [shared si=2] (val=749.77350000000001)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM17_ESM.xlsx",
+          "location": "Source Data ED Fig.10!E112..AF184",
+          "summary_en": "Found 336 live arithmetic/dragged formula cell(s) in MOESM17_ESM.xlsx (Source Data Extended Data Fig. 10) instead of raw measurements.",
+          "summary_zh": "在 MOESM17_ESM.xlsx（Source Data Extended Data Fig. 10）中发现 336 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 336,
+            "samples": [
+              "E112: =0.5*C112*C112*D112 (val=0.86399999999999999)",
+              "J112: =0.5*H112*H112*I112 (val=7.6704999999999988)",
+              "O112: =0.5*M112*M112*N112 (val=26.009999999999998)",
+              "U112: =0.5*S112*S112*T112 (val=88.837000000000018)",
+              "AA112: =0.5*Y112*Y112*Z112 (val=211.42000000000002)",
+              "AF112: =0.5*AD112*AD112*AE112 (val=305.85600000000005)",
+              "E113: =0.5*C113*C113*D113 (val=0.5)",
+              "J113: [shared si=0] (val=5.3240000000000016)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "B4:B3935 vs B3:B3934",
+          "summary_en": "Exact duplicate numeric series (n=3932) found across MOESM4_ESM.xlsx:B4:B3935 and MOESM6_ESM.xlsx:B3:B3934.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:B4:B3935 与 MOESM6_ESM.xlsx:B3:B3934 之间发现完全相同的数值序列（n=3932）。",
+          "evidence": {
+            "n": 3932,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "B4:B3935",
+              "header": "Start",
+              "values": [
+                1231377.0,
+                1896857.0,
+                3604505.0,
+                6393260.0,
+                7138537.0,
+                7200833.0,
+                7912533.0,
+                8167284.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "B3:B3934",
+              "header": "Start",
+              "values": [
+                1231377.0,
+                1896857.0,
+                3604505.0,
+                6393260.0,
+                7138537.0,
+                7200833.0,
+                7912533.0,
+                8167284.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "C4:C3935 vs C3:C3934",
+          "summary_en": "Exact duplicate numeric series (n=3932) found across MOESM4_ESM.xlsx:C4:C3935 and MOESM6_ESM.xlsx:C3:C3934.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:C4:C3935 与 MOESM6_ESM.xlsx:C3:C3934 之间发现完全相同的数值序列（n=3932）。",
+          "evidence": {
+            "n": 3932,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "C4:C3935",
+              "header": "End",
+              "values": [
+                1232037.0,
+                1897176.0,
+                3605352.0,
+                6394064.0,
+                7138925.0,
+                7201151.0,
+                7913231.0,
+                8167653.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "C3:C3934",
+              "header": "End",
+              "values": [
+                1232037.0,
+                1897176.0,
+                3605352.0,
+                6394064.0,
+                7138925.0,
+                7201151.0,
+                7913231.0,
+                8167653.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "D4:D3935 vs D3:D3934",
+          "summary_en": "Exact duplicate numeric series (n=3932) found across MOESM4_ESM.xlsx:D4:D3935 and MOESM6_ESM.xlsx:D3:D3934.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D4:D3935 与 MOESM6_ESM.xlsx:D3:D3934 之间发现完全相同的数值序列（n=3932）。",
+          "evidence": {
+            "n": 3932,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D4:D3935",
+              "header": "Width",
+              "values": [
+                661.0,
+                320.0,
+                848.0,
+                805.0,
+                389.0,
+                319.0,
+                699.0,
+                370.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "D3:D3934",
+              "header": "Width",
+              "values": [
+                661.0,
+                320.0,
+                848.0,
+                805.0,
+                389.0,
+                319.0,
+                699.0,
+                370.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "G4:G3935 vs G3:G3934",
+          "summary_en": "Exact duplicate numeric series (n=3932) found across MOESM4_ESM.xlsx:G4:G3935 and MOESM6_ESM.xlsx:G3:G3934.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:G4:G3935 与 MOESM6_ESM.xlsx:G3:G3934 之间发现完全相同的数值序列（n=3932）。",
+          "evidence": {
+            "n": 3932,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "G4:G3935",
+              "header": "Distance to nearest TSS",
+              "values": [
+                0.0,
+                5677.0,
+                6156.0,
+                0.0,
+                250829.0,
+                188603.0,
+                27608.0,
+                -41019.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "G3:G3934",
+              "header": "Distance to nearest TSS",
+              "values": [
+                0.0,
+                5677.0,
+                6156.0,
+                0.0,
+                250829.0,
+                188603.0,
+                27608.0,
+                -41019.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "I4:I339 vs I3:I338",
+          "summary_en": "Exact duplicate numeric series (n=336) found across MOESM4_ESM.xlsx:I4:I339 and MOESM6_ESM.xlsx:I3:I338.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:I4:I339 与 MOESM6_ESM.xlsx:I3:I338 之间发现完全相同的数值序列（n=336）。",
+          "evidence": {
+            "n": 336,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "I4:I339",
+              "header": "Nearest gene entrezid",
+              "values": [
+                51150.0,
+                105378949.0,
+                1953.0,
+                11332.0,
+                102725193.0,
+                102725193.0,
+                3604.0,
+                102724539.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "I3:I338",
+              "header": "Nearest gene entrezid",
+              "values": [
+                51150.0,
+                105378949.0,
+                1953.0,
+                11332.0,
+                102725193.0,
+                102725193.0,
+                3604.0,
+                102724539.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "I341:I2874 vs I340:I2873",
+          "summary_en": "Exact duplicate numeric series (n=2534) found across MOESM4_ESM.xlsx:I341:I2874 and MOESM6_ESM.xlsx:I340:I2873.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:I341:I2874 与 MOESM6_ESM.xlsx:I340:I2873 之间发现完全相同的数值序列（n=2534）。",
+          "evidence": {
+            "n": 2534,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "I341:I2874",
+              "header": "NA",
+              "values": [
+                25782.0,
+                400804.0,
+                101929771.0,
+                105372950.0,
+                79802.0,
+                824.0,
+                824.0,
+                23219.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "I340:I2873",
+              "header": "NA",
+              "values": [
+                25782.0,
+                400804.0,
+                101929771.0,
+                105372950.0,
+                79802.0,
+                824.0,
+                824.0,
+                23219.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "I2876:I3863 vs I2875:I3862",
+          "summary_en": "Exact duplicate numeric series (n=988) found across MOESM4_ESM.xlsx:I2876:I3863 and MOESM6_ESM.xlsx:I2875:I3862.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:I2876:I3863 与 MOESM6_ESM.xlsx:I2875:I3862 之间发现完全相同的数值序列（n=988）。",
+          "evidence": {
+            "n": 988,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "I2876:I3863",
+              "header": "NA",
+              "values": [
+                10094.0,
+                10019.0,
+                10019.0,
+                6128.0,
+                4940.0,
+                693205.0,
+                23389.0,
+                8739.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "I2875:I3862",
+              "header": "NA",
+              "values": [
+                10094.0,
+                10019.0,
+                10019.0,
+                6128.0,
+                4940.0,
+                693205.0,
+                23389.0,
+                8739.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM6_ESM.xlsx",
+          "location": "I3865:I3935 vs I3864:I3934",
+          "summary_en": "Exact duplicate numeric series (n=71) found across MOESM4_ESM.xlsx:I3865:I3935 and MOESM6_ESM.xlsx:I3864:I3934.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:I3865:I3935 与 MOESM6_ESM.xlsx:I3864:I3934 之间发现完全相同的数值序列（n=71）。",
+          "evidence": {
+            "n": 71,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "I3865:I3935",
+              "header": "NA",
+              "values": [
+                3985.0,
+                56478.0,
+                9681.0,
+                6523.0,
+                25793.0,
+                25828.0,
+                79734.0,
+                5880.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM6_ESM.xlsx",
+              "range": "I3864:I3934",
+              "header": "NA",
+              "values": [
+                3985.0,
+                56478.0,
+                9681.0,
+                6523.0,
+                25793.0,
+                25828.0,
+                79734.0,
+                5880.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM7_ESM.xlsx",
+          "location": "D4:D11 vs T4:T11",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM4_ESM.xlsx:D4:D11 and MOESM7_ESM.xlsx:T4:T11.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D4:D11 与 MOESM7_ESM.xlsx:T4:T11 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D4:D11",
+              "header": "PValue",
+              "values": [
+                1.04119692204762e-05,
+                3.15708447678075e-05,
+                7.22585404528993e-05,
+                0.000367405569665026,
+                0.00320576722335249,
+                0.00676913579835017,
+                0.0321430643239072,
+                0.034582601223722
+              ]
+            },
+            "series_b": {
+              "file": "MOESM7_ESM.xlsx",
+              "range": "T4:T11",
+              "header": "PValue",
+              "values": [
+                1.04119692204762e-05,
+                3.15708447678075e-05,
+                7.22585404528993e-05,
+                0.000367405569665026,
+                0.00320576722335249,
+                0.00676913579835017,
+                0.0321430643239072,
+                0.034582601223722
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "B4:B180 vs B3:B179",
+          "summary_en": "Exact duplicate numeric series (n=177) found across MOESM4_ESM.xlsx:B4:B180 and MOESM12_ESM.xlsx:B3:B179.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:B4:B180 与 MOESM12_ESM.xlsx:B3:B179 之间发现完全相同的数值序列（n=177）。",
+          "evidence": {
+            "n": 177,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "B4:B180",
+              "header": "WT_VRvsCon log2FoldChange",
+              "values": [
+                2.53687317583042,
+                1.00836686116279,
+                1.26885288628393,
+                1.041474082724,
+                -1.84184055471707,
+                -1.37946139886581,
+                1.06962388962316,
+                1.62937651537444
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "B3:B179",
+              "header": "WT_VRvsCon log2FoldChange",
+              "values": [
+                2.53687317583042,
+                1.00836686116279,
+                1.26885288628393,
+                1.041474082724,
+                -1.84184055471707,
+                -1.37946139886581,
+                1.06962388962316,
+                1.62937651537444
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "C4:C180 vs C3:C179",
+          "summary_en": "Exact duplicate numeric series (n=177) found across MOESM4_ESM.xlsx:C4:C180 and MOESM12_ESM.xlsx:C3:C179.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:C4:C180 与 MOESM12_ESM.xlsx:C3:C179 之间发现完全相同的数值序列（n=177）。",
+          "evidence": {
+            "n": 177,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "C4:C180",
+              "header": "WT_VRvsCon Padj",
+              "values": [
+                0.00495285956220145,
+                1.31202926396573e-05,
+                0.000253775092709409,
+                4.35934636893846e-65,
+                0.0021452857253149,
+                0.00736161667697989,
+                3.65061399936295e-11,
+                3.12918074774625e-08
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "C3:C179",
+              "header": "WT_VRvsCon Padj",
+              "values": [
+                0.00495285956220145,
+                1.31202926396573e-05,
+                0.000253775092709409,
+                4.35934636893846e-65,
+                0.0021452857253149,
+                0.00736161667697989,
+                3.65061399936295e-11,
+                3.12918074774625e-08
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "D4:D24 vs D3:D23",
+          "summary_en": "Exact duplicate numeric series (n=21) found across MOESM4_ESM.xlsx:D4:D24 and MOESM12_ESM.xlsx:D3:D23.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D4:D24 与 MOESM12_ESM.xlsx:D3:D23 之间发现完全相同的数值序列（n=21）。",
+          "evidence": {
+            "n": 21,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D4:D24",
+              "header": "Hdac6KD_VRvsCon log2FoldChange",
+              "values": [
+                0.0113942316006017,
+                0.594490044168698,
+                0.0960235797834337,
+                0.683119723354432,
+                -0.0315000021423028,
+                -0.0494711432232177,
+                0.895220549184441,
+                0.0615995609165636
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "D3:D23",
+              "header": "Hdac6KD_VRvsCon log2FoldChange",
+              "values": [
+                0.0113942316006017,
+                0.594490044168698,
+                0.0960235797834337,
+                0.683119723354432,
+                -0.0315000021423028,
+                -0.0494711432232177,
+                0.895220549184441,
+                0.0615995609165636
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "D26:D146 vs D25:D145",
+          "summary_en": "Exact duplicate numeric series (n=121) found across MOESM4_ESM.xlsx:D26:D146 and MOESM12_ESM.xlsx:D25:D145.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D26:D146 与 MOESM12_ESM.xlsx:D25:D145 之间发现完全相同的数值序列（n=121）。",
+          "evidence": {
+            "n": 121,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D26:D146",
+              "header": "NA",
+              "values": [
+                -0.58823026579557,
+                0.69394453533812,
+                -0.881722233303895,
+                0.00407353143385329,
+                0.0559549180514812,
+                7.53620233740147,
+                0.947477971684412,
+                0.720532064606436
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "D25:D145",
+              "header": "NA",
+              "values": [
+                -0.58823026579557,
+                0.69394453533812,
+                -0.881722233303895,
+                0.00407353143385329,
+                0.0559549180514812,
+                7.53620233740147,
+                0.947477971684412,
+                0.720532064606436
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "D148:D180 vs D147:D179",
+          "summary_en": "Exact duplicate numeric series (n=33) found across MOESM4_ESM.xlsx:D148:D180 and MOESM12_ESM.xlsx:D147:D179.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:D148:D180 与 MOESM12_ESM.xlsx:D147:D179 之间发现完全相同的数值序列（n=33）。",
+          "evidence": {
+            "n": 33,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "D148:D180",
+              "header": "NA",
+              "values": [
+                0.275711214752919,
+                0.0544701261086798,
+                0.00504144776216026,
+                -0.503625140283142,
+                0.915891962794759,
+                0.0755901069979773,
+                0.0805451969234475,
+                0.211439209253601
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "D147:D179",
+              "header": "NA",
+              "values": [
+                0.275711214752919,
+                0.0544701261086798,
+                0.00504144776216026,
+                -0.503625140283142,
+                0.915891962794759,
+                0.0755901069979773,
+                0.0805451969234475,
+                0.211439209253601
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM4_ESM.xlsx ↔ MOESM12_ESM.xlsx",
+          "location": "E10:E14 vs E9:E13",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM4_ESM.xlsx:E10:E14 and MOESM12_ESM.xlsx:E9:E13.",
+          "summary_zh": "在 MOESM4_ESM.xlsx:E10:E14 与 MOESM12_ESM.xlsx:E9:E13 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM4_ESM.xlsx",
+              "range": "E10:E14",
+              "header": "NA NA",
+              "values": [
+                2.94591522447797e-10,
+                0.594416554652447,
+                1.05711692705986e-40,
+                6.5727364373253e-05,
+                0.0939441962587844
+              ]
+            },
+            "series_b": {
+              "file": "MOESM12_ESM.xlsx",
+              "range": "E9:E13",
+              "header": "NA NA",
+              "values": [
+                2.94591522447797e-10,
+                0.594416554652447,
+                1.05711692705986e-40,
+                6.5727364373253e-05,
+                0.0939441962587844
+              ]
+            }
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 97,
+          "reasoning_en": "High-confidence confirmation of pervasive Source Data anomalies. Live formula counts exceed 1,500 cells across three separate workbooks alongside widespread duplicate numeric arrays, fully consistent with Nature's retraction and institutional disciplinary action.",
+          "reasoning_zh": "高置信度确认存在系统性源数据异常。三份工作簿共检出逾 1,500 个残留公式单元格，并伴随大范围重复数值数组，与 Nature 官方撤稿及高校纪律处分完全一致。",
+          "key_findings": [
+            "Found 1057 live arithmetic/dragged formula cell(s) in MOESM8_ESM.xlsx (Source Data Fig. 5) instead of raw measurements.",
+            "Found 128 live arithmetic/dragged formula cell(s) in MOESM15_ESM.xlsx (Source Data Extended Data Fig. 8) instead of raw measurements.",
+            "Found 336 live arithmetic/dragged formula cell(s) in MOESM17_ESM.xlsx (Source Data Extended Data Fig. 10) instead of raw measurements."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 97,
+          "reasoning_en": "Dual-check confirms critical reproducibility and provenance failures. Multiple sheets rely on live formulas and duplicated series rather than primary measurements, validating the Retraction status.",
+          "reasoning_zh": "双模型复核确认存在严重的可复现性与数据溯源失败。多张工作表依赖残留公式与重复序列而非原始测量值，与撤稿状态完全吻合。",
+          "key_findings": [
+            "在 MOESM8_ESM.xlsx（Source Data Fig. 5）中发现 1057 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+            "在 MOESM15_ESM.xlsx（Source Data Extended Data Fig. 8）中发现 128 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+            "在 MOESM17_ESM.xlsx（Source Data Extended Data Fig. 10）中发现 336 个残留算术/拖拽生成公式单元格，而非原始测量值。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s43018-023-00715-8",
+      "title": "Targeted activation of ferroptosis in colorectal cancer via LGR4 targeting overcomes acquired drug resistance",
+      "journal": "Nature Cancer",
+      "published_date": "2024-01-30",
+      "article_url": "https://doi.org/10.1038/s43018-023-00715-8",
+      "retraction_doi": "10.1038/s43018-026-01224-0",
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 100,
+      "consensus_severity": 94,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 14,
+      "summary_en": "Retracted by Nature Cancer in July 2026 (Retraction Note 10.1038/s43018-026-01224-0) after public whistleblowing by Bilibili 1732848825 and Nankai University's investigation. Live scan identifies 28 anomalies across the first 14 XLSX files, including leftover formula cells, IEEE 754 float tails, and cross-panel anomalies.",
+      "summary_zh": "经 B 站 UP 主 1732848825 公开举报及南开大学调查，已于 2026 年 7 月被 Nature Cancer 正式撤稿（撤稿声明 DOI: 10.1038/s43018-026-01224-0）。实时扫描在前 14 份 XLSX 文件中识别出 28 项异常，包括残留公式单元格与浮点尾数等。",
+      "org_slugs": [
+        {
+          "slug": "nankai-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "hao-zheng",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "quan-chen",
+          "role": "corresponding",
+          "order": 22
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM4_ESM.xlsx",
+          "location": "1c!C4",
+          "summary_en": "Found 1 live arithmetic/dragged formula cell(s) in MOESM4_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
+          "summary_zh": "在 MOESM4_ESM.xlsx（Source Data Fig. 1）中发现 1 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 1,
+            "samples": [
+              "C4: =38/1091 (val=0.0348304307974335)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM7_ESM.xlsx ↔ MOESM13_ESM.xlsx",
+          "location": "B3:B12 vs C3:C12",
+          "summary_en": "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:B3:B12 and MOESM13_ESM.xlsx:C3:C12.",
+          "summary_zh": "在 MOESM7_ESM.xlsx:B3:B12 与 MOESM13_ESM.xlsx:C3:C12 之间发现完全相同的数值序列（n=10）。",
+          "evidence": {
+            "n": 10,
+            "series_a": {
+              "file": "MOESM7_ESM.xlsx",
+              "range": "B3:B12",
+              "header": "LGR4-KO P1 Parental organoid Control",
+              "values": [
+                4.025457438,
+                4.957629946,
+                10.95627102,
+                6.725558607,
+                11.72113882,
+                7.570606695,
+                5.367189813,
+                7.173447537
+              ]
+            },
+            "series_b": {
+              "file": "MOESM13_ESM.xlsx",
+              "range": "C3:C12",
+              "header": "LGR4 KO",
+              "values": [
+                4.025457438,
+                4.957629946,
+                10.95627102,
+                6.725558607,
+                11.72113882,
+                7.570606695,
+                5.367189813,
+                7.173447537
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM7_ESM.xlsx ↔ MOESM13_ESM.xlsx",
+          "location": "D3:D12 vs E3:E12",
+          "summary_en": "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:D3:D12 and MOESM13_ESM.xlsx:E3:E12.",
+          "summary_zh": "在 MOESM7_ESM.xlsx:D3:D12 与 MOESM13_ESM.xlsx:E3:E12 之间发现完全相同的数值序列（n=10）。",
+          "evidence": {
+            "n": 10,
+            "series_a": {
+              "file": "MOESM7_ESM.xlsx",
+              "range": "D3:D12",
+              "header": "5-Fu (20 μM)",
+              "values": [
+                85.33589819,
+                91.32070891,
+                89.80872069,
+                93.424584,
+                90.80179843,
+                87.31101512,
+                91.61561785,
+                89.56178445
+              ]
+            },
+            "series_b": {
+              "file": "MOESM13_ESM.xlsx",
+              "range": "E3:E12",
+              "header": "LGR4 KO+5-Fu (20 μM)",
+              "values": [
+                85.33589819,
+                91.32070891,
+                89.80872069,
+                93.424584,
+                90.80179843,
+                87.31101512,
+                91.61561785,
+                89.56178445
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM10_ESM.xlsx ↔ MOESM19_ESM.xlsx",
+          "location": "F3:F12 vs D3:D12",
+          "summary_en": "Exact duplicate numeric series (n=10) found across MOESM10_ESM.xlsx:F3:F12 and MOESM19_ESM.xlsx:D3:D12.",
+          "summary_zh": "在 MOESM10_ESM.xlsx:F3:F12 与 MOESM19_ESM.xlsx:D3:D12 之间发现完全相同的数值序列（n=10）。",
+          "evidence": {
+            "n": 10,
+            "series_a": {
+              "file": "MOESM10_ESM.xlsx",
+              "range": "F3:F12",
+              "header": "RSL3",
+              "values": [
+                47.15,
+                44.2,
+                37.8,
+                39.84,
+                45.51,
+                46.9,
+                39.8,
+                43.14
+              ]
+            },
+            "series_b": {
+              "file": "MOESM19_ESM.xlsx",
+              "range": "D3:D12",
+              "header": "Cisplatin+IgG",
+              "values": [
+                47.15,
+                44.2,
+                37.8,
+                39.84,
+                45.51,
+                46.9,
+                39.8,
+                43.14
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "C3:C10 vs G3:G10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:C3:C10 and MOESM11_ESM.xlsx:G3:G10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:C3:C10 与 MOESM11_ESM.xlsx:G3:G10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "C3:C10",
+              "header": "",
+              "values": [
+                12.1138125,
+                31.9198005,
+                38.377102,
+                55.0525,
+                68.019984,
+                86.8611875,
+                107.820075,
+                137.1954675
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "G3:G10",
+              "header": "",
+              "values": [
+                12.1138125,
+                31.9198005,
+                38.377102,
+                55.0525,
+                68.019984,
+                86.8611875,
+                107.820075,
+                137.1954675
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "H3:H10 vs O3:O10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:H3:H10 and MOESM11_ESM.xlsx:O3:O10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:H3:H10 与 MOESM11_ESM.xlsx:O3:O10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "H3:H10",
+              "header": "LGR4-mAb",
+              "values": [
+                8.6736125,
+                16.051904,
+                25.003671,
+                53.6183145,
+                65.96244,
+                77.291816,
+                81.87372,
+                91.96335
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "O3:O10",
+              "header": "",
+              "values": [
+                8.6736125,
+                16.051904,
+                25.003671,
+                53.6183145,
+                65.96244,
+                77.291816,
+                81.87372,
+                91.96335
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "J3:J10 vs P3:P10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:J3:J10 and MOESM11_ESM.xlsx:P3:P10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:J3:J10 与 MOESM11_ESM.xlsx:P3:P10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "J3:J10",
+              "header": "",
+              "values": [
+                18.33261,
+                20.196036,
+                32.0625,
+                35.863884,
+                46.504118,
+                60.473984,
+                72.485088,
+                82.7928325
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "P3:P10",
+              "header": "",
+              "values": [
+                18.33261,
+                20.196036,
+                32.0625,
+                35.863884,
+                46.504118,
+                60.473984,
+                72.485088,
+                82.7928325
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "K3:K10 vs Q3:Q10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:K3:K10 and MOESM11_ESM.xlsx:Q3:Q10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:K3:K10 与 MOESM11_ESM.xlsx:Q3:Q10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "K3:K10",
+              "header": "",
+              "values": [
+                14.0806575,
+                18.2203125,
+                33.646584,
+                43.447104,
+                65.63153,
+                75.274584,
+                84.0109895,
+                94.941378
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "Q3:Q10",
+              "header": "",
+              "values": [
+                14.0806575,
+                18.2203125,
+                33.646584,
+                43.447104,
+                65.63153,
+                75.274584,
+                84.0109895,
+                94.941378
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "L3:L10 vs R3:R10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:L3:L10 and MOESM11_ESM.xlsx:R3:R10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:L3:L10 与 MOESM11_ESM.xlsx:R3:R10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "L3:L10",
+              "header": "",
+              "values": [
+                18.01875,
+                18.472804,
+                22.498125,
+                30.480384,
+                39.645312,
+                55.922328,
+                75.349196,
+                93.811712
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "R3:R10",
+              "header": "",
+              "values": [
+                18.01875,
+                18.472804,
+                22.498125,
+                30.480384,
+                39.645312,
+                55.922328,
+                75.349196,
+                93.811712
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "O3:O10 vs AB3:AB10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:O3:O10 and MOESM11_ESM.xlsx:AB3:AB10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:O3:O10 与 MOESM11_ESM.xlsx:AB3:AB10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "O3:O10",
+              "header": "",
+              "values": [
+                17.55677,
+                31.081812,
+                34.6262175,
+                36.845712,
+                42.571776,
+                60.758064,
+                64.89103,
+                68.2831415
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "AB3:AB10",
+              "header": "",
+              "values": [
+                17.55677,
+                31.081812,
+                34.6262175,
+                36.845712,
+                42.571776,
+                60.758064,
+                64.89103,
+                68.2831415
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "T3:T10 vs T3:T10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:T3:T10 and MOESM11_ESM.xlsx:T3:T10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:T3:T10 与 MOESM11_ESM.xlsx:T3:T10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "T3:T10",
+              "header": "5-FU+LGR4-mAb",
+              "values": [
+                16.86592,
+                17.787,
+                18.822856,
+                19.6293105,
+                21.0421875,
+                19.680831,
+                19.521848,
+                20.322064
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "T3:T10",
+              "header": "LGR4-mAb+Cisplatin",
+              "values": [
+                16.86592,
+                17.787,
+                18.822856,
+                19.6293105,
+                21.0421875,
+                19.680831,
+                19.521848,
+                20.322064
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "U3:U10 vs U3:U10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:U3:U10 and MOESM11_ESM.xlsx:U3:U10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:U3:U10 与 MOESM11_ESM.xlsx:U3:U10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "U3:U10",
+              "header": "",
+              "values": [
+                14.547038,
+                15.1165625,
+                16.2628795,
+                17.482402,
+                18.753525,
+                18.418741,
+                22.924944,
+                22.558514
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "U3:U10",
+              "header": "",
+              "values": [
+                14.547038,
+                15.1165625,
+                16.2628795,
+                17.482402,
+                18.753525,
+                18.418741,
+                22.924944,
+                22.558514
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "W3:W10 vs V3:V10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:W3:W10 and MOESM11_ESM.xlsx:V3:V10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:W3:W10 与 MOESM11_ESM.xlsx:V3:V10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "W3:W10",
+              "header": "",
+              "values": [
+                15.176992,
+                16.690332,
+                14.91075,
+                17.757796,
+                18.951975,
+                19.8046875,
+                17.767775,
+                21.9961
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "V3:V10",
+              "header": "",
+              "values": [
+                15.176992,
+                16.690332,
+                14.91075,
+                17.757796,
+                18.951975,
+                19.8046875,
+                17.767775,
+                21.9961
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "W3:W10 vs X3:X10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:W3:W10 and MOESM11_ESM.xlsx:X3:X10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:W3:W10 与 MOESM11_ESM.xlsx:X3:X10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "W3:W10",
+              "header": "",
+              "values": [
+                15.176992,
+                16.690332,
+                14.91075,
+                17.757796,
+                18.951975,
+                19.8046875,
+                17.767775,
+                21.9961
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "X3:X10",
+              "header": "",
+              "values": [
+                15.176992,
+                16.690332,
+                14.91075,
+                17.757796,
+                18.951975,
+                19.8046875,
+                17.767775,
+                21.9961
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "X3:X10 vs W3:W10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:X3:X10 and MOESM11_ESM.xlsx:W3:W10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:X3:X10 与 MOESM11_ESM.xlsx:W3:W10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "X3:X10",
+              "header": "",
+              "values": [
+                18.1085625,
+                16.963944,
+                20.0414745,
+                19.232829,
+                19.3024,
+                19.3984875,
+                18.667153,
+                19.352256
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "W3:W10",
+              "header": "",
+              "values": [
+                18.1085625,
+                16.963944,
+                20.0414745,
+                19.232829,
+                19.3024,
+                19.3984875,
+                18.667153,
+                19.352256
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "X3:X10 vs Y3:Y10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:X3:X10 and MOESM11_ESM.xlsx:Y3:Y10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:X3:X10 与 MOESM11_ESM.xlsx:Y3:Y10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "X3:X10",
+              "header": "",
+              "values": [
+                18.1085625,
+                16.963944,
+                20.0414745,
+                19.232829,
+                19.3024,
+                19.3984875,
+                18.667153,
+                19.352256
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "Y3:Y10",
+              "header": "",
+              "values": [
+                18.1085625,
+                16.963944,
+                20.0414745,
+                19.232829,
+                19.3024,
+                19.3984875,
+                18.667153,
+                19.352256
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "AG3:AG10 vs H3:H10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:AG3:AG10 and MOESM11_ESM.xlsx:H3:H10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:AG3:AG10 与 MOESM11_ESM.xlsx:H3:H10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "AG3:AG10",
+              "header": "",
+              "values": [
+                14.866252,
+                16.3863,
+                19.8046875,
+                19.8489375,
+                24.1026,
+                21.945994,
+                24.85485,
+                27.19413
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "H3:H10",
+              "header": "LGR4-mAb+5-FU",
+              "values": [
+                14.866252,
+                16.3863,
+                19.8046875,
+                19.8489375,
+                24.1026,
+                21.945994,
+                24.85485,
+                27.19413
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "AH3:AH10 vs I3:I10",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:AH3:AH10 and MOESM11_ESM.xlsx:I3:I10.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:AH3:AH10 与 MOESM11_ESM.xlsx:I3:I10 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "AH3:AH10",
+              "header": "",
+              "values": [
+                18.313352,
+                17.57007,
+                17.912736,
+                23.87124,
+                26.081792,
+                25.352325,
+                31.900998,
+                27.1377
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "I3:I10",
+              "header": "",
+              "values": [
+                18.313352,
+                17.57007,
+                17.912736,
+                23.87124,
+                26.081792,
+                25.352325,
+                31.900998,
+                27.1377
+              ]
+            }
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 94,
+          "reasoning_en": "Confirmed retraction-level integrity issues combining deterministic spreadsheet anomalies (leftover formulas and pasted-value float tails) with Nankai University's investigation and Nature Cancer's official July 2026 retraction.",
+          "reasoning_zh": "确认存在撤稿级数据诚信问题。确定性表格异常（残留公式与浮点粘贴尾数）与南开大学调查结论及 Nature Cancer 2026 年 7 月官方撤稿相互印证。",
+          "key_findings": [
+            "Found 1 live arithmetic/dragged formula cell(s) in MOESM4_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
+            "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:B3:B12 and MOESM13_ESM.xlsx:C3:C12.",
+            "Exact duplicate numeric series (n=10) found across MOESM7_ESM.xlsx:D3:D12 and MOESM13_ESM.xlsx:E3:E12."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 94,
+          "reasoning_en": "Independent assessment concurs with confirmed_issues. The automated findings and official retraction notice establish that the published quantitative data cannot be relied upon.",
+          "reasoning_zh": "独立评估一致判定为确认存在问题（confirmed_issues）。自动检测发现与官方撤稿声明表明论文定量数据已不可信。",
+          "key_findings": [
+            "在 MOESM4_ESM.xlsx（Source Data Fig. 1）中发现 1 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+            "在 MOESM7_ESM.xlsx:B3:B12 与 MOESM13_ESM.xlsx:C3:C12 之间发现完全相同的数值序列（n=10）。",
+            "在 MOESM7_ESM.xlsx:D3:D12 与 MOESM13_ESM.xlsx:E3:E12 之间发现完全相同的数值序列（n=10）。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41556-020-0522-z",
+      "title": "Chromosomal translocation-derived aberrant Rab22a drives metastasis of osteosarcoma",
+      "journal": "Nature Cell Biology",
+      "published_date": "2020-06-01",
+      "article_url": "https://doi.org/10.1038/s41556-020-0522-z",
+      "retraction_doi": "10.1038/s41556-026-02090-9",
+      "journal_status": "retracted",
+      "status_note": "This article has been retracted. Please see the Retraction Notice for more detail:",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 100,
+      "consensus_severity": 96,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 14,
+      "summary_en": "Retracted by Nature Cell Biology on 1 October 2026 (Retraction Note 10.1038/s41556-026-02090-9) following public exposure and institutional review. Automated scan detects 52 findings across 14 XLSX files, including hundreds of live formula cells across Figs. 1, 6, 7, 8 and Extended Data Figs., plus exact duplicate numeric series.",
+      "summary_zh": "经公开曝光与机构核查，已于 2026 年 10 月 1 日被 Nature Cell Biology 正式撤稿（撤稿声明 DOI: 10.1038/s41556-026-02090-9）。自动扫描在 14 份 XLSX 文件中检出 52 项异常，包括主图及扩展数据图中的数百个残留公式单元格及完全重复数据序列。",
+      "org_slugs": [
+        {
+          "slug": "sun-yat-sen-university-cancer-center",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "dan-liao",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "tiebang-kang",
+          "role": "corresponding",
+          "order": 18
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "fig 1!E7..K31",
+          "summary_en": "Found 108 live arithmetic/dragged formula cell(s) in MOESM3_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
+          "summary_zh": "在 MOESM3_ESM.xlsx（Source Data Fig. 1）中发现 108 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 108,
+            "samples": [
+              "E7: =D7/B7 (val=3.375)",
+              "G7: =F7/B7 (val=2.6041666666666665)",
+              "I7: =H7/B7 (val=3.3958333333333335)",
+              "N7: =M7/K7 (val=3.4347826086956523)",
+              "P7: =O7/K7 (val=2.5652173913043477)",
+              "R7: =Q7/K7 (val=2.5)",
+              "E8: =D8/B8 (val=2.4615384615384617)",
+              "G8: =F8/B8 (val=2.5384615384615383)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM5_ESM.xlsx",
+          "location": "Sheet1!C13..R70",
+          "summary_en": "Found 79 live arithmetic/dragged formula cell(s) in MOESM5_ESM.xlsx (Source Data Fig. 2) instead of raw measurements.",
+          "summary_zh": "在 MOESM5_ESM.xlsx（Source Data Fig. 2）中发现 79 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 79,
+            "samples": [
+              "C13: =AVERAGE(C7:C12) (val=0.20933333333333334)",
+              "D13: [shared si=0] (val=0.26683333333333331)",
+              "E13: [shared si=0] (val=0.26166666666666666)",
+              "F13: [shared si=0] (val=0.25933333333333336)",
+              "G13: [shared si=0] (val=0.28983333333333333)",
+              "H13: [shared si=0] (val=0.26133333333333336)",
+              "C14: =STDEV(C7:C12) (val=1.7362795473847718E-2)",
+              "D14: [shared si=1] (val=3.1466913840836996E-2)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM7_ESM.xlsx",
+          "location": "Sheet1!E7..E109",
+          "summary_en": "Found 103 live arithmetic/dragged formula cell(s) in MOESM7_ESM.xlsx (Source Data Fig. 3) instead of raw measurements.",
+          "summary_zh": "在 MOESM7_ESM.xlsx（Source Data Fig. 3）中发现 103 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 103,
+            "samples": [
+              "E7: =D7/B7 (val=0.25688073394495414)",
+              "G7: =F7/B7 (val=0.10091743119266056)",
+              "E8: =D8/B8 (val=0.25892857142857145)",
+              "G8: =F8/B8 (val=0.24107142857142858)",
+              "E9: [shared si=0] (val=0.1864406779661017)",
+              "G9: =F9/B9 (val=0.20338983050847459)",
+              "E10: =AVERAGE(E7:E9) (val=0.23408332777987573)",
+              "G10: =AVERAGE(G7:G9) (val=0.18179289675752122)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM9_ESM.xlsx",
+          "location": "Sheet1!E9..F144",
+          "summary_en": "Found 263 live arithmetic/dragged formula cell(s) in MOESM9_ESM.xlsx (Source Data Fig. 4) instead of raw measurements.",
+          "summary_zh": "在 MOESM9_ESM.xlsx（Source Data Fig. 4）中发现 263 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 263,
+            "samples": [
+              "E9: =D9/B9 (val=3.2560975609756095)",
+              "G9: =F9/B9 (val=3.1341463414634148)",
+              "I9: =H9/B9 (val=0.97560975609756095)",
+              "K9: =J9/B9 (val=0.91463414634146345)",
+              "E10: =D10/B10 (val=3.5647058823529414)",
+              "G10: =F10/B10 (val=3.2117647058823531)",
+              "I10: =H10/B10 (val=1.0117647058823529)",
+              "K10: =J10/B10 (val=0.88235294117647056)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "Sheet1!E7..J72",
+          "summary_en": "Found 181 live arithmetic/dragged formula cell(s) in MOESM11_ESM.xlsx (Source Data Fig. 5) instead of raw measurements.",
+          "summary_zh": "在 MOESM11_ESM.xlsx（Source Data Fig. 5）中发现 181 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 181,
+            "samples": [
+              "E7: =D7/B7 (val=2.8367346938775508)",
+              "G7: =F7/B7 (val=2.4081632653061225)",
+              "I7: =H7/B7 (val=0.96938775510204078)",
+              "K7: =J7/B7 (val=2.1428571428571428)",
+              "M7: =L7/B7 (val=0.72448979591836737)",
+              "O7: =N7/B7 (val=0.79591836734693877)",
+              "Q7: =P7/B7 (val=2.3571428571428572)",
+              "S7: =R7/B7 (val=0.88775510204081631)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM13_ESM.xlsx",
+          "location": "Sheet1!E6..J104",
+          "summary_en": "Found 90 live arithmetic/dragged formula cell(s) in MOESM13_ESM.xlsx (Source Data Fig. 6) instead of raw measurements.",
+          "summary_zh": "在 MOESM13_ESM.xlsx（Source Data Fig. 6）中发现 90 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 90,
+            "samples": [
+              "E6: =D6/B6 (val=2.3689839572192515)",
+              "G6: =F6/B6 (val=1.0695187165775402)",
+              "E7: =D7/B7 (val=2.1155778894472363)",
+              "G7: =F7/B7 (val=0.94974874371859297)",
+              "E8: [shared si=0] (val=2.0377358490566038)",
+              "G8: [shared si=1] (val=1.0424528301886793)",
+              "E10: =STDEV(E6:E8) (val=0.17320475724663048)",
+              "G10: [shared si=2] (val=6.2811167070966123E-2)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM15_ESM.xlsx",
+          "location": "Sheet1!E6..H107",
+          "summary_en": "Found 238 live arithmetic/dragged formula cell(s) in MOESM15_ESM.xlsx (Source Data Fig. 7) instead of raw measurements.",
+          "summary_zh": "在 MOESM15_ESM.xlsx（Source Data Fig. 7）中发现 238 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 238,
+            "samples": [
+              "E6: =D6/B6 (val=3.7297297297297298)",
+              "G6: =F6/B6 (val=0.78378378378378377)",
+              "E7: =D7/B7 (val=3.4210526315789473)",
+              "G7: =F7/B7 (val=0.85526315789473684)",
+              "E8: [shared si=0] (val=3.168831168831169)",
+              "G8: [shared si=1] (val=0.94805194805194803)",
+              "E10: =STDEV(E6:E8) (val=0.28092241301691984)",
+              "G10: [shared si=2] (val=8.2364120722319745E-2)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM17_ESM.xlsx",
+          "location": "Sheet1!C14..G15",
+          "summary_en": "Found 10 live arithmetic/dragged formula cell(s) in MOESM17_ESM.xlsx (Source Data Fig. 8) instead of raw measurements.",
+          "summary_zh": "在 MOESM17_ESM.xlsx（Source Data Fig. 8）中发现 10 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 10,
+            "samples": [
+              "C14: =AVERAGE(C6:C13) (val=11)",
+              "D14: [shared si=0] (val=0.875)",
+              "E14: [shared si=0] (val=1)",
+              "F14: [shared si=0] (val=8.5)",
+              "G14: [shared si=0] (val=9.625)",
+              "C15: =STDEV(C6:C13) (val=3.927922024247863)",
+              "D15: [shared si=1] (val=1.1259916264596033)",
+              "E15: [shared si=1] (val=1.0690449676496976)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM18_ESM.xlsx",
+          "location": "Sheet1!C19..O53",
+          "summary_en": "Found 167 live arithmetic/dragged formula cell(s) in MOESM18_ESM.xlsx (Source Data Extended Data Fig. 1) instead of raw measurements.",
+          "summary_zh": "在 MOESM18_ESM.xlsx（Source Data Extended Data Fig. 1）中发现 167 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 167,
+            "samples": [
+              "C19: =C18/C16 (val=2.2958579881656807)",
+              "D19: =D18/D16 (val=2.0578947368421052)",
+              "E19: [shared si=0] (val=2.6120218579234971)",
+              "F19: [shared si=0] (val=2.3016759776536313)",
+              "G19: =AVERAGE(C19:F19) (val=2.3168626401462284)",
+              "J19: =J18/J16 (val=2.2710843373493974)",
+              "K19: =K18/K16 (val=2.1658291457286434)",
+              "L19: [shared si=2] (val=2.0909090909090908)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM20_ESM.xlsx",
+          "location": "Sheet1!C6..K7",
+          "summary_en": "Found 18 live arithmetic/dragged formula cell(s) in MOESM20_ESM.xlsx (Source Data Extended Data Fig. 2) instead of raw measurements.",
+          "summary_zh": "在 MOESM20_ESM.xlsx（Source Data Extended Data Fig. 2）中发现 18 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 18,
+            "samples": [
+              "C6: =AVERAGE(C3:C5) (val=1.8499999999999999)",
+              "D6: [shared si=0] (val=0)",
+              "E6: [shared si=0] (val=0)",
+              "F6: [shared si=0] (val=0)",
+              "G6: [shared si=0] (val=0)",
+              "H6: [shared si=0] (val=0)",
+              "I6: [shared si=0] (val=0)",
+              "J6: [shared si=0] (val=0)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM22_ESM.xlsx",
+          "location": "Sheet1!E10..N57",
+          "summary_en": "Found 75 live arithmetic/dragged formula cell(s) in MOESM22_ESM.xlsx (Source Data Extended Data Fig. 3) instead of raw measurements.",
+          "summary_zh": "在 MOESM22_ESM.xlsx（Source Data Extended Data Fig. 3）中发现 75 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 75,
+            "samples": [
+              "E10: =AVERAGE(C7:E7) (val=1)",
+              "H10: =AVERAGE(F7:H7) (val=1.0346710000000001)",
+              "K10: =AVERAGE(I7:K7) (val=1.0425626666666667)",
+              "E11: [shared si=0] (val=1)",
+              "H11: [shared si=1] (val=0.91285499999999997)",
+              "K11: [shared si=2] (val=0.97474999999999989)",
+              "E13: =STDEV(C7:E7) (val=0)",
+              "H13: =STDEV(F7:H7) (val=0.10633383620936469)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM24_ESM.xlsx",
+          "location": "Sheet1!F8..J81",
+          "summary_en": "Found 150 live arithmetic/dragged formula cell(s) in MOESM24_ESM.xlsx (Source Data Extended Data Fig. 4) instead of raw measurements.",
+          "summary_zh": "在 MOESM24_ESM.xlsx（Source Data Extended Data Fig. 4）中发现 150 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 150,
+            "samples": [
+              "F8: =E8/C8 (val=7.67741935483871)",
+              "H8: =G8/C8 (val=5.903225806451613)",
+              "J8: =I8/C8 (val=0.90322580645161288)",
+              "L8: =K8/C8 (val=1.3387096774193548)",
+              "F9: =E9/C9 (val=6.6938775510204085)",
+              "H9: =G9/C9 (val=7.2653061224489797)",
+              "J9: =I9/C9 (val=1.2244897959183674)",
+              "L9: =K9/C9 (val=0.91836734693877553)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "live_formula",
+          "file_name": "MOESM26_ESM.xlsx",
+          "location": "Sheet1!I8..J83",
+          "summary_en": "Found 155 live arithmetic/dragged formula cell(s) in MOESM26_ESM.xlsx (Source Data Extended Data Fig. 5) instead of raw measurements.",
+          "summary_zh": "在 MOESM26_ESM.xlsx（Source Data Extended Data Fig. 5）中发现 155 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+          "evidence": {
+            "count": 155,
+            "samples": [
+              "I8: =D8/D7 (val=2.5154639175257731)",
+              "J8: =E8/E7 (val=2.485981308411215)",
+              "K8: =F8/F7 (val=1.962962962962963)",
+              "L8: =AVERAGE(I8:K8) (val=2.3214693962999839)",
+              "M8: =STDEV(I8:K8) (val=0.31082543833809906)",
+              "I9: =D9/D7 (val=2.3711340206185567)",
+              "J9: =E9/E7 (val=2.02803738317757)",
+              "K9: =F9/F7 (val=2.074074074074074)"
+            ]
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "B15:B19 vs K15:K19",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM3_ESM.xlsx:B15:B19 and MOESM3_ESM.xlsx:K15:K19.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:B15:B19 与 MOESM3_ESM.xlsx:K15:K19 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "B15:B19",
+              "header": "U2OS/MTX300 migration vector",
+              "values": [
+                42.0,
+                62.0,
+                80.0,
+                44.0,
+                57.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "K15:K19",
+              "header": "U2OS/MTX300 invasion vector",
+              "values": [
+                42.0,
+                62.0,
+                80.0,
+                44.0,
+                57.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx ↔ MOESM13_ESM.xlsx",
+          "location": "H24:H31 vs B49:B56",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM3_ESM.xlsx:H24:H31 and MOESM13_ESM.xlsx:B49:B56.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:H24:H31 与 MOESM13_ESM.xlsx:B49:B56 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "H24:H31",
+              "header": "U2OS/MTX300 lung nudules in vivo Vector",
+              "values": [
+                1.0,
+                0.0,
+                0.0,
+                5.0,
+                2.0,
+                1.0,
+                1.5,
+                1.8708286933869707
+              ]
+            },
+            "series_b": {
+              "file": "MOESM13_ESM.xlsx",
+              "range": "B49:B56",
+              "header": "Vector",
+              "values": [
+                1.0,
+                0.0,
+                0.0,
+                5.0,
+                2.0,
+                1.0,
+                1.5,
+                1.8708286933869707
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "B64:B72 vs J64:J72",
+          "summary_en": "Exact duplicate numeric series (n=9) found across MOESM11_ESM.xlsx:B64:B72 and MOESM11_ESM.xlsx:J64:J72.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:B64:B72 与 MOESM11_ESM.xlsx:J64:J72 之间发现完全相同的数值序列（n=9）。",
+          "evidence": {
+            "n": 9,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "B64:B72",
+              "header": "vector",
+              "values": [
+                2.0,
+                0.0,
+                3.0,
+                2.0,
+                0.0,
+                1.0,
+                2.0,
+                1.4285714285714286
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "J64:J72",
+              "header": "SmgGDS sg2+E254K+D256K",
+              "values": [
+                2.0,
+                0.0,
+                3.0,
+                2.0,
+                0.0,
+                1.0,
+                2.0,
+                1.4285714285714286
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM11_ESM.xlsx",
+          "location": "D51:D58 vs I51:I58",
+          "summary_en": "Exact duplicate numeric series (n=8) found across MOESM11_ESM.xlsx:D51:D58 and MOESM11_ESM.xlsx:I51:I58.",
+          "summary_zh": "在 MOESM11_ESM.xlsx:D51:D58 与 MOESM11_ESM.xlsx:I51:I58 之间发现完全相同的数值序列（n=8）。",
+          "evidence": {
+            "n": 8,
+            "series_a": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "D51:D58",
+              "header": "RAB22A-NeoF1+ sgNC",
+              "values": [
+                12.0,
+                8.0,
+                10.0,
+                9.0,
+                6.0,
+                7.0,
+                8.666666666666666,
+                2.1602468994692856
+              ]
+            },
+            "series_b": {
+              "file": "MOESM11_ESM.xlsx",
+              "range": "I51:I58",
+              "header": "SmgGDS sg2+SmgGDS",
+              "values": [
+                12.0,
+                8.0,
+                10.0,
+                9.0,
+                6.0,
+                7.0,
+                8.666666666666666,
+                2.1602468994692856
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "fig 1 (4 cells)",
+          "summary_en": "Detected 4 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 4 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 4,
+            "samples": [
+              "I17=3.5125000000000002",
+              "N17=2.0375000000000001",
+              "P17=2.0125000000000002",
+              "R17=3.2374999999999998"
+            ]
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 96,
+          "reasoning_en": "Strong deterministic evidence of unverified/constructed spreadsheet entries: over 800 live formula cells across multiple figure workbooks and exact duplicate series between independent panels. Matches the official October 2026 retraction.",
+          "reasoning_zh": "存在强有力的确定性表格异常证据：多份图表工作簿共残留逾 800 个公式单元格，且不同独立面板间存在完全重复序列，与 2026 年 10 月官方撤稿一致。",
+          "key_findings": [
+            "Found 108 live arithmetic/dragged formula cell(s) in MOESM3_ESM.xlsx (Source Data Fig. 1) instead of raw measurements.",
+            "Found 79 live arithmetic/dragged formula cell(s) in MOESM5_ESM.xlsx (Source Data Fig. 2) instead of raw measurements.",
+            "Found 103 live arithmetic/dragged formula cell(s) in MOESM7_ESM.xlsx (Source Data Fig. 3) instead of raw measurements."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 96,
+          "reasoning_en": "Verified critical spreadsheet irregularities spanning main and extended data figures, directly aligning with Nature Cell Biology's official retraction notice (10.1038/s41556-026-02090-9).",
+          "reasoning_zh": "核实主图与扩展数据图存在多处严重表格异常，与 Nature Cell Biology 官方撤稿声明（10.1038/s41556-026-02090-9）直接对应。",
+          "key_findings": [
+            "在 MOESM3_ESM.xlsx（Source Data Fig. 1）中发现 108 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+            "在 MOESM5_ESM.xlsx（Source Data Fig. 2）中发现 79 个残留算术/拖拽生成公式单元格，而非原始测量值。",
+            "在 MOESM7_ESM.xlsx（Source Data Fig. 3）中发现 103 个残留算术/拖拽生成公式单元格，而非原始测量值。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41556-026-01876-1",
+      "title": "THY1+ cancer stem cells drive metastasis through a pseudohypoxic state shaped by neutrophil-derived mitochondria",
+      "journal": "Nature Cell Biology",
+      "published_date": "2026-02-12",
+      "article_url": "https://doi.org/10.1038/s41556-026-01876-1",
+      "retraction_doi": null,
+      "journal_status": "editors_note",
+      "status_note": "Editor’s Note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full",
+      "audit_status": "disputed",
+      "forensic_score": 8,
+      "consensus_severity": 48,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 14,
+      "summary_en": "Nature Cell Biology has issued a formal Editor's Note alerting readers that reliability concerns have been raised and remain under investigation. Automated XLSX scan (capped at first 14 of 28 files) flagged only 1 medium IEEE 754 finding, so remaining files and image/flow data require manual/extended review.",
+      "summary_zh": "Nature Cell Biology 已发布正式编辑部关切声明，提示数据可靠性受到质疑且调查仍在进行。自动 XLSX 扫描（当前仅限前 14/28 份文件）仅检出 1 项中危 IEEE 754 浮点尾数提示，其余 14 份表格及图像/流式数据仍需进一步核查。",
+      "org_slugs": [
+        {
+          "slug": "sun-yat-sen-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "wen-hua-wan",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "dong-ming-kuang",
+          "role": "corresponding",
+          "order": 13
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "ieee754_pasted_formula_tail",
+          "file_name": "MOESM5_ESM.xlsx",
+          "location": "Supplementary_Table_4 (8 cells)",
+          "summary_en": "Detected 8 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas.",
+          "summary_zh": "检测到 8 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。",
+          "evidence": {
+            "count": 8,
+            "samples": [
+              "N21=16.579999999999998",
+              "N24=149.30000000000001",
+              "N26=4.6399999999999997",
+              "N37=8.4499999999999993",
+              "N46=161.19999999999999",
+              "N48=8.6300000000000008",
+              "N62=2.5499999999999998",
+              "N72=8.0399999999999991"
+            ]
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "needs_review",
+          "confidence": 0.72,
+          "severity_score": 40,
+          "reasoning_en": "Marks as needs_review: while Nature Cell Biology posted a formal Editor's Note citing reliability concerns, the first 14 scanned spreadsheets show only minor float-tail indicators. Full 28-file scan and image forensics are required before confirming spreadsheet fabrication.",
+          "reasoning_zh": "标记为需进一步审查（needs_review）：尽管 Nature Cell Biology 已发布正式编辑部关切声明，但前 14 份已扫描表格仅见轻微浮点尾数提示，需完成全部 28 份表格与图像取证后方可下定论。",
+          "key_findings": [
+            "Detected 8 raw-value cells carrying IEEE 754 float tails typical of copy-pasted arithmetic formulas."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.78,
+          "severity_score": 56,
+          "reasoning_en": "Flags confirmed_issues cautiously based on the active Nature Cell Biology Editor's Note and institutional disciplinary action, while emphasizing that deterministic tabular evidence in the first 14 files alone is limited.",
+          "reasoning_zh": "结合 Nature Cell Biology 编辑部关切声明与公开机构通报暂标注为高度可疑，但同时强调仅就前 14 份源数据表格而言，确定性异常证据尚有限。",
+          "key_findings": [
+            "检测到 8 个包含 IEEE 754 浮点尾数的数值单元格，具有复制粘贴算术公式结果的典型特征。"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41565-025-02082-0",
+      "title": "Viral glycoprotein-mimicking peptide-functionalized micelles promote drug delivery to diseased chondrocytes for osteoarthritis alleviation",
+      "journal": "Nature Nanotechnology",
+      "published_date": "2025-12-29",
+      "article_url": "https://doi.org/10.1038/s41565-025-02082-0",
+      "retraction_doi": null,
+      "journal_status": "editors_note",
+      "status_note": "Editor’s note: Readers are alerted that concerns have been raised regarding the reliability of data presented in this article. Further editorial action will be taken if appropriate once the investigation into the concerns is complete and all parties have been given an opportunity to respond in full.",
+      "audit_status": "dual_confirmed",
+      "forensic_score": 100,
+      "consensus_severity": 91,
+      "source_channel": "bilibili_1732848825",
+      "source_url": "https://space.bilibili.com/1732848825",
+      "source_credit": "Bilibili 1732848825 (耿同学讲故事)",
+      "source_files_count": 8,
+      "summary_en": "Nature Nanotechnology has posted a formal Editor's Note alerting readers to reliability concerns under investigation. Live scan across all 8 XLSX files detects 10 critical and 6 high-severity anomalies in MOESM3_ESM.xlsx, including massive exact duplicate numeric columns (n=1803, n=1722) and constant-offset shifts.",
+      "summary_zh": "Nature Nanotechnology 已发布正式编辑部关切声明，提示数据可靠性正接受调查。对全部 8 份 XLSX 文件的实时扫描在 MOESM3_ESM.xlsx 中检出 10 项严重与 6 项高危异常，包括大段完全重复数值列（n=1803、n=1722）及常数平移序列。",
+      "org_slugs": [
+        {
+          "slug": "shanghai-university",
+          "is_primary": true
+        }
+      ],
+      "author_links": [
+        {
+          "slug": "xiao-chen",
+          "role": "first",
+          "order": 1
+        },
+        {
+          "slug": "jiacan-su",
+          "role": "corresponding",
+          "order": 19
+        }
+      ],
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A3:A1805 vs H3:H1805",
+          "summary_en": "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:H3:H1805.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。",
+          "evidence": {
+            "n": 1803,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A3:A1805",
+              "header": "Fig.S1a",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "H3:H1805",
+              "header": "Fig.S1c",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A3:A1805 vs O3:O1724",
+          "summary_en": "Exact duplicate numeric series (n=1722) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:O3:O1724.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:O3:O1724 之间发现完全相同的数值序列（n=1722）。",
+          "evidence": {
+            "n": 1722,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A3:A1805",
+              "header": "Fig.S1a",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "O3:O1724",
+              "header": "Fig.S1e",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A1816:A3618 vs H3:H1805",
+          "summary_en": "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A1816:A3618 and MOESM3_ESM.xlsx:H3:H1805.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:A1816:A3618 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。",
+          "evidence": {
+            "n": 1803,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A1816:A3618",
+              "header": "",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "H3:H1805",
+              "header": "Fig.S1c",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A1816:A3618 vs O3:O1724",
+          "summary_en": "Exact duplicate numeric series (n=1722) found across MOESM3_ESM.xlsx:A1816:A3618 and MOESM3_ESM.xlsx:O3:O1724.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:A1816:A3618 与 MOESM3_ESM.xlsx:O3:O1724 之间发现完全相同的数值序列（n=1722）。",
+          "evidence": {
+            "n": 1722,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A1816:A3618",
+              "header": "",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "O3:O1724",
+              "header": "Fig.S1e",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "C3:C1805 vs J3:J1805",
+          "summary_en": "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:C3:C1805 and MOESM3_ESM.xlsx:J3:J1805.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:C3:C1805 与 MOESM3_ESM.xlsx:J3:J1805 之间发现完全相同的数值序列（n=1803）。",
+          "evidence": {
+            "n": 1803,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "C3:C1805",
+              "header": "CMP",
+              "values": [
+                100113.0,
+                100113.0,
+                100003.0,
+                100005.0,
+                100007.0,
+                100009.0,
+                100010.0,
+                100012.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "J3:J1805",
+              "header": "CMP",
+              "values": [
+                100113.0,
+                100113.0,
+                100003.0,
+                100005.0,
+                100007.0,
+                100009.0,
+                100010.0,
+                100012.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "H3:H1805 vs O3:O1724",
+          "summary_en": "Exact duplicate numeric series (n=1722) found across MOESM3_ESM.xlsx:H3:H1805 and MOESM3_ESM.xlsx:O3:O1724.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:H3:H1805 与 MOESM3_ESM.xlsx:O3:O1724 之间发现完全相同的数值序列（n=1722）。",
+          "evidence": {
+            "n": 1722,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "H3:H1805",
+              "header": "Fig.S1c",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "O3:O1724",
+              "header": "Fig.S1e",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "B2:B6 vs D3:D7",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM3_ESM.xlsx:B2:B6 and MOESM3_ESM.xlsx:D3:D7.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:B2:B6 与 MOESM3_ESM.xlsx:D3:D7 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "B2:B6",
+              "header": "Sham",
+              "values": [
+                39.25,
+                44.61,
+                42.37,
+                37.12,
+                20.84
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "D3:D7",
+              "header": "Fig.S14b Sham",
+              "values": [
+                39.25,
+                44.61,
+                42.37,
+                37.12,
+                20.84
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "B9:B13 vs D11:D15",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM3_ESM.xlsx:B9:B13 and MOESM3_ESM.xlsx:D11:D15.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:B9:B13 与 MOESM3_ESM.xlsx:D11:D15 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "B9:B13",
+              "header": "Sham",
+              "values": [
+                37.12,
+                41.01,
+                43.89,
+                46.98,
+                48.2
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "D11:D15",
+              "header": "Fig.S14d Sham",
+              "values": [
+                37.12,
+                41.01,
+                43.89,
+                46.98,
+                48.2
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "C2:C6 vs E3:E7",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM3_ESM.xlsx:C2:C6 and MOESM3_ESM.xlsx:E3:E7.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:C2:C6 与 MOESM3_ESM.xlsx:E3:E7 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "C2:C6",
+              "header": "PBS",
+              "values": [
+                119.38,
+                142.74,
+                123.11,
+                115.56,
+                131.89
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "E3:E7",
+              "header": "PBS",
+              "values": [
+                119.38,
+                142.74,
+                123.11,
+                115.56,
+                131.89
+              ]
+            }
+          }
+        },
+        {
+          "severity": "critical",
+          "category": "exact_duplicate_block",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "C9:C13 vs E11:E15",
+          "summary_en": "Exact duplicate numeric series (n=5) found across MOESM3_ESM.xlsx:C9:C13 and MOESM3_ESM.xlsx:E11:E15.",
+          "summary_zh": "在 MOESM3_ESM.xlsx:C9:C13 与 MOESM3_ESM.xlsx:E11:E15 之间发现完全相同的数值序列（n=5）。",
+          "evidence": {
+            "n": 5,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "C9:C13",
+              "header": "PBS",
+              "values": [
+                146.67,
+                166.7,
+                138.5,
+                126.64,
+                116.67
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "E11:E15",
+              "header": "PBS",
+              "values": [
+                146.67,
+                166.7,
+                138.5,
+                126.64,
+                116.67
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A3:A1805 vs A15:A1334",
+          "summary_en": "Series MOESM3_ESM.xlsx:A15:A1334 equals MOESM3_ESM.xlsx:A3:A1805 shifted by an exact constant offset (+8) across all 1320 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:A15:A1334 在全部 1320 个数据点上均等于 MOESM3_ESM.xlsx:A3:A1805 加上固定常数偏移量（+8）。",
+          "evidence": {
+            "n": 1320,
+            "offset": 8.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A3:A1805",
+              "header": "Fig.S1a",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A15:A1334",
+              "header": "Fig. S4c",
+              "values": [
+                8.0,
+                8.00833,
+                8.01667,
+                8.025,
+                8.03333,
+                8.04167,
+                8.05,
+                8.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "A1816:A3618 vs A15:A1334",
+          "summary_en": "Series MOESM3_ESM.xlsx:A15:A1334 equals MOESM3_ESM.xlsx:A1816:A3618 shifted by an exact constant offset (+8) across all 1320 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:A15:A1334 在全部 1320 个数据点上均等于 MOESM3_ESM.xlsx:A1816:A3618 加上固定常数偏移量（+8）。",
+          "evidence": {
+            "n": 1320,
+            "offset": 8.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A1816:A3618",
+              "header": "",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A15:A1334",
+              "header": "Fig. S4c",
+              "values": [
+                8.0,
+                8.00833,
+                8.01667,
+                8.025,
+                8.03333,
+                8.04167,
+                8.05,
+                8.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "C3:C1805 vs Q3:Q1805",
+          "summary_en": "Series MOESM3_ESM.xlsx:Q3:Q1805 equals MOESM3_ESM.xlsx:C3:C1805 shifted by an exact constant offset (-50000) across all 1803 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:Q3:Q1805 在全部 1803 个数据点上均等于 MOESM3_ESM.xlsx:C3:C1805 加上固定常数偏移量（-50000）。",
+          "evidence": {
+            "n": 1803,
+            "offset": -50000.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "C3:C1805",
+              "header": "CMP",
+              "values": [
+                100113.0,
+                100113.0,
+                100003.0,
+                100005.0,
+                100007.0,
+                100009.0,
+                100010.0,
+                100012.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "Q3:Q1805",
+              "header": "MP",
+              "values": [
+                50113.0,
+                50113.0,
+                50003.0,
+                50005.0,
+                50007.0,
+                50009.0,
+                50010.0,
+                50012.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "H3:H1805 vs A15:A1334",
+          "summary_en": "Series MOESM3_ESM.xlsx:A15:A1334 equals MOESM3_ESM.xlsx:H3:H1805 shifted by an exact constant offset (+8) across all 1320 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:A15:A1334 在全部 1320 个数据点上均等于 MOESM3_ESM.xlsx:H3:H1805 加上固定常数偏移量（+8）。",
+          "evidence": {
+            "n": 1320,
+            "offset": 8.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "H3:H1805",
+              "header": "Fig.S1c",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A15:A1334",
+              "header": "Fig. S4c",
+              "values": [
+                8.0,
+                8.00833,
+                8.01667,
+                8.025,
+                8.03333,
+                8.04167,
+                8.05,
+                8.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "J3:J1805 vs Q3:Q1805",
+          "summary_en": "Series MOESM3_ESM.xlsx:Q3:Q1805 equals MOESM3_ESM.xlsx:J3:J1805 shifted by an exact constant offset (-50000) across all 1803 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:Q3:Q1805 在全部 1803 个数据点上均等于 MOESM3_ESM.xlsx:J3:J1805 加上固定常数偏移量（-50000）。",
+          "evidence": {
+            "n": 1803,
+            "offset": -50000.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "J3:J1805",
+              "header": "CMP",
+              "values": [
+                100113.0,
+                100113.0,
+                100003.0,
+                100005.0,
+                100007.0,
+                100009.0,
+                100010.0,
+                100012.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "Q3:Q1805",
+              "header": "MP",
+              "values": [
+                50113.0,
+                50113.0,
+                50003.0,
+                50005.0,
+                50007.0,
+                50009.0,
+                50010.0,
+                50012.0
+              ]
+            }
+          }
+        },
+        {
+          "severity": "high",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx",
+          "location": "O3:O1724 vs A15:A1334",
+          "summary_en": "Series MOESM3_ESM.xlsx:A15:A1334 equals MOESM3_ESM.xlsx:O3:O1724 shifted by an exact constant offset (+8) across all 1320 points.",
+          "summary_zh": "序列 MOESM3_ESM.xlsx:A15:A1334 在全部 1320 个数据点上均等于 MOESM3_ESM.xlsx:O3:O1724 加上固定常数偏移量（+8）。",
+          "evidence": {
+            "n": 1320,
+            "offset": 8.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "O3:O1724",
+              "header": "Fig.S1e",
+              "values": [
+                0.0,
+                0.00833,
+                0.01667,
+                0.025,
+                0.03333,
+                0.04167,
+                0.05,
+                0.05833
+              ]
+            },
+            "series_b": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "A15:A1334",
+              "header": "Fig. S4c",
+              "values": [
+                8.0,
+                8.00833,
+                8.01667,
+                8.025,
+                8.03333,
+                8.04167,
+                8.05,
+                8.05833
+              ]
+            }
+          }
+        },
+        {
+          "severity": "medium",
+          "category": "constant_offset_shift",
+          "file_name": "MOESM3_ESM.xlsx ↔ MOESM14_ESM.xlsx",
+          "location": "E19:E23 vs K3:K5",
+          "summary_en": "Series MOESM14_ESM.xlsx:K3:K5 equals MOESM3_ESM.xlsx:E19:E23 shifted by an exact constant offset (+9) across all 3 points.",
+          "summary_zh": "序列 MOESM14_ESM.xlsx:K3:K5 在全部 3 个数据点上均等于 MOESM3_ESM.xlsx:E19:E23 加上固定常数偏移量（+9）。",
+          "evidence": {
+            "n": 3,
+            "offset": 9.0,
+            "series_a": {
+              "file": "MOESM3_ESM.xlsx",
+              "range": "E19:E23",
+              "header": "C-Ms@IOX4",
+              "values": [
+                2.0,
+                1.0,
+                3.0
+              ]
+            },
+            "series_b": {
+              "file": "MOESM14_ESM.xlsx",
+              "range": "K3:K5",
+              "header": "IOX4",
+              "values": [
+                11.0,
+                10.0,
+                12.0
+              ]
+            }
+          }
+        }
+      ],
+      "model_audits": [
+        {
+          "model_slot": "gpt_astra_high",
+          "model_id": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.96,
+          "severity_score": 91,
+          "reasoning_en": "Confirmed substantial tabular anomalies: MOESM3_ESM.xlsx contains long exact-duplicate numeric blocks (up to n=1,803 rows) and constant-offset shifted columns across paired experimental series, aligning with the active Editor's Note.",
+          "reasoning_zh": "确认存在显著表格数据异常：MOESM3_ESM.xlsx 包含超长完全重复数值块（最长 n=1,803 行）及常数平移列，与现行编辑部关切声明相符。部分光谱/轴列可能共享横坐标，建议人工复核原始仪器导出文件。",
+          "key_findings": [
+            "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:H3:H1805.",
+            "Exact duplicate numeric series (n=1722) found across MOESM3_ESM.xlsx:A3:A1805 and MOESM3_ESM.xlsx:O3:O1724.",
+            "Exact duplicate numeric series (n=1803) found across MOESM3_ESM.xlsx:A1816:A3618 and MOESM3_ESM.xlsx:H3:H1805."
+          ]
+        },
+        {
+          "model_slot": "gemini_neon_high",
+          "model_id": "gemini-neon",
+          "reasoning_effort": "HIGH",
+          "audit_mode": "seeded_baseline",
+          "verdict": "confirmed_issues",
+          "confidence": 0.95,
+          "severity_score": 91,
+          "reasoning_en": "Dual-model review confirms high-priority duplication anomalies (including 5-point duplicate assay blocks such as B2:B6 vs D3:D7 and B9:B13 vs D11:D15) warranting primary instrument verification alongside the ongoing Nature Nanotechnology investigation.",
+          "reasoning_zh": "双模型复核确认存在高优先级重复异常（包括 B2:B6 与 D3:D7、B9:B13 与 D11:D15 等 5 点重复实验块），在 Nature Nanotechnology 调查期间需核查原始仪器数据。",
+          "key_findings": [
+            "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。",
+            "在 MOESM3_ESM.xlsx:A3:A1805 与 MOESM3_ESM.xlsx:O3:O1724 之间发现完全相同的数值序列（n=1722）。",
+            "在 MOESM3_ESM.xlsx:A1816:A3618 与 MOESM3_ESM.xlsx:H3:H1805 之间发现完全相同的数值序列（n=1803）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

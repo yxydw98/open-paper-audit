@@ -1,0 +1,20 @@
+{
+  "name": "open-paper-audit",
+  "version": "0.1.0",
+  "description": "OpenAudit Desk (开放论文核验台) — Open-source bilingual academic paper integrity audit platform with Goldbach.tech-style auth, deterministic Source Data forensics, and dual-model verification (GPT-6.3 Astra High + Gemini Neon High).",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "npm --prefix server run build && npm --prefix web run build",
+    "build:server": "npm --prefix server run build",
+    "build:web": "npm --prefix web run build",
+    "start": "node server/dist/index.js",
+    "dev:server": "ALLOW_DEV_LOGIN=1 npm --prefix server exec -- node --watch --import tsx src/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "npm --prefix server exec -- node --import tsx src/seed.ts",
+    "scan": "python3 auditor/forensic_scan.py",
+    "test": "npm run test:auditor && npm --prefix server test",
+    "test:auditor": "python3 -m unittest discover -s auditor -p \"test_*.py\" -v",
+    "test:server": "npm --prefix server test"
+  }
+}

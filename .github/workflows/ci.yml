@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  forensic-auditor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Python forensic scanner unit tests
+        run: python3 -m unittest discover -s auditor -p "test_*.py" -v
+
+  server-and-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install server deps
+        run: npm --prefix server install
+      - name: Build and test server
+        run: |
+          npm --prefix server run build
+          npm --prefix server test
+      - name: Install web deps and build
+        run: |
+          npm --prefix web install
+          npm --prefix web run build
