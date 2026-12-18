@@ -1,5 +1,7 @@
 # OpenAudit Desk · 开放论文核验台
 
+**Live:** [https://openaudit.tech](https://openaudit.tech) · **Fallback:** [https://open-paper-audit.vercel.app](https://open-paper-audit.vercel.app)
+
 [English](#english) | [中文](#中文)
 
 ---

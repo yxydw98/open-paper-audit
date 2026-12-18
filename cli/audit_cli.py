@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-DEFAULT_SITE = "http://localhost:8787"
+DEFAULT_SITE = "https://openaudit.tech"
 AUTH_PATH = Path.home() / ".open-paper-audit" / "auth.json"
 AUDITOR_DIR = Path(__file__).resolve().parent.parent / "auditor"
 

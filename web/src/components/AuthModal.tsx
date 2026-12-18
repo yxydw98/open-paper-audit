@@ -97,7 +97,7 @@ export function AuthModal({ lang, account, onClose, onAuthenticated }: Props) {
     }
   };
 
-  const cliSnippet = `python3 cli/audit_cli.py auth --method gist --handle ${handle || "your-github-handle"}`;
+  const cliSnippet = `python3 cli/audit_cli.py --site https://openaudit.tech auth --method gist --handle ${handle || "your-github-handle"}`;
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -213,7 +213,7 @@ export function AuthModal({ lang, account, onClose, onAuthenticated }: Props) {
               <span>{cliSnippet}</span>
             </div>
             <div className="code-box">
-              <span>python3 cli/audit_cli.py submit --doi 10.1038/xxxxx --source pubpeer</span>
+              <span>python3 cli/audit_cli.py --site https://openaudit.tech submit --doi 10.1038/xxxxx --source pubpeer</span>
             </div>
           </div>
         ) : null}
