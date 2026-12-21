@@ -238,4 +238,177 @@ describe("OpenAudit Desk API (async DbClient)", () => {
     });
     assert.equal(okAdmin.status, 200);
   });
+
+  it("supports community AI agent reporting, Center Group review/promotion, and role delegation", async () => {
+    // 1. Existing paper: submit via POST /api/agent/report -> pending_review, does NOT change audit_status
+    const existingList = (await (await fetch(`${baseUrl}/api/papers`)).json()) as {
+      items: Array<{ id: number; doi: string; audit_status: string }>;
+    };
+    const targetPaper = existingList.items[0];
+    assert.equal(targetPaper.audit_status, "pending_llm");
+
+    const rep1Res = await fetch(`${baseUrl}/api/agent/report`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${contributorPass}`,
+      },
+      body: JSON.stringify({
+        doi: targetPaper.doi,
+        tool_name: "Claude Code",
+        model_name: "claude-sonnet-4",
+        verdict: "confirmed_issues",
+        confidence: 0.91,
+        severity_score: 88,
+        summary_en: "Reproduced live arithmetic formulas and duplicated blocks in Source Data sheets.",
+        summary_zh: "在源数据表格中复现了残留计算公式与重复数值区块。",
+        key_findings: ["Sheet1 C1:D5 contains live formulas"],
+        evidence: { forensic_score: 88 },
+      }),
+    });
+    assert.equal(rep1Res.status, 201);
+    const rep1Data = (await rep1Res.json()) as {
+      paper_id: number;
+      paper_created: boolean;
+      paper_url: string;
+      report: { id: number; review_status: string };
+    };
+    assert.equal(rep1Data.paper_id, targetPaper.id);
+    assert.equal(rep1Data.paper_created, false);
+    assert.ok(rep1Data.paper_url.includes(`?paper=${targetPaper.id}`));
+    assert.equal(rep1Data.report.review_status, "pending_review");
+
+    // Verify official paper audit_status is STILL pending_llm
+    const afterSubPaper = (await (await fetch(`${baseUrl}/api/papers/${targetPaper.id}`)).json()) as {
+      audit_status: string;
+      community_reports: Array<{ id: number; review_status: string }>;
+    };
+    assert.equal(afterSubPaper.audit_status, "pending_llm");
+    assert.equal(afterSubPaper.community_reports.length, 1);
+
+    // 2. New paper via POST /api/agent/report (skip_network + sync)
+    const rep2Res = await fetch(`${baseUrl}/api/agent/report`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${contributorPass}`,
+      },
+      body: JSON.stringify({
+        doi: "10.1038/s99999-026-00099-z",
+        title: "New Community Reported Paper",
+        tool_name: "Antigravity",
+        model_name: "gemini-neon-high",
+        verdict: "confirmed_issues",
+        confidence: 0.87,
+        severity_score: 82,
+        summary_en: "Detected duplicated data series across two separate experimental panels.",
+        summary_zh: "在两个独立实验面板间检测到完全重复的数据序列。",
+        skip_network: true,
+        sync: true,
+      }),
+    });
+    assert.equal(rep2Res.status, 201);
+    const rep2Data = (await rep2Res.json()) as { paper_id: number; paper_created: boolean; report: { id: number } };
+    assert.equal(rep2Data.paper_created, true);
+
+    // 3. GET /api/audit-reports?review_status=pending_review lists both
+    const pendingRes = (await (await fetch(`${baseUrl}/api/audit-reports?review_status=pending_review`)).json()) as {
+      items: Array<{ id: number; review_status: string }>;
+    };
+    assert.ok(pendingRes.items.some((r) => r.id === rep1Data.report.id));
+    assert.ok(pendingRes.items.some((r) => r.id === rep2Data.report.id));
+
+    // 4. Normal contributor CANNOT review reports (403)
+    const forbiddenRev = await fetch(`${baseUrl}/api/audit-reports/${rep1Data.report.id}/review`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${contributorPass}`,
+      },
+      body: JSON.stringify({ review_status: "verified" }),
+    });
+    assert.equal(forbiddenRev.status, 403);
+
+    // 5. Center Group reviewer (default handle yxydw98) verifies & promotes report 1 -> gpt_astra_high
+    const centerLogin = (await (
+      await fetch(`${baseUrl}/api/auth/dev/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ handle: "yxydw98", display_name: "Center Lead" }),
+      })
+    ).json()) as { contributor_pass: string; user: { is_center_reviewer?: boolean } };
+    const centerAcc = (await (
+      await fetch(`${baseUrl}/api/frontend/account?lang=en`, {
+        headers: { Authorization: `Bearer ${centerLogin.contributor_pass}` },
+      })
+    ).json()) as { user: { is_center_reviewer: boolean } };
+    assert.equal(centerAcc.user.is_center_reviewer, true);
+
+    const promote1 = await fetch(`${baseUrl}/api/audit-reports/${rep1Data.report.id}/review`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${centerLogin.contributor_pass}`,
+      },
+      body: JSON.stringify({
+        review_status: "verified",
+        review_note: "Independently reproduced on Source Data XLSX.",
+        promote_slot: "gpt_astra_high",
+      }),
+    });
+    assert.equal(promote1.status, 200);
+    const promote1Data = (await promote1.json()) as { report: { review_status: string; promoted_slot: string } };
+    assert.equal(promote1Data.report.review_status, "verified");
+    assert.equal(promote1Data.report.promoted_slot, "gpt_astra_high");
+
+    // 6. Delegate role to tester-gh via admin endpoint, then tester-gh attaches & promotes second slot -> dual_confirmed
+    const roleRes = await fetch(`${baseUrl}/api/admin/users/tester-gh/role`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "X-Admin-Token": "test-admin-secret-123" },
+      body: JSON.stringify({ role: "center_reviewer" }),
+    });
+    assert.equal(roleRes.status, 200);
+
+    const rep1b = (await (
+      await fetch(`${baseUrl}/api/papers/${targetPaper.id}/audit-reports`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${contributorPass}`,
+        },
+        body: JSON.stringify({
+          tool_name: "Codex",
+          model_name: "gemini-neon-high",
+          verdict: "confirmed_issues",
+          confidence: 0.89,
+          severity_score: 84,
+          summary_en: "Second independent audit confirming the same Source Data issues.",
+          summary_zh: "第二份独立核验报告确认了相同的源数据问题。",
+        }),
+      })
+    ).json()) as { report: { id: number } };
+
+    const promote2 = await fetch(`${baseUrl}/api/audit-reports/${rep1b.report.id}/review`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${contributorPass}`,
+      },
+      body: JSON.stringify({
+        review_status: "verified",
+        review_note: "Confirmed second slot.",
+        promote_slot: "gemini_neon_high",
+      }),
+    });
+    assert.equal(promote2.status, 200);
+
+    const finalPaper = (await (await fetch(`${baseUrl}/api/papers/${targetPaper.id}`)).json()) as {
+      audit_status: string;
+      consensus_severity: number;
+      model_audits: Array<{ model_slot: string; audit_mode: string }>;
+    };
+    assert.equal(finalPaper.audit_status, "dual_confirmed");
+    assert.equal(finalPaper.consensus_severity, 86);
+    assert.ok(finalPaper.model_audits.every((m) => m.audit_mode === "center_verified"));
+  });
 });

@@ -54,7 +54,17 @@ export const dict = {
   verdictError: { zh: "调用异常", en: "API Error" },
   modeSeeded: { zh: "初始基线记录", en: "Seeded Baseline" },
   modeLive: { zh: "实时 API 核验", en: "Live API" },
+  modeCenterVerified: { zh: "核心组复核确认", en: "Center-Verified" },
   modeUnconfigured: { zh: "未配置密钥", en: "Awaiting Key" },
+  communityReportsTitle: { zh: "社区 AI 核验报告（待核心组复核）", en: "Community AI Audit Reports" },
+  reviewPending: { zh: "待核心组复核", en: "Pending Center Review" },
+  reviewVerified: { zh: "核心组已核实", en: "Verified" },
+  reviewRejected: { zh: "未采信 / 已驳回", en: "Rejected" },
+  agentBarTitle: { zh: "用任意 AI 工具一键核验论文", en: "Audit Any Paper with Any AI Tool" },
+  agentBarNote: {
+    zh: "外部 AI 工具提交的报告默认标记为“待核心组复核”，经核心组成员复核后方可采信或晋升至官方双模型席位。",
+    en: "Reports submitted by external AI tools enter Pending Center Review until independently verified by the OpenAudit Center Group.",
+  },
   backToList: { zh: "← 返回核验目录", en: "← Back to ledger" },
   dualPanelTitle: { zh: "双模型独立核验（互不可见）", en: "Independent Dual-Model Verification" },
   forensicPanelTitle: { zh: "可复现源数据取证证据", en: "Reproducible Source Data Forensics" },
@@ -124,7 +134,16 @@ export function verdictLabel(verdict: string, lang: Lang): string {
 export function modeLabel(mode: string, lang: Lang): string {
   switch (mode) {
     case "live_api": return t("modeLive", lang);
+    case "center_verified": return t("modeCenterVerified", lang);
     case "seeded_baseline": return t("modeSeeded", lang);
     default: return t("modeUnconfigured", lang);
+  }
+}
+
+export function reviewStatusLabel(status: string, lang: Lang): string {
+  switch (status) {
+    case "verified": return t("reviewVerified", lang);
+    case "rejected": return t("reviewRejected", lang);
+    default: return t("reviewPending", lang);
   }
 }

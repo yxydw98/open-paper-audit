@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type AccountState, type PaperDetailData, type PaperSummary, type StatsData } from "./api";
+import { AgentPromptBar } from "./components/AgentPromptBar";
 import { AuthModal } from "./components/AuthModal";
 import { AuthorRankings } from "./components/AuthorRankings";
 import { Header, type ViewName } from "./components/Header";
@@ -28,7 +29,10 @@ export default function App() {
   const [loadingPapers, setLoadingPapers] = useState(true);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [selectedPaperId, setSelectedPaperId] = useState<number | null>(null);
+  const [selectedPaperId, setSelectedPaperId] = useState<number | null>(() => {
+    const qp = new URLSearchParams(window.location.search).get("paper");
+    return qp && /^\d+$/.test(qp) ? Number(qp) : null;
+  });
   const [selectedPaper, setSelectedPaper] = useState<PaperDetailData | null>(null);
   const [selectedOrgSlug, setSelectedOrgSlug] = useState<string | null>(null);
   const [selectedAuthorSlug, setSelectedAuthorSlug] = useState<string | null>(null);
@@ -149,6 +153,7 @@ export default function App() {
                 .
               </p>
             </div>
+            <AgentPromptBar lang={lang} />
             <StatsStrip stats={stats} lang={lang} />
             <PaperList
               lang={lang}

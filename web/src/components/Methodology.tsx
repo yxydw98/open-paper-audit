@@ -1,4 +1,5 @@
 import { t, type Lang } from "../i18n";
+import { AgentPromptBar } from "./AgentPromptBar";
 
 export function Methodology({ lang }: { lang: Lang }) {
   return (
@@ -31,6 +32,24 @@ export function Methodology({ lang }: { lang: Lang }) {
             </div>
           </li>
         </ol>
+      </div>
+
+      <div className="card">
+        <h2 className="card-title">
+          {lang === "zh" ? "通用 AI 工具一句话核验协议与核心组复核" : "Universal AI-Tool One-Line Protocol & Center Group Review"}
+        </h2>
+        <p className="paper-meta" style={{ margin: "0 0 10px" }}>
+          {lang === "zh"
+            ? "任何人都可将下方一句话指令复制到任意 AI 工具（Antigravity、Claude Code、Codex、Cursor、Gemini CLI、ChatGPT 等）中执行完整核验。所有外部 AI 报告默认进入 pending_review（待核心组复核），经核心组成员独立复核确认后方可采信或晋升至官方双模型席位。"
+            : "Anyone can copy the one-line prompt below into any AI tool (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, etc.) to reproduce our full audit. External AI reports enter pending_review until independently verified by the OpenAudit Center Group."}
+        </p>
+        <AgentPromptBar lang={lang} compact />
+        <div className="paper-meta" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          <a href="/skill.md" target="_blank" rel="noreferrer" className="mono">/skill.md</a>
+          <a href="/llms.txt" target="_blank" rel="noreferrer" className="mono">/llms.txt</a>
+          <a href="/forensic_scan.py" target="_blank" rel="noreferrer" className="mono">/forensic_scan.py</a>
+          <a href="/audit_cli.py" target="_blank" rel="noreferrer" className="mono">/audit_cli.py</a>
+        </div>
       </div>
 
       <div className="card">

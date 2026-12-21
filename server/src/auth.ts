@@ -213,6 +213,14 @@ export function checkAdminToken(req: Request, cfg: AppConfig): boolean {
   return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(cfg.adminToken));
 }
 
+export function isCenterReviewer(user: AuthUser | null, cfg: AppConfig): boolean {
+  if (!user) return false;
+  if (user.role === "admin" || user.role === "center_reviewer") return true;
+  const handle = user.handle.toLowerCase();
+  const gh = user.github_handle ? user.github_handle.toLowerCase() : "";
+  return cfg.centerGroupHandles.includes(handle) || (Boolean(gh) && cfg.centerGroupHandles.includes(gh));
+}
+
 export async function revokeRequestSession(req: Request, db: DbClient): Promise<void> {
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {

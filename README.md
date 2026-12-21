@@ -4,6 +4,28 @@
 
 [English](#english) | [中文](#中文)
 
+### Audit Any Paper with Any AI Tool (One-Line Prompt)
+
+Paste this into any AI tool (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, etc.):
+
+```text
+Read https://openaudit.tech/skill.md and perform a full OpenAudit forensic integrity audit on <DOI_OR_URL>, then help me submit the structured report to https://openaudit.tech.
+```
+
+中文指令：
+
+```text
+阅读 https://openaudit.tech/skill.md 并严格按照 OpenAudit 协议对论文 <DOI或链接> 执行完整源数据取证与可信度核验，然后协助我将结构化报告提交至 https://openaudit.tech。
+```
+
+Zero-install terminal scanner:
+
+```bash
+curl -sSL https://openaudit.tech/forensic_scan.py | python3 - --doi 10.1038/s43018-023-00671-3
+```
+
+External AI reports are published as **`pending_review`** until independently verified by the **OpenAudit Center Group** (`CENTER_GROUP_HANDLES`, `center_reviewer` role, or `X-Admin-Token`).
+
 ---
 
 ## English

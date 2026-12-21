@@ -158,6 +158,13 @@ export function PaperList({
                       <span className={`badge ${auditBadgeClass(p.audit_status)}`}>
                         {auditStatusLabel(p.audit_status, lang)}
                       </span>
+                      {(p.community_reports_count ?? 0) > 0 ? (
+                        <div className="paper-meta" style={{ marginTop: 4 }}>
+                          {lang === "zh"
+                            ? `${p.community_reports_count} 份 AI 报告${(p.pending_reports_count ?? 0) > 0 ? ` · ${p.pending_reports_count} 待复核` : ""}`
+                            : `${p.community_reports_count} AI report${p.community_reports_count === 1 ? "" : "s"}${(p.pending_reports_count ?? 0) > 0 ? ` · ${p.pending_reports_count} pending` : ""}`}
+                        </div>
+                      ) : null}
                     </td>
                   </tr>
                 );

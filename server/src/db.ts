@@ -267,6 +267,29 @@ export async function initSchema(db: DbClient): Promise<void> {
         status TEXT NOT NULL DEFAULT 'published',
         created_at BIGINT NOT NULL
       );
+
+      CREATE TABLE IF NOT EXISTS community_audit_reports (
+        id SERIAL PRIMARY KEY,
+        paper_id INTEGER NOT NULL REFERENCES papers(id) ON DELETE CASCADE,
+        submitter_user_id INTEGER REFERENCES users(id),
+        submitter_handle TEXT NOT NULL,
+        tool_name TEXT NOT NULL,
+        model_name TEXT NOT NULL,
+        verdict TEXT NOT NULL,
+        confidence DOUBLE PRECISION NOT NULL DEFAULT 0.7,
+        severity_score INTEGER NOT NULL DEFAULT 50,
+        summary_en TEXT NOT NULL,
+        summary_zh TEXT NOT NULL,
+        key_findings_json TEXT NOT NULL DEFAULT '[]',
+        evidence_json TEXT NOT NULL DEFAULT '{}',
+        review_status TEXT NOT NULL DEFAULT 'pending_review',
+        reviewed_by_user_id INTEGER REFERENCES users(id),
+        reviewed_by_handle TEXT,
+        review_note TEXT,
+        promoted_slot TEXT,
+        reviewed_at BIGINT,
+        created_at BIGINT NOT NULL
+      );
     `);
     return;
   }
@@ -417,6 +440,32 @@ export async function initSchema(db: DbClient): Promise<void> {
       created_at INTEGER NOT NULL,
       FOREIGN KEY (paper_id) REFERENCES papers(id) ON DELETE CASCADE,
       FOREIGN KEY (submitter_user_id) REFERENCES users(id)
+    );
+
+    CREATE TABLE IF NOT EXISTS community_audit_reports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      paper_id INTEGER NOT NULL,
+      submitter_user_id INTEGER,
+      submitter_handle TEXT NOT NULL,
+      tool_name TEXT NOT NULL,
+      model_name TEXT NOT NULL,
+      verdict TEXT NOT NULL,
+      confidence REAL NOT NULL DEFAULT 0.7,
+      severity_score INTEGER NOT NULL DEFAULT 50,
+      summary_en TEXT NOT NULL,
+      summary_zh TEXT NOT NULL,
+      key_findings_json TEXT NOT NULL DEFAULT '[]',
+      evidence_json TEXT NOT NULL DEFAULT '{}',
+      review_status TEXT NOT NULL DEFAULT 'pending_review',
+      reviewed_by_user_id INTEGER,
+      reviewed_by_handle TEXT,
+      review_note TEXT,
+      promoted_slot TEXT,
+      reviewed_at INTEGER,
+      created_at INTEGER NOT NULL,
+      FOREIGN KEY (paper_id) REFERENCES papers(id) ON DELETE CASCADE,
+      FOREIGN KEY (submitter_user_id) REFERENCES users(id),
+      FOREIGN KEY (reviewed_by_user_id) REFERENCES users(id)
     );
   `);
 }

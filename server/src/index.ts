@@ -11,6 +11,7 @@ import {
   createGistChallenge,
   createSession,
   getAuthFromRequest,
+  isCenterReviewer,
   isValidGithubHandle,
   pollGithubDeviceFlow,
   revokeRequestSession,
@@ -20,7 +21,8 @@ import {
   upsertUser,
   verifyGistChallenge,
 } from "./auth.js";
-import { executeAuditPipeline } from "./auditors/pipeline.js";
+import { computeConsensus, executeAuditPipeline, persistModelAudit } from "./auditors/pipeline.js";
+import type { AuditMode, ModelAuditResult, ModelVerdict } from "./auditors/types.js";
 import { loadConfig, type AppConfig } from "./config.js";
 import { initSchema, openDatabase, slugify, type DbClient } from "./db.js";
 import { getAuthorRankings, getOrgRankings } from "./rankings.js";
@@ -86,6 +88,8 @@ export function createApp(cfg: AppConfig, db: DbClient) {
         zhihu_oauth: Boolean(cfg.zhihuClientId && cfg.zhihuClientSecret),
         dev_login: cfg.allowDevLogin,
       },
+      agent_skill_url: `${cfg.appOrigin}/skill.md`,
+      center_review_enabled: true,
     });
   });
 
@@ -108,6 +112,7 @@ export function createApp(cfg: AppConfig, db: DbClient) {
             github_handle: user.github_handle,
             zhihu_name: user.zhihu_name,
             role: user.role,
+            is_center_reviewer: isCenterReviewer(user, cfg),
           }
         : null,
       methods: {
@@ -348,6 +353,12 @@ export function createApp(cfg: AppConfig, db: DbClient) {
     const orgCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(DISTINCT organization_id) AS c FROM paper_organizations");
     const authorCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(DISTINCT author_id) AS c FROM paper_authors");
     const findingCount = await db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM forensic_findings");
+    const reportCounts = (await db.queryOne<{ total: number | string; pending: number | string }>(
+      `SELECT
+        COUNT(*) AS total,
+        COUNT(CASE WHEN review_status = 'pending_review' THEN 1 END) AS pending
+       FROM community_audit_reports`
+    )) ?? { total: 0, pending: 0 };
     res.json({
       total_papers: Number(totals.total_papers ?? 0),
       dual_confirmed: Number(totals.dual_confirmed ?? 0),
@@ -360,6 +371,8 @@ export function createApp(cfg: AppConfig, db: DbClient) {
       flagged_organizations: Number(orgCount?.c ?? 0),
       flagged_authors: Number(authorCount?.c ?? 0),
       total_findings: Number(findingCount?.c ?? 0),
+      community_reports: Number(reportCounts.total ?? 0),
+      pending_reviews: Number(reportCounts.pending ?? 0),
     });
   });
 
@@ -434,7 +447,7 @@ export function createApp(cfg: AppConfig, db: DbClient) {
       return;
     }
     const paperId = Number(paper.id);
-    const [summary, findingsRaw, modelAuditsRaw, replies] = await Promise.all([
+    const [summary, findingsRaw, modelAuditsRaw, replies, communityReportsRaw] = await Promise.all([
       hydratePaperSummary(db, paper),
       db.query<Record<string, unknown>>(
         "SELECT * FROM forensic_findings WHERE paper_id = ? ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, id ASC",
@@ -448,6 +461,12 @@ export function createApp(cfg: AppConfig, db: DbClient) {
         "SELECT id, submitter_handle, affiliation, statement, evidence_url, status, created_at FROM right_of_reply WHERE paper_id = ? ORDER BY created_at DESC",
         [paperId]
       ),
+      db.query<Record<string, unknown>>(
+        `SELECT * FROM community_audit_reports
+         WHERE paper_id = ?
+         ORDER BY CASE review_status WHEN 'verified' THEN 0 WHEN 'pending_review' THEN 1 ELSE 2 END, created_at DESC`,
+        [paperId]
+      ),
     ]);
     const findings = findingsRaw.map((f) => ({ ...f, evidence: safeJson(f.evidence_json, {}) }));
     const modelAudits = modelAuditsRaw.map((m) => ({
@@ -457,7 +476,8 @@ export function createApp(cfg: AppConfig, db: DbClient) {
       key_findings: safeJson(m.key_findings_json, []),
       raw_response: safeJson(m.raw_response_json, {}),
     }));
-    res.json({ ...summary, findings, model_audits: modelAudits, replies });
+    const communityReports = communityReportsRaw.map(formatCommunityReport);
+    res.json({ ...summary, findings, model_audits: modelAudits, replies, community_reports: communityReports });
   });
 
   // --- Submit Paper (Authenticated, triggers 3-stage audit pipeline) ---
@@ -671,7 +691,356 @@ export function createApp(cfg: AppConfig, db: DbClient) {
     res.json({ author, ranking, papers });
   });
 
+  // --- Community AI Audit Reports & Center Group Verification ---
+  app.post("/api/papers/:id/audit-reports", requireAuth, async (req, res) => {
+    const user = (req as Request & { user: { id: number; handle: string } }).user;
+    const idParam = String(req.params.id);
+    const isNumeric = /^\d+$/.test(idParam);
+    const paper = isNumeric
+      ? await db.queryOne<{ id: number }>("SELECT id FROM papers WHERE id = ?", [Number(idParam)])
+      : await db.queryOne<{ id: number }>("SELECT id FROM papers WHERE LOWER(doi) = LOWER(?)", [decodeURIComponent(idParam)]);
+    if (!paper) {
+      res.status(404).json({ error: "paper_not_found" });
+      return;
+    }
+    const parsed = validateCommunityReportBody((req.body ?? {}) as Record<string, unknown>);
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error, message: parsed.message });
+      return;
+    }
+    const report = await insertCommunityReport(db, Number(paper.id), user, parsed.data);
+    metric("audit.community_report", 1, {
+      verdict: parsed.data.verdict,
+      tool: parsed.data.tool_name.slice(0, 32),
+    });
+    res.status(201).json({ report });
+  });
+
+  app.post("/api/agent/report", requireAuth, async (req, res) => {
+    const user = (req as Request & { user: { id: number; handle: string } }).user;
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const rawDoiOrUrl = String(body.doi ?? body.url ?? "").trim();
+    const doi = normalizeDoi(rawDoiOrUrl);
+    if (!doi) {
+      res.status(400).json({ error: "invalid_doi", message: "Please provide a valid DOI (e.g. 10.1038/s43018-023-00671-3)." });
+      return;
+    }
+    const parsed = validateCommunityReportBody(body);
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error, message: parsed.message });
+      return;
+    }
+
+    let paperCreated = false;
+    let paperRow = await db.queryOne<{ id: number }>("SELECT id FROM papers WHERE LOWER(doi) = LOWER(?)", [doi]);
+    let paperId: number;
+
+    if (paperRow) {
+      paperId = Number(paperRow.id);
+    } else {
+      paperCreated = true;
+      const title = String(body.title ?? "").trim() || doi;
+      const journal = String(body.journal ?? "").trim() || "Unknown Journal";
+      const sourceChannel = String(body.source_channel ?? "community_ai").trim() || "community_ai";
+      const sourceUrl = String(body.source_url ?? "").trim() || null;
+      const sourceCredit = String(body.source_credit ?? user.handle).trim();
+      const submitterNotes = String(body.notes ?? "").trim();
+      const orgName = String(body.organization ?? "").trim();
+      const authorName = String(body.author ?? "").trim();
+      const skipNetwork = body.skip_network === "true" || body.skip_network === true;
+      const runSync = body.sync === "true" || body.sync === true;
+      const now = Math.floor(Date.now() / 1000);
+
+      paperId = await db.insertReturningId(
+        `INSERT INTO papers (
+          doi, title, journal, article_url, journal_status, audit_status,
+          source_channel, source_url, source_credit, submitted_by_user_id,
+          summary_en, summary_zh, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, 'published', 'scanning', ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          doi, title, journal, `https://doi.org/${doi}`,
+          sourceChannel, sourceUrl, sourceCredit, user.id,
+          submitterNotes || "Submitted via external AI tool protocol for Source Data forensics and Center Group review.",
+          submitterNotes || "已通过外部 AI 工具协议提交，等待源数据取证与核心组复核。",
+          now, now,
+        ]
+      );
+
+      if (orgName) {
+        const oSlug = slugify(orgName);
+        await db.run(
+          "INSERT INTO organizations (slug, name_en, name_zh, country) VALUES (?, ?, ?, 'INTL') ON CONFLICT(slug) DO NOTHING",
+          [oSlug, orgName, orgName]
+        );
+        const oRow = await db.queryOne<{ id: number }>("SELECT id FROM organizations WHERE slug = ?", [oSlug]);
+        if (oRow) {
+          await db.run(
+            "INSERT INTO paper_organizations (paper_id, organization_id, is_primary) VALUES (?, ?, 1) ON CONFLICT(paper_id, organization_id) DO NOTHING",
+            [paperId, Number(oRow.id)]
+          );
+        }
+      }
+      if (authorName) {
+        const aSlug = slugify(authorName);
+        const oRow = orgName ? await db.queryOne<{ id: number }>("SELECT id FROM organizations WHERE slug = ?", [slugify(orgName)]) : null;
+        await db.run(
+          "INSERT INTO authors (slug, name_en, name_zh, primary_org_id) VALUES (?, ?, ?, ?) ON CONFLICT(slug) DO NOTHING",
+          [aSlug, authorName, authorName, oRow ? Number(oRow.id) : null]
+        );
+        const aRow = await db.queryOne<{ id: number }>("SELECT id FROM authors WHERE slug = ?", [aSlug]);
+        if (aRow) {
+          await db.run(
+            "INSERT INTO paper_authors (paper_id, author_id, author_role, author_order) VALUES (?, ?, 'corresponding', 1) ON CONFLICT(paper_id, author_id) DO NOTHING",
+            [paperId, Number(aRow.id)]
+          );
+        }
+      }
+
+      metric("audit.submitted", 1, { source_channel: sourceChannel });
+      if (runSync) {
+        await executeAuditPipeline(db, cfg, paperId, { skipNetwork, submitterNotes });
+      } else {
+        const job = executeAuditPipeline(db, cfg, paperId, { skipNetwork, submitterNotes }).catch((err) => {
+          console.error(`Audit pipeline error for paper ${paperId}:`, err);
+        });
+        try {
+          waitUntil(job);
+        } catch {
+          // Running outside Vercel Fluid Compute
+        }
+      }
+    }
+
+    const report = await insertCommunityReport(db, paperId, user, parsed.data);
+    metric("audit.community_report", 1, {
+      verdict: parsed.data.verdict,
+      tool: parsed.data.tool_name.slice(0, 32),
+    });
+    res.status(201).json({
+      paper_id: paperId,
+      paper_created: paperCreated,
+      paper_url: `${cfg.appOrigin}/?paper=${paperId}`,
+      report,
+    });
+  });
+
+  app.get("/api/audit-reports", async (req, res) => {
+    const reviewStatus = String(req.query.review_status ?? "").trim();
+    const paperIdParam = String(req.query.paper_id ?? "").trim();
+    const rawLimit = Number(req.query.limit ?? 50);
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(100, Math.round(rawLimit))) : 50;
+
+    const where: string[] = [];
+    const params: unknown[] = [];
+    if (reviewStatus && ["pending_review", "verified", "rejected"].includes(reviewStatus)) {
+      where.push("r.review_status = ?");
+      params.push(reviewStatus);
+    }
+    if (/^\d+$/.test(paperIdParam)) {
+      where.push("r.paper_id = ?");
+      params.push(Number(paperIdParam));
+    }
+    params.push(limit);
+
+    const rows = await db.query<Record<string, unknown>>(
+      `SELECT r.*, p.doi AS paper_doi, p.title AS paper_title
+       FROM community_audit_reports r
+       JOIN papers p ON p.id = r.paper_id
+       ${where.length ? "WHERE " + where.join(" AND ") : ""}
+       ORDER BY r.created_at DESC
+       LIMIT ?`,
+      params
+    );
+    const items = rows.map((row) => ({
+      ...formatCommunityReport(row),
+      paper_doi: String(row.paper_doi ?? ""),
+      paper_title: String(row.paper_title ?? ""),
+    }));
+    res.json({ items, total: items.length });
+  });
+
+  app.patch("/api/audit-reports/:reportId/review", async (req, res) => {
+    const isAdmin = checkAdminToken(req, cfg);
+    let reviewerUserId: number | null = null;
+    let reviewerHandle = "admin-token";
+
+    if (!isAdmin) {
+      const auth = await getAuthFromRequest(req, db);
+      if (!auth.user) {
+        res.status(401).json({ error: "authentication_required" });
+        return;
+      }
+      if (auth.via === "cookie" && !sameOriginCheck(req, cfg)) {
+        res.status(403).json({ error: "cross_origin_forbidden" });
+        return;
+      }
+      if (!isCenterReviewer(auth.user, cfg)) {
+        res.status(403).json({ error: "center_reviewer_required" });
+        return;
+      }
+      reviewerUserId = auth.user.id;
+      reviewerHandle = auth.user.github_handle || auth.user.handle;
+    }
+
+    const reportId = Number(req.params.reportId);
+    if (!Number.isInteger(reportId) || reportId <= 0) {
+      res.status(400).json({ error: "invalid_report_id" });
+      return;
+    }
+    const existing = await db.queryOne<Record<string, unknown>>("SELECT * FROM community_audit_reports WHERE id = ?", [reportId]);
+    if (!existing) {
+      res.status(404).json({ error: "report_not_found" });
+      return;
+    }
+
+    const reviewStatus = String(req.body?.review_status ?? "").trim();
+    if (!["verified", "rejected", "pending_review"].includes(reviewStatus)) {
+      res.status(400).json({ error: "invalid_review_status" });
+      return;
+    }
+    const reviewNote = req.body?.review_note !== undefined ? String(req.body.review_note).trim().slice(0, 2000) : null;
+    const rawPromote = String(req.body?.promote_slot ?? "").trim();
+    let promoteSlot: "gpt_astra_high" | "gemini_neon_high" | null = null;
+    if (rawPromote === "gpt_astra_high" || rawPromote === "gemini_neon_high") {
+      promoteSlot = rawPromote;
+    } else if (rawPromote !== "") {
+      res.status(400).json({ error: "invalid_promote_slot" });
+      return;
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    await db.run(
+      `UPDATE community_audit_reports SET
+        review_status = ?,
+        reviewed_by_user_id = ?,
+        reviewed_by_handle = ?,
+        review_note = ?,
+        promoted_slot = ?,
+        reviewed_at = ?
+       WHERE id = ?`,
+      [
+        reviewStatus,
+        reviewerUserId,
+        reviewerHandle,
+        reviewNote,
+        reviewStatus === "verified" ? promoteSlot : null,
+        now,
+        reportId,
+      ]
+    );
+
+    const paperId = Number(existing.paper_id);
+    if (reviewStatus === "verified" && promoteSlot) {
+      const rawVerdict = String(existing.verdict);
+      const modelVerdict: ModelVerdict =
+        rawVerdict === "confirmed_issues" || rawVerdict === "no_issues_found" ? rawVerdict : "needs_review";
+      const parsedFindings = safeJson<string[]>(existing.key_findings_json, []);
+      await persistModelAudit(db, paperId, {
+        model_slot: promoteSlot,
+        model_id: String(existing.model_name),
+        reasoning_effort: "center_verified",
+        audit_mode: "center_verified",
+        verdict: modelVerdict,
+        confidence: Number(existing.confidence ?? 0.7),
+        severity_score: Number(existing.severity_score ?? 50),
+        reasoning_en: String(existing.summary_en),
+        reasoning_zh: String(existing.summary_zh),
+        key_findings: parsedFindings,
+        raw_response: {
+          community_report_id: reportId,
+          tool_name: String(existing.tool_name),
+          submitter_handle: String(existing.submitter_handle),
+          reviewed_by: reviewerHandle,
+          review_note: reviewNote ?? "",
+        },
+      });
+
+      const slots = await db.query<Record<string, unknown>>("SELECT * FROM model_audits WHERE paper_id = ?", [paperId]);
+      const toModelResult = (slot: "gpt_astra_high" | "gemini_neon_high"): ModelAuditResult => {
+        const row = slots.find((s) => String(s.model_slot) === slot);
+        if (!row) {
+          return {
+            model_slot: slot,
+            model_id: slot === "gpt_astra_high" ? cfg.gptAstraModel : cfg.geminiNeonModel,
+            reasoning_effort: slot === "gpt_astra_high" ? cfg.gptAstraReasoningEffort : cfg.geminiNeonThinkingLevel,
+            audit_mode: "unconfigured",
+            verdict: "needs_review",
+            confidence: 0,
+            severity_score: 0,
+            reasoning_en: "",
+            reasoning_zh: "",
+            key_findings: [],
+            raw_response: {},
+          };
+        }
+        return {
+          model_slot: slot,
+          model_id: String(row.model_id),
+          reasoning_effort: String(row.reasoning_effort),
+          audit_mode: String(row.audit_mode) as AuditMode,
+          verdict: String(row.verdict) as ModelVerdict,
+          confidence: Number(row.confidence ?? 0),
+          severity_score: Number(row.severity_score ?? 0),
+          reasoning_en: String(row.reasoning_en ?? ""),
+          reasoning_zh: String(row.reasoning_zh ?? ""),
+          key_findings: safeJson<string[]>(row.key_findings_json, []),
+          raw_response: safeJson<Record<string, unknown>>(row.raw_response_json, {}),
+        };
+      };
+
+      const paperRow = (await db.queryOne<Record<string, unknown>>("SELECT forensic_score FROM papers WHERE id = ?", [paperId]))!;
+      const { audit_status, consensus_severity } = computeConsensus(
+        toModelResult("gpt_astra_high"),
+        toModelResult("gemini_neon_high"),
+        Number(paperRow.forensic_score ?? 0)
+      );
+      await db.run(
+        "UPDATE papers SET audit_status = ?, consensus_severity = ?, updated_at = ? WHERE id = ?",
+        [audit_status, consensus_severity, now, paperId]
+      );
+    }
+
+    metric("audit.community_review", 1, {
+      outcome: reviewStatus,
+      promoted: reviewStatus === "verified" && promoteSlot ? promoteSlot : "none",
+    });
+
+    const updatedReport = (await db.queryOne<Record<string, unknown>>(
+      "SELECT * FROM community_audit_reports WHERE id = ?",
+      [reportId]
+    ))!;
+    const updatedPaper = (await db.queryOne<Record<string, unknown>>("SELECT * FROM papers WHERE id = ?", [paperId]))!;
+    res.json({
+      report: formatCommunityReport(updatedReport),
+      paper: await hydratePaperSummary(db, updatedPaper),
+    });
+  });
+
   // --- Admin Control-Plane Override ---
+  app.patch("/api/admin/users/:handle/role", async (req, res) => {
+    if (!checkAdminToken(req, cfg)) {
+      res.status(403).json({ error: "admin_token_required" });
+      return;
+    }
+    const role = String(req.body?.role ?? "").trim();
+    if (!["contributor", "center_reviewer", "admin"].includes(role)) {
+      res.status(400).json({ error: "invalid_role" });
+      return;
+    }
+    const targetHandle = String(req.params.handle).trim();
+    const existing = await db.queryOne<{ id: number }>("SELECT id FROM users WHERE LOWER(handle) = LOWER(?)", [targetHandle]);
+    if (!existing) {
+      res.status(404).json({ error: "user_not_found" });
+      return;
+    }
+    await db.run("UPDATE users SET role = ? WHERE id = ?", [role, Number(existing.id)]);
+    const user = await db.queryOne(
+      "SELECT id, handle, display_name, avatar_url, provider, github_handle, zhihu_name, role FROM users WHERE id = ?",
+      [Number(existing.id)]
+    );
+    res.json({ user });
+  });
+
   app.patch("/api/admin/papers/:id/status", async (req, res) => {
     if (!checkAdminToken(req, cfg)) {
       res.status(403).json({ error: "admin_token_required" });
@@ -724,7 +1093,7 @@ function isSecureRequest(req: Request, cfg: AppConfig): boolean {
 
 async function hydratePaperSummary(db: DbClient, p: Record<string, unknown>) {
   const id = Number(p.id);
-  const [orgs, authors, modelSummariesRaw, findingsCountRow] = await Promise.all([
+  const [orgs, authors, modelSummariesRaw, findingsCountRow, reportCountsRow] = await Promise.all([
     db.query(
       `SELECT o.id, o.slug, o.name_en, o.name_zh, o.country, po.is_primary
        FROM organizations o JOIN paper_organizations po ON po.organization_id = o.id
@@ -745,6 +1114,13 @@ async function hydratePaperSummary(db: DbClient, p: Record<string, unknown>) {
       [id]
     ),
     db.queryOne<{ c: number | string }>("SELECT COUNT(*) AS c FROM forensic_findings WHERE paper_id = ?", [id]),
+    db.queryOne<{ total: number | string; pending: number | string }>(
+      `SELECT
+        COUNT(*) AS total,
+        COUNT(CASE WHEN review_status = 'pending_review' THEN 1 END) AS pending
+       FROM community_audit_reports WHERE paper_id = ?`,
+      [id]
+    ),
   ]);
 
   const modelSummaries = modelSummariesRaw.map((m) => ({
@@ -763,7 +1139,141 @@ async function hydratePaperSummary(db: DbClient, p: Record<string, unknown>) {
     authors,
     model_summaries: modelSummaries,
     findings_count: Number(findingsCountRow?.c ?? 0),
+    community_reports_count: Number(reportCountsRow?.total ?? 0),
+    pending_reports_count: Number(reportCountsRow?.pending ?? 0),
   };
+}
+
+interface CommunityReportInput {
+  tool_name: string;
+  model_name: string;
+  verdict: "confirmed_issues" | "needs_human_review" | "no_issues_found";
+  confidence: number;
+  severity_score: number;
+  summary_en: string;
+  summary_zh: string;
+  key_findings: string[];
+  evidence: Record<string, unknown>;
+}
+
+function validateCommunityReportBody(
+  body: Record<string, unknown>
+): { ok: true; data: CommunityReportInput } | { ok: false; error: string; message: string } {
+  const toolName = String(body.tool_name ?? "").trim().slice(0, 80);
+  const modelName = String(body.model_name ?? "").trim().slice(0, 100);
+  if (!toolName) {
+    return { ok: false, error: "missing_tool_name", message: "tool_name is required (e.g. Claude Code, Antigravity, Codex, Cursor)." };
+  }
+  if (!modelName) {
+    return { ok: false, error: "missing_model_name", message: "model_name is required." };
+  }
+  const rawVerdict = String(body.verdict ?? "").trim();
+  if (rawVerdict !== "confirmed_issues" && rawVerdict !== "needs_human_review" && rawVerdict !== "no_issues_found") {
+    return {
+      ok: false,
+      error: "invalid_verdict",
+      message: "verdict must be confirmed_issues, needs_human_review, or no_issues_found.",
+    };
+  }
+  const rawConf = body.confidence !== undefined ? Number(body.confidence) : 0.7;
+  const confidence = Number.isFinite(rawConf) ? Math.max(0, Math.min(1, rawConf)) : 0.7;
+  const rawSev = body.severity_score !== undefined ? Number(body.severity_score) : 50;
+  const severityScore = Number.isFinite(rawSev) ? Math.max(0, Math.min(100, Math.round(rawSev))) : 50;
+
+  let summaryEn = String(body.summary_en ?? "").trim().slice(0, 5000);
+  let summaryZh = String(body.summary_zh ?? "").trim().slice(0, 5000);
+  if (summaryEn.length < 15 && summaryZh.length < 15) {
+    return {
+      ok: false,
+      error: "invalid_summary",
+      message: "Provide summary_en and/or summary_zh with at least 15 characters.",
+    };
+  }
+  if (!summaryEn) summaryEn = summaryZh;
+  if (!summaryZh) summaryZh = summaryEn;
+
+  const keyFindings = Array.isArray(body.key_findings)
+    ? body.key_findings
+        .map((item) => String(item).trim().slice(0, 400))
+        .filter(Boolean)
+        .slice(0, 20)
+    : [];
+
+  const evidence =
+    body.evidence && typeof body.evidence === "object" && !Array.isArray(body.evidence)
+      ? (body.evidence as Record<string, unknown>)
+      : {};
+
+  return {
+    ok: true,
+    data: {
+      tool_name: toolName,
+      model_name: modelName,
+      verdict: rawVerdict,
+      confidence,
+      severity_score: severityScore,
+      summary_en: summaryEn,
+      summary_zh: summaryZh,
+      key_findings: keyFindings,
+      evidence,
+    },
+  };
+}
+
+function formatCommunityReport(row: Record<string, unknown>) {
+  return {
+    id: Number(row.id),
+    paper_id: Number(row.paper_id),
+    submitter_handle: String(row.submitter_handle ?? ""),
+    tool_name: String(row.tool_name ?? ""),
+    model_name: String(row.model_name ?? ""),
+    verdict: String(row.verdict ?? "needs_human_review"),
+    confidence: Number(row.confidence ?? 0),
+    severity_score: Number(row.severity_score ?? 0),
+    summary_en: String(row.summary_en ?? ""),
+    summary_zh: String(row.summary_zh ?? ""),
+    key_findings: safeJson<string[]>(row.key_findings_json, []),
+    evidence: safeJson<Record<string, unknown>>(row.evidence_json, {}),
+    review_status: String(row.review_status ?? "pending_review"),
+    reviewed_by_handle: row.reviewed_by_handle ? String(row.reviewed_by_handle) : null,
+    review_note: row.review_note ? String(row.review_note) : null,
+    promoted_slot: row.promoted_slot ? String(row.promoted_slot) : null,
+    reviewed_at: row.reviewed_at ? Number(row.reviewed_at) : null,
+    created_at: Number(row.created_at ?? 0),
+  };
+}
+
+async function insertCommunityReport(
+  db: DbClient,
+  paperId: number,
+  user: { id: number; handle: string },
+  data: CommunityReportInput
+) {
+  const now = Math.floor(Date.now() / 1000);
+  const id = await db.insertReturningId(
+    `INSERT INTO community_audit_reports (
+      paper_id, submitter_user_id, submitter_handle, tool_name, model_name,
+      verdict, confidence, severity_score, summary_en, summary_zh,
+      key_findings_json, evidence_json, review_status, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?)`,
+    [
+      paperId,
+      user.id,
+      user.handle,
+      data.tool_name,
+      data.model_name,
+      data.verdict,
+      data.confidence,
+      data.severity_score,
+      data.summary_en,
+      data.summary_zh,
+      JSON.stringify(data.key_findings),
+      JSON.stringify(data.evidence),
+      now,
+    ]
+  );
+  const row = (await db.queryOne<Record<string, unknown>>("SELECT * FROM community_audit_reports WHERE id = ?", [id]))!;
+  return formatCommunityReport(row);
 }
 
 function safeJson<T>(val: unknown, fallback: T): T {

@@ -19,6 +19,7 @@ export interface AppConfig {
   zhihuClientSecret: string;
   zhihuRedirectUri: string;
   adminToken: string;
+  centerGroupHandles: string[];
   openaiApiKey: string;
   openaiBaseUrl: string;
   gptAstraModel: string;
@@ -66,6 +67,10 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     zhihuClientSecret: (process.env.ZHIHU_CLIENT_SECRET ?? "").trim(),
     zhihuRedirectUri: (process.env.ZHIHU_REDIRECT_URI ?? `${appOrigin}/api/auth/zhihu/callback`).trim(),
     adminToken: (process.env.ADMIN_TOKEN ?? "").trim(),
+    centerGroupHandles: (process.env.CENTER_GROUP_HANDLES ?? "yxydw98")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
     openaiApiKey: (process.env.OPENAI_API_KEY ?? "").trim(),
     openaiBaseUrl: (process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/+$/, ""),
     gptAstraModel: (process.env.GPT_ASTRA_MODEL ?? "gpt-6.3-astra").trim(),

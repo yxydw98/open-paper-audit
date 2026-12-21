@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { api, type AccountState, type PaperDetailData } from "../api";
-import { auditStatusLabel, modeLabel, statusLabel, t, verdictLabel, type Lang } from "../i18n";
+import { api, type AccountState, type CommunityAuditReport, type PaperDetailData } from "../api";
+import { auditStatusLabel, modeLabel, reviewStatusLabel, statusLabel, t, verdictLabel, type Lang } from "../i18n";
+import { AgentPromptBar } from "./AgentPromptBar";
 
 interface Props {
   lang: Lang;
@@ -21,8 +22,12 @@ export function PaperDetail({ lang, paper, account, onBack, onRefresh, onRequire
   const [evidenceUrl, setEvidenceUrl] = useState("");
   const [replyMsg, setReplyMsg] = useState<string | null>(null);
   const [submittingReply, setSubmittingReply] = useState(false);
+  const [reviewNotes, setReviewNotes] = useState<Record<number, string>>({});
+  const [promoteSlots, setPromoteSlots] = useState<Record<number, string>>({});
+  const [reviewingId, setReviewingId] = useState<number | null>(null);
+  const [reviewFeedback, setReviewFeedback] = useState<Record<number, string>>({});
 
-  const cmd = `python3 auditor/forensic_scan.py --doi ${paper.doi}`;
+  const cmd = `curl -sSL https://openaudit.tech/forensic_scan.py | python3 - --doi ${paper.doi}`;
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(cmd);
@@ -69,6 +74,35 @@ export function PaperDetail({ lang, paper, account, onBack, onRefresh, onRequire
 
   const sevBadge = (s: string) =>
     s === "critical" ? "badge-danger" : s === "high" ? "badge-warn" : s === "medium" ? "badge-info" : "badge-neutral";
+
+  const handleReview = async (report: CommunityAuditReport, status: "verified" | "rejected") => {
+    setReviewingId(report.id);
+    setReviewFeedback((prev) => ({ ...prev, [report.id]: "" }));
+    try {
+      const slotRaw = promoteSlots[report.id] ?? "";
+      const promoteSlot =
+        status === "verified" && (slotRaw === "gpt_astra_high" || slotRaw === "gemini_neon_high")
+          ? slotRaw
+          : null;
+      await api.reviewAuditReport(report.id, {
+        review_status: status,
+        review_note: reviewNotes[report.id] ?? "",
+        promote_slot: promoteSlot,
+      });
+      setReviewFeedback((prev) => ({
+        ...prev,
+        [report.id]:
+          lang === "zh"
+            ? `已标记为${status === "verified" ? "核心组已核实" : "未采信"}。`
+            : `Marked as ${status}.`,
+      }));
+      onRefresh();
+    } catch (err) {
+      setReviewFeedback((prev) => ({ ...prev, [report.id]: String(err) }));
+    } finally {
+      setReviewingId(null);
+    }
+  };
 
   return (
     <div>
@@ -201,6 +235,166 @@ export function PaperDetail({ lang, paper, account, onBack, onRefresh, onRequire
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Community AI Audit Reports & Center Group Verification */}
+      <div className="card">
+        <div className="card-title">
+          <span>
+            {t("communityReportsTitle", lang)} ({paper.community_reports?.length ?? 0})
+          </span>
+        </div>
+        <AgentPromptBar lang={lang} doi={paper.doi} compact />
+
+        {!paper.community_reports || paper.community_reports.length === 0 ? (
+          <div className="notice" style={{ marginBottom: 0 }}>
+            {lang === "zh"
+              ? "暂无外部 AI 工具提交的核验报告。复制上方一句话指令即可在任意 AI 工具中运行核验并提交。"
+              : "No community AI reports yet. Copy the one-liner above into any AI tool to audit this paper and submit a report."}
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {paper.community_reports.map((r) => {
+              const revBadge =
+                r.review_status === "verified"
+                  ? "badge-ok"
+                  : r.review_status === "rejected"
+                    ? "badge-neutral"
+                    : "badge-warn";
+              const vBadge =
+                r.verdict === "confirmed_issues"
+                  ? "badge-danger"
+                  : r.verdict === "no_issues_found"
+                    ? "badge-ok"
+                    : "badge-warn";
+              return (
+                <div
+                  key={r.id}
+                  style={{
+                    border: "1px solid var(--border)",
+                    borderRadius: 8,
+                    padding: "14px 16px",
+                    background: "var(--surface-muted)",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+                    <div>
+                      <strong style={{ fontFamily: "var(--serif)", fontSize: 15 }}>
+                        {r.tool_name}
+                      </strong>
+                      <span className="paper-meta mono" style={{ marginLeft: 8 }}>
+                        {r.model_name}
+                      </span>
+                      <div className="paper-meta" style={{ marginTop: 2 }}>
+                        {lang === "zh" ? "提交人" : "Submitted by"} <strong>@{r.submitter_handle}</strong> ·{" "}
+                        {new Date(r.created_at * 1000).toISOString().slice(0, 10)} ·{" "}
+                        <span className="mono">
+                          {lang === "zh"
+                            ? `置信度 ${(r.confidence * 100).toFixed(0)}% · 严重度 ${r.severity_score}/100`
+                            : `Confidence ${(r.confidence * 100).toFixed(0)}% · Severity ${r.severity_score}/100`}
+                        </span>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                      <span className={`badge ${vBadge}`}>{verdictLabel(r.verdict, lang)}</span>
+                      <span className={`badge ${revBadge}`}>
+                        {reviewStatusLabel(r.review_status, lang)}
+                        {r.reviewed_by_handle ? ` · @${r.reviewed_by_handle}` : ""}
+                      </span>
+                      {r.promoted_slot ? (
+                        <span className="badge badge-info mono">
+                          → {r.promoted_slot === "gpt_astra_high" ? "Astra Slot" : "Neon Slot"}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <p style={{ margin: "6px 0 8px", fontSize: 13 }}>
+                    {lang === "zh" ? r.summary_zh : r.summary_en}
+                  </p>
+                  {r.key_findings.length > 0 ? (
+                    <ul style={{ margin: "0 0 8px", paddingLeft: 18, fontSize: 12, color: "var(--ink-muted)" }}>
+                      {r.key_findings.map((kf, idx) => (
+                        <li key={idx}>{kf}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {r.review_note ? (
+                    <div className="notice" style={{ marginBottom: 8, background: "var(--surface)" }}>
+                      <strong>{lang === "zh" ? "核心组复核备注：" : "Center Group Note: "}</strong>
+                      {r.review_note}
+                    </div>
+                  ) : null}
+
+                  {account?.user?.is_center_reviewer ? (
+                    <div
+                      style={{
+                        borderTop: "1px dashed var(--border-strong)",
+                        paddingTop: 10,
+                        marginTop: 8,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                      }}
+                    >
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                        <input
+                          style={{
+                            flex: "1 1 220px",
+                            padding: "6px 10px",
+                            border: "1px solid var(--border-strong)",
+                            borderRadius: 6,
+                            fontSize: 12,
+                            background: "var(--surface)",
+                          }}
+                          value={reviewNotes[r.id] ?? r.review_note ?? ""}
+                          onChange={(e) => setReviewNotes((prev) => ({ ...prev, [r.id]: e.target.value }))}
+                          placeholder={lang === "zh" ? "核心组复核备注（可选）…" : "Center Group review note (optional)…"}
+                        />
+                        <select
+                          style={{
+                            padding: "6px 8px",
+                            border: "1px solid var(--border-strong)",
+                            borderRadius: 6,
+                            fontSize: 12,
+                            background: "var(--surface)",
+                          }}
+                          value={promoteSlots[r.id] ?? ""}
+                          onChange={(e) => setPromoteSlots((prev) => ({ ...prev, [r.id]: e.target.value }))}
+                        >
+                          <option value="">{lang === "zh" ? "不晋升至官方席位" : "No slot promotion"}</option>
+                          <option value="gpt_astra_high">
+                            {lang === "zh" ? "采信并晋升 → GPT-6.3 Astra (High)" : "Promote → GPT-6.3 Astra (High)"}
+                          </option>
+                          <option value="gemini_neon_high">
+                            {lang === "zh" ? "采信并晋升 → Gemini Neon (High)" : "Promote → Gemini Neon (High)"}
+                          </option>
+                        </select>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          disabled={reviewingId === r.id}
+                          onClick={() => handleReview(r, "verified")}
+                        >
+                          {lang === "zh" ? "核实采信" : "Verify"}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          disabled={reviewingId === r.id}
+                          onClick={() => handleReview(r, "rejected")}
+                        >
+                          {lang === "zh" ? "驳回" : "Reject"}
+                        </button>
+                      </div>
+                      {reviewFeedback[r.id] ? <div className="paper-meta">{reviewFeedback[r.id]}</div> : null}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Deterministic Source Data Forensics */}

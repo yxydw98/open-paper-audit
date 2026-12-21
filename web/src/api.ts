@@ -7,6 +7,7 @@ export interface AccountUser {
   github_handle: string | null;
   zhihu_name: string | null;
   role: string;
+  is_center_reviewer?: boolean;
 }
 
 export interface AccountState {
@@ -72,6 +73,8 @@ export interface PaperSummary {
   authors: PaperAuthor[];
   model_summaries: ModelSummary[];
   findings_count: number;
+  community_reports_count?: number;
+  pending_reports_count?: number;
 }
 
 export interface ForensicFinding {
@@ -101,10 +104,34 @@ export interface ReplyItem {
   created_at: number;
 }
 
+export interface CommunityAuditReport {
+  id: number;
+  paper_id: number;
+  paper_doi?: string;
+  paper_title?: string;
+  submitter_handle: string;
+  tool_name: string;
+  model_name: string;
+  verdict: "confirmed_issues" | "needs_human_review" | "no_issues_found";
+  confidence: number;
+  severity_score: number;
+  summary_en: string;
+  summary_zh: string;
+  key_findings: string[];
+  evidence: Record<string, unknown>;
+  review_status: "pending_review" | "verified" | "rejected";
+  reviewed_by_handle: string | null;
+  review_note: string | null;
+  promoted_slot: "gpt_astra_high" | "gemini_neon_high" | null;
+  reviewed_at: number | null;
+  created_at: number;
+}
+
 export interface PaperDetailData extends PaperSummary {
   findings: ForensicFinding[];
   model_audits: ModelAuditDetail[];
   replies: ReplyItem[];
+  community_reports: CommunityAuditReport[];
 }
 
 export interface StatsData {
@@ -118,6 +145,8 @@ export interface StatsData {
   flagged_organizations: number;
   flagged_authors: number;
   total_findings: number;
+  community_reports?: number;
+  pending_reviews?: number;
 }
 
 export interface OrgRankingItem {
@@ -179,6 +208,42 @@ export const api = {
   reaudit: (id: number) => reqJson<{ ok: boolean }>(`/api/papers/${id}/reaudit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }),
   postReply: (id: number, payload: { affiliation?: string; statement: string; evidence_url?: string }) =>
     reqJson<ReplyItem>(`/api/papers/${id}/reply`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
+  auditReports: (params: Record<string, string> = {}) => {
+    const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
+    return reqJson<{ items: CommunityAuditReport[]; total: number }>(`/api/audit-reports${qs.toString() ? `?${qs.toString()}` : ""}`);
+  },
+  submitCommunityReport: (
+    paperId: number,
+    payload: {
+      tool_name: string;
+      model_name: string;
+      verdict: "confirmed_issues" | "needs_human_review" | "no_issues_found";
+      confidence?: number;
+      severity_score?: number;
+      summary_en?: string;
+      summary_zh?: string;
+      key_findings?: string[];
+      evidence?: Record<string, unknown>;
+    }
+  ) =>
+    reqJson<{ report: CommunityAuditReport }>(`/api/papers/${paperId}/audit-reports`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  reviewAuditReport: (
+    reportId: number,
+    payload: {
+      review_status: "verified" | "rejected" | "pending_review";
+      review_note?: string;
+      promote_slot?: "gpt_astra_high" | "gemini_neon_high" | null;
+    }
+  ) =>
+    reqJson<{ report: CommunityAuditReport; paper: PaperSummary }>(`/api/audit-reports/${reportId}/review`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
   gistChallenge: (handle: string, purpose: "contributor_auth" | "zhihu_link" = "contributor_auth") =>
     reqJson<{ challenge_id: string; filename: string; proof_text: string; expires_in: number }>("/api/auth/github/gist/challenge", {
       method: "POST",

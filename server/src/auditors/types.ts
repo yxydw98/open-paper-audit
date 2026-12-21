@@ -1,6 +1,6 @@
 export type Severity = "critical" | "high" | "medium" | "info";
 export type ModelVerdict = "confirmed_issues" | "needs_review" | "no_issues_found" | "error";
-export type AuditMode = "live_api" | "seeded_baseline" | "unconfigured";
+export type AuditMode = "live_api" | "seeded_baseline" | "unconfigured" | "center_verified";
 
 export interface ForensicFinding {
   severity: Severity;

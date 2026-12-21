@@ -21,14 +21,22 @@ AUTH_PATH = Path.home() / ".open-paper-audit" / "auth.json"
 AUDITOR_DIR = Path(__file__).resolve().parent.parent / "auditor"
 
 
-def http_json(url: str, method: str = "GET", payload: Optional[Dict[str, Any]] = None, token: Optional[str] = None) -> Any:
-    headers = {"Accept": "application/json", "User-Agent": "OpenAuditDesk-CLI/0.1"}
+def http_json(
+    url: str,
+    method: str = "GET",
+    payload: Optional[Dict[str, Any]] = None,
+    token: Optional[str] = None,
+    admin_token: Optional[str] = None,
+) -> Any:
+    headers = {"Accept": "application/json", "User-Agent": "OpenAuditDesk-CLI/0.2"}
     data = None
     if payload is not None:
         headers["Content-Type"] = "application/json"
         data = json.dumps(payload).encode("utf-8")
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    if admin_token:
+        headers["X-Admin-Token"] = admin_token
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -90,11 +98,101 @@ def cmd_auth(args: argparse.Namespace) -> int:
         sys.stdout.flush()
 
 
-def cmd_scan(args: argparse.Namespace) -> int:
-    sys.path.insert(0, str(AUDITOR_DIR.parent))
-    from auditor.forensic_scan import run_scan
+def _load_forensic_scan_module(site: str):
+    """Load forensic_scan.py from repo, same directory, or download in-memory from site."""
+    repo_candidate = AUDITOR_DIR / "forensic_scan.py"
+    local_candidate = Path(__file__).resolve().parent / "forensic_scan.py"
+    for cand in (repo_candidate, local_candidate):
+        if cand.exists():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("forensic_scan", str(cand))
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                return mod
+    # Standalone fallback: fetch from hosted site into memory
+    url = f"{site.rstrip('/')}/forensic_scan.py"
+    req = urllib.request.Request(url, headers={"User-Agent": "OpenAuditDesk-CLI/0.2"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        code = resp.read().decode("utf-8")
+    import types
+    mod = types.ModuleType("forensic_scan")
+    exec(compile(code, url, "exec"), mod.__dict__)
+    return mod
 
-    res = run_scan(doi=args.doi, xlsx_paths=args.xlsx, max_files=args.max_files)
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    mod = _load_forensic_scan_module(args.site)
+    res = mod.run_scan(doi=args.doi, xlsx_paths=args.xlsx, max_files=args.max_files)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    token = args.token or load_token()
+    if not token:
+        raise SystemExit("Not authenticated. Run `python3 audit_cli.py auth --method gist --handle <gh>` first.")
+    site = args.site.rstrip("/")
+    evidence: Dict[str, Any] = {}
+    if args.evidence_json:
+        evidence = json.loads(Path(args.evidence_json).read_text(encoding="utf-8"))
+    payload: Dict[str, Any] = {
+        "doi": args.doi,
+        "tool_name": args.tool,
+        "model_name": args.model,
+        "verdict": args.verdict,
+        "severity_score": args.severity,
+        "confidence": args.confidence,
+        "summary_en": args.summary_en or "",
+        "summary_zh": args.summary_zh or "",
+        "key_findings": args.finding or [],
+        "source_channel": args.source,
+        "source_url": args.source_url,
+        "title": args.title,
+        "organization": args.org,
+        "author": args.author,
+        "evidence": evidence,
+    }
+    res = http_json(f"{site}/api/agent/report", "POST", payload, token=token)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    site = args.site.rstrip("/")
+    if args.list:
+        qs = f"?review_status={args.status}" if args.status else ""
+        data = http_json(f"{site}/api/audit-reports{qs}")
+        items = data.get("items", [])
+        print(f"{'ID':>3}  {'STATUS':<15}  {'VERDICT':<18}  {'SEV':>3}  {'TOOL / MODEL':<28}  {'PAPER DOI'}")
+        print("-" * 110)
+        for r in items:
+            tm = f"{r.get('tool_name', '')} / {r.get('model_name', '')}"[:28]
+            print(
+                f"{r['id']:>3}  {r.get('review_status', ''):<15}  {r.get('verdict', ''):<18}  "
+                f"{r.get('severity_score', 0):>3}  {tm:<28}  {r.get('paper_doi', '')}"
+            )
+        return 0
+
+    if not args.id or not args.status:
+        raise SystemExit("Provide --list or both --id <report_id> and --status verified|rejected|pending_review.")
+    token = args.token or load_token()
+    admin_token = args.admin_token or os.environ.get("OPENAUDIT_ADMIN_TOKEN") or None
+    if not token and not admin_token:
+        raise SystemExit("Authenticate first or supply --admin-token / OPENAUDIT_ADMIN_TOKEN.")
+    payload: Dict[str, Any] = {
+        "review_status": args.status,
+        "review_note": args.note or "",
+    }
+    if args.promote:
+        payload["promote_slot"] = args.promote
+    res = http_json(
+        f"{site}/api/audit-reports/{args.id}/review",
+        "PATCH",
+        payload,
+        token=token if not admin_token else None,
+        admin_token=admin_token,
+    )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0
 
@@ -197,6 +295,35 @@ def main(argv: Optional[list] = None) -> int:
     p_rank = sub.add_parser("rankings", help="Show organization or author rankings")
     p_rank.add_argument("--kind", choices=["orgs", "authors"], default="orgs")
     p_rank.set_defaults(func=cmd_rankings)
+
+    p_rep = sub.add_parser("report", help="Submit a community AI audit report (enters pending_review)")
+    p_rep.add_argument("--doi", required=True)
+    p_rep.add_argument("--tool", required=True, help="AI tool name (e.g. Claude Code, Antigravity, Codex)")
+    p_rep.add_argument("--model", required=True, help="Model name (e.g. claude-sonnet-4, gemini-neon-high)")
+    p_rep.add_argument("--verdict", choices=["confirmed_issues", "needs_human_review", "no_issues_found"], required=True)
+    p_rep.add_argument("--severity", type=int, default=50)
+    p_rep.add_argument("--confidence", type=float, default=0.75)
+    p_rep.add_argument("--summary-en", default="")
+    p_rep.add_argument("--summary-zh", default="")
+    p_rep.add_argument("--finding", action="append", default=[], help="Key finding bullet (repeatable)")
+    p_rep.add_argument("--title", default="")
+    p_rep.add_argument("--org", default="")
+    p_rep.add_argument("--author", default="")
+    p_rep.add_argument("--source", default="community_ai")
+    p_rep.add_argument("--source-url", default="")
+    p_rep.add_argument("--evidence-json", help="Path to JSON output saved from forensic_scan.py")
+    p_rep.add_argument("--token")
+    p_rep.set_defaults(func=cmd_report)
+
+    p_rev = sub.add_parser("review", help="List or review community AI audit reports (Center Group / Admin)")
+    p_rev.add_argument("--list", action="store_true", help="List audit reports")
+    p_rev.add_argument("--id", type=int, help="Report ID to review")
+    p_rev.add_argument("--status", choices=["pending_review", "verified", "rejected"], help="Filter (with --list) or new status")
+    p_rev.add_argument("--note", default="", help="Reviewer note")
+    p_rev.add_argument("--promote", choices=["gpt_astra_high", "gemini_neon_high"], help="Optionally promote verified report to official slot")
+    p_rev.add_argument("--token")
+    p_rev.add_argument("--admin-token")
+    p_rev.set_defaults(func=cmd_review)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
