@@ -1,5 +1,6 @@
 import type { AccountState } from "../api";
 import { t, type Lang } from "../i18n";
+import { BrandMark } from "./BrandMark";
 
 export type ViewName = "papers" | "orgs" | "authors" | "submit" | "method";
 
@@ -26,7 +27,9 @@ export function Header({ lang, setLang, view, onNavigate, account, onOpenAuth, o
     <header className="header">
       <div className="container header-inner">
         <div className="brand" onClick={() => onNavigate("papers")}>
-          <div className="brand-mark">A</div>
+          <div className="brand-mark">
+            <BrandMark size={34} />
+          </div>
           <div className="brand-text">
             <span className="brand-title">{t("brand", lang)}</span>
             <span className="brand-sub">OpenAudit Desk · {t("openSource", lang)}</span>

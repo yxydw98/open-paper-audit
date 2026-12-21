@@ -86,17 +86,11 @@ a:hover {
   cursor: pointer;
 }
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: var(--bg);
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  font-size: 16px;
 }
 .brand-text {
   display: flex;
