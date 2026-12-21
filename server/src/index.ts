@@ -101,7 +101,7 @@ export function createApp(cfg: AppConfig, db: DbClient) {
     const { user } = await getAuthFromRequest(req, db);
     res.json({
       authenticated: Boolean(user),
-      label: user ? user.display_name : lang === "zh" ? "登录核验台" : "Sign in",
+      label: user ? user.display_name : lang === "zh" ? "登录照妖镜" : "Sign in",
       user: user
         ? {
             id: user.id,

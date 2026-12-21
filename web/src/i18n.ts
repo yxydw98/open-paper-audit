@@ -1,9 +1,9 @@
 export type Lang = "zh" | "en";
 
 export const dict = {
-  brand: { zh: "开放论文核验台", en: "OpenAudit Desk" },
+  brand: { zh: "照妖镜", en: "OpenAudit Desk" },
   tagline: {
-    zh: "公开、开源、双语的论文源数据取证与双模型交叉核验账本",
+    zh: "公开、开源、双语的论文源数据取证与双模型交叉核验账本 — 照见数据原形",
     en: "Public, open-source, bilingual Source Data forensics & dual-model verification ledger",
   },
   navPapers: { zh: "核验目录", en: "Papers" },
@@ -11,7 +11,7 @@ export const dict = {
   navAuthors: { zh: "作者榜单", en: "Authors" },
   navSubmit: { zh: "提交核验", en: "Submit" },
   navMethod: { zh: "核验方法", en: "Methodology" },
-  signIn: { zh: "登录核验台", en: "Sign in" },
+  signIn: { zh: "登录照妖镜", en: "Sign in" },
   signOut: { zh: "退出登录", en: "Sign out" },
   openSource: { zh: "MIT 开源", en: "MIT Open Source" },
   statsPapers: { zh: "已收录论文", en: "Audited Papers" },
@@ -87,7 +87,7 @@ export const dict = {
     en: "Provide a DOI or journal URL. The server runs deterministic XLSX forensics, then evaluates the packet in parallel with GPT-6.3 Astra (High) and Gemini Neon (High).",
   },
   submitBtn: { zh: "提交并启动三阶段核验", en: "Submit & Run 3-Stage Audit" },
-  authTitle: { zh: "登录开放论文核验台", en: "Sign in to OpenAudit Desk" },
+  authTitle: { zh: "登录照妖镜", en: "Sign in to OpenAudit Desk" },
   authSubtitle: {
     zh: "对齐 Goldbach.tech 登录架构：支持 GitHub 设备码、GitHub Gist 身份签名、知乎 OAuth（支持绑定 GitHub）及 CLI 通行证。",
     en: "Parity with Goldbach.tech auth: GitHub Device Flow, GitHub Gist proof, Zhihu OAuth (+ GitHub linking), and 90-day CLI contributor pass.",

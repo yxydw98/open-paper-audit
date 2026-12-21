@@ -1,6 +1,6 @@
 {
-  "name": "OpenAudit Desk · 开放论文核验台",
-  "short_name": "OpenAudit",
+  "name": "OpenAudit Desk · 照妖镜",
+  "short_name": "照妖镜",
   "description": "Public open-source academic paper integrity audit ledger with Source Data forensics and dual-model verification.",
   "start_url": "/",
   "display": "standalone",

@@ -1,7 +1,7 @@
 {
   "name": "open-paper-audit",
   "version": "0.2.0",
-  "description": "OpenAudit Desk (开放论文核验台) — Open-source bilingual academic paper integrity audit platform running 100% on Vercel (Neon Postgres + TypeScript XLSX forensics + dual-model verification).",
+  "description": "OpenAudit Desk (照妖镜) — Open-source bilingual academic paper integrity audit platform running 100% on Vercel (Neon Postgres + TypeScript XLSX forensics + dual-model verification).",
   "private": true,
   "type": "module",
   "license": "MIT",

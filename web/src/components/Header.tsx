@@ -28,11 +28,13 @@ export function Header({ lang, setLang, view, onNavigate, account, onOpenAuth, o
       <div className="container header-inner">
         <div className="brand" onClick={() => onNavigate("papers")}>
           <div className="brand-mark">
-            <BrandMark size={34} />
+            <BrandMark size={36} />
           </div>
           <div className="brand-text">
             <span className="brand-title">{t("brand", lang)}</span>
-            <span className="brand-sub">OpenAudit Desk · {t("openSource", lang)}</span>
+            <span className="brand-sub">
+              {lang === "zh" ? `OpenAudit Desk · ${t("openSource", lang)}` : `照妖镜 · ${t("openSource", lang)}`}
+            </span>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-# OpenAudit Desk · Agent Audit Protocol (`skill.md`)
+# OpenAudit Desk · 照妖镜 — Agent Audit Protocol (`skill.md`)
 
 **Site:** https://openaudit.tech
 **Purpose:** Universal, tool-agnostic forensic integrity audit protocol for academic papers. Works in any AI tool (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, etc.).

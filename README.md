@@ -1,4 +1,4 @@
-# OpenAudit Desk · 开放论文核验台
+# OpenAudit Desk · 照妖镜
 
 **Live:** [https://openaudit.tech](https://openaudit.tech) · **Fallback:** [https://open-paper-audit.vercel.app](https://open-paper-audit.vercel.app)
 
@@ -15,7 +15,7 @@ Read https://openaudit.tech/skill.md and perform a full OpenAudit forensic integ
 中文指令：
 
 ```text
-阅读 https://openaudit.tech/skill.md 并严格按照 OpenAudit 协议对论文 <DOI或链接> 执行完整源数据取证与可信度核验，然后协助我将结构化报告提交至 https://openaudit.tech。
+阅读 https://openaudit.tech/skill.md 并严格按照照妖镜（OpenAudit）协议对论文 <DOI或链接> 执行完整源数据取证与可信度核验，然后协助我将结构化报告提交至 https://openaudit.tech。
 ```
 
 Zero-install terminal scanner:
@@ -73,7 +73,7 @@ vercel deploy --prod --yes
 
 ## 中文
 
-**开放论文核验台（OpenAudit Desk）** 是一个公开、开源（MIT 协议）、中英双语的学术论文数据完整性核验平台，支持 **100% 部署在 Vercel**：
+**照妖镜（OpenAudit Desk）** 是一个公开、开源（MIT 协议）、中英双语的学术论文数据完整性核验平台，支持 **100% 部署在 Vercel**：
 - **前端**：Vite + React 单页应用（`web/dist`）。
 - **后端 API**：Express 5 运行于 Vercel Fluid Compute Serverless 函数（`api/index.ts`）。
 - **数据库**：Vercel Marketplace 托管 **Neon Postgres**（`@neondatabase/serverless`），本地开发与测试自动回退至 `node:sqlite`。

@@ -1,4 +1,4 @@
-# OpenAudit Desk · 开放论文核验台
+# OpenAudit Desk · 照妖镜
 
 > Public, open-source (MIT), bilingual academic paper integrity audit ledger with reproducible Source Data forensics, community AI reporting, and Center Group verification.
 

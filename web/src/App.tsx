@@ -199,7 +199,7 @@ export default function App() {
       </main>
 
       <footer className="container footer">
-        <span>OpenAudit Desk · {t("openSource", lang)} · GPT-6.3 Astra (High) & Gemini Neon (High)</span>
+        <span>{lang === "zh" ? "照妖镜 · OpenAudit Desk" : "OpenAudit Desk · 照妖镜"} · {t("openSource", lang)} · GPT-6.3 Astra (High) & Gemini Neon (High)</span>
         <span>
           {lang === "zh" ? "认证架构对齐 " : "Auth architecture aligned with "}
           <a href="https://www.goldbach.tech" target="_blank" rel="noreferrer">Goldbach.tech</a>

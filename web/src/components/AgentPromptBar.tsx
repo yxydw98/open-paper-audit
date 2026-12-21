@@ -16,7 +16,7 @@ export function AgentPromptBar({ lang, doi, compact = false }: Props) {
 
   const promptText =
     lang === "zh"
-      ? `阅读 https://openaudit.tech/skill.md 并严格按照 OpenAudit 协议对论文 ${targetPlaceholder} 执行完整源数据取证与可信度核验，然后协助我将结构化报告提交至 https://openaudit.tech。`
+      ? `阅读 https://openaudit.tech/skill.md 并严格按照照妖镜（OpenAudit）协议对论文 ${targetPlaceholder} 执行完整源数据取证与可信度核验，然后协助我将结构化报告提交至 https://openaudit.tech。`
       : `Read https://openaudit.tech/skill.md and perform a full OpenAudit forensic integrity audit on ${targetPlaceholder}, then help me submit the structured report to https://openaudit.tech.`;
 
   const cliText = `curl -sSL https://openaudit.tech/forensic_scan.py | python3 - --doi ${scanTarget}`;
